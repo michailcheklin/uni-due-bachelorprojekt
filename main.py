@@ -42,12 +42,15 @@ config = {"configurable": {"thread_id": "00000001"}}
 
 print("Prompt-Kette gestartet")
 start_time = time.time()
+
+print("Prompt 1/2")
 for chunk in agent_executor.stream(
     {"messages": [HumanMessage(content="hi im bob! and i live in sf")]}, config
 ):
     print(chunk)
     print("----")
 
+print("Prompt 2/2")
 for chunk in agent_executor.stream(
     {"messages": [HumanMessage(content="whats the weather where I live?")]}, config
 ):
