@@ -39,23 +39,18 @@ agent_executor = create_react_agent(model, tools, checkpointer=memory)
 # Ein HumanMessage-Objekt ist das Prompt.
 # Zur Zeit ist die Anfrage noch die aus dem Beispiel
 config = {"configurable": {"thread_id": "00000001"}}
+prompts = ["hi im bob! and i live in sf", "whats the weather where I live?"]
 
 print("Prompt-Kette gestartet")
 start_time = time.time()
 
-print("Prompt 1/2")
-for chunk in agent_executor.stream(
-    {"messages": [HumanMessage(content="hi im bob! and i live in sf")]}, config
-):
-    print(chunk)
-    print("----")
-
-print("Prompt 2/2")
-for chunk in agent_executor.stream(
-    {"messages": [HumanMessage(content="whats the weather where I live?")]}, config
-):
-    print(chunk)
-    print("----")
+for i, prompt in enumerate(prompts):
+    print(f"Prompt {i + 1}/{len(prompts)}")
+    for chunk in agent_executor.stream(
+            {"messages": [HumanMessage(content=prompt)]}, config
+    ):
+        print(chunk)
+        print("----")
 
 end_time = time.time()
 elapsed_time = end_time - start_time
