@@ -5,6 +5,7 @@ from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 from dotenv import load_dotenv
+import sys
 import os
 import time
 
@@ -17,8 +18,14 @@ load_dotenv()
 # Lade die API-Keys
 tavily_api_key = os.getenv('TAVILY_API_KEY')
 
-# Prüfe, ob die API-Keys korrekt geladen wurden
-print("TAVILY_API_KEY:", "Fehler beim Laden" if tavily_api_key is None else "Laden erfolgreich")
+# Prüfe, ob die API-Keys korrekt geladen wurden.
+# Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
+if tavily_api_key is None:
+    print('TAVILY_API_KEY: Fehler beim Laden')
+    sys.exit(1)
+else:
+    print("TAVILY_API_KEY: Laden erfolgreich")
+
 
 # Initialisiere das LLM von Ollama
 model = ChatOllama(model="llama3.2")
