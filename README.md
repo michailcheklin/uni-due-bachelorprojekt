@@ -36,7 +36,7 @@ TAVILY_API_KEY=<Tavily-API-Key>
 [WIP]
 
 ## Weitere geplante Implementierung
-[WIP]
+Nach der Gewinnung von ausreichendem Verständnis über die in Agenten eingesetzten Technologien wird begonnen, den Agenten entsprechend der Themenvorgabe zu implementieren.
 
 ## Mitwirkende
 Autor: Michail Cheklin      
