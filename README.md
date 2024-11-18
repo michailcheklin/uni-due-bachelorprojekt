@@ -4,6 +4,14 @@
 Dieses Python-Projekt enthält einen Test-Agenten, welcher zur Erprobung der für das finale Agenten-Interface eingesetzten Technologien implementiert wurde.
 
 ## Installation
+Zuerst ist erforderlich, folgende Software zu installieren:
+* Git (https://git-scm.com/), für den Klonvorgang
+* Ollama (https://ollama.com/)
+
+Für die API-Keys sind folgende Accounts anzulegen:
+* Langchain (https://smith.langchain.com/), Data Region `EU` auswählen
+* Tavily (https://tavily.com/)
+
 
 Um die Projektdateien aus diesem Repository zu klonen, führen Sie folgenden Befehl aus:
 ```bash
