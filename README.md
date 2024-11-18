@@ -33,7 +33,9 @@ TAVILY_API_KEY=<Tavily-API-Key>
 ```
 
 ## Benutzung
-[WIP]
+**Wichtig:** Veröffentlichen Sie **niemals** die benutzten API-Keys in Repositories oder Webseiten, auch nicht in "privaten" Repositories. 
+Private Repositories können von Hackerangriffen oder Leaks betroffen sein, was dazu führen kann, dass Ihre API-Keys in falsche Hände geraten.
+Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen.
 
 ## Weitere geplante Implementierung
 Nach der Gewinnung von ausreichendem Verständnis über die in Agenten eingesetzten Technologien wird begonnen, den Agenten entsprechend der Themenvorgabe zu implementieren.
