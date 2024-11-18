@@ -1,6 +1,7 @@
 # Bachelorprojekt WS 2024/25 Test-Agent
 
 ## Beschreibung
+Dieses Python-Projekt enthält einen Test-Agenten, welcher zur Erprobung der für das finale Agenten-Interface eingesetzten Technologien implementiert wurde.
 
 ## Installation
 
