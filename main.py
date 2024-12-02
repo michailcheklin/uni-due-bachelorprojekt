@@ -44,8 +44,9 @@ agent_executor = create_react_agent(model, tools, checkpointer=memory)
 # Wird die thread_id geändert, wird in einem neuen Chat geprompted.
 # Ein HumanMessage-Objekt ist das Prompt.
 # Zur Zeit ist die Anfrage noch die aus dem Beispiel
+"""
 config = {"configurable": {"thread_id": str(1)}}
-prompts = ["hi im bob! and i live in sf", "whats the weather where I live?"]
+prompts = ["hi im bob! and i live in sf. whats the weather where I live?"]
 
 print("Prompt-Kette gestartet")
 start_time = time.time()
@@ -61,3 +62,4 @@ for i, prompt in enumerate(prompts):
 end_time = time.time()
 elapsed_time = end_time - start_time
 print(f"Zeit für Ausführung der Prompts: {elapsed_time:.3f} Sekunden")
+"""
