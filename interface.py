@@ -72,9 +72,21 @@ msg_canvas.pack(side="left", fill="both", expand=True)
 
 # Dummy-Daten für den Chat
 for i in range(1, 21):
-    ttk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid").grid(row=i, column=0, columnspan=3, sticky="w", pady=2)
-    ttk.Label(msg_content, text=f"User: Nachricht {i}", anchor="e", relief="solid").grid(row=i, column=4, columnspan=3, sticky="e", pady=2)
+    # Agentennachricht (linksbündig, großer Leerraum rechts)
+    ttk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid").grid(
+        row=i * 2 - 1, column=0, columnspan=3, sticky="w", pady=(10, 5))  # Großes Padding oben
 
+    # Leerraum für die User-Seite
+    ttk.Label(msg_content, text="", anchor="e").grid(
+        row=i * 2 - 1, column=4, columnspan=3, pady=(10, 5))  # Gleicher Platzbedarf
+
+    # Usernachricht (rechtsbündig, großer Leerraum links)
+    ttk.Label(msg_content, text=f"User: Nachricht {i}", anchor="e", relief="solid").grid(
+        row=i * 2, column=4, columnspan=3, sticky="e", pady=(5, 10))  # Großes Padding unten
+
+    # Leerraum für die Agentenseite
+    ttk.Label(msg_content, text="", anchor="w").grid(
+        row=i * 2, column=0, columnspan=3, pady=(5, 10))  # Gleicher Platzbedarf
 # Unten: Steuerung
 lower_frame = ttk.Frame(page1)
 lower_frame.pack(fill="x", pady=10)
