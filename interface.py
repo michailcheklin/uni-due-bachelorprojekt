@@ -70,23 +70,26 @@ msg_canvas.configure(yscrollcommand=msg_scrollbar.set)
 msg_scrollbar.pack(side="right", fill="y")
 msg_canvas.pack(side="left", fill="both", expand=True)
 
+chat_upper_vpadding = 15
+chat_lower_vpadding = 15
+chat_wraplength = 300
 # Dummy-Daten für den Chat
 for i in range(1, 21):
     # Agentennachricht (linksbündig, großer Leerraum rechts)
-    tk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid", wraplength=300).grid(
-        row=i * 2 - 1, column=0, columnspan=3, sticky="w", pady=(15, 15))  # Großes Padding oben
+    tk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid", wraplength=chat_wraplength).grid(
+        row=i * 2 - 1, column=0, columnspan=3, sticky="w", pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
 
     # Leerraum für die User-Seite
     tk.Label(msg_content, text="", anchor="e").grid(
-        row=i * 2 - 1, column=4, columnspan=3, pady=(15, 15))  # Gleicher Platzbedarf
+        row=i * 2 - 1, column=4, columnspan=3, pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
 
     # Usernachricht (rechtsbündig, großer Leerraum links)
-    tk.Label(msg_content, text=f"User: Nachricht {i}", anchor="e", relief="solid", wraplength=300).grid(
-        row=i * 2, column=4, columnspan=3, sticky="e", pady=(15, 15))  # Großes Padding unten
+    tk.Label(msg_content, text=f"User: Nachricht {i}", anchor="e", relief="solid", wraplength=chat_wraplength).grid(
+        row=i * 2, column=4, columnspan=3, sticky="e", pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
 
     # Leerraum für die Agentenseite
     tk.Label(msg_content, text="", anchor="w").grid(
-        row=i * 2, column=0, columnspan=3, pady=(15, 15))  # Gleicher Platzbedarf
+        row=i * 2, column=0, columnspan=3, pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
 # Unten: Steuerung
 lower_frame = ttk.Frame(page1)
 lower_frame.pack(fill="x", pady=10)
