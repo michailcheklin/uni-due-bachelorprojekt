@@ -70,6 +70,7 @@ msg_canvas.configure(yscrollcommand=msg_scrollbar.set)
 msg_scrollbar.pack(side="right", fill="y")
 msg_canvas.pack(side="left", fill="both", expand=True)
 
+# Dummy-Daten für den Chat
 for i in range(1, 21):
     ttk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid").grid(row=i, column=0, columnspan=3, sticky="w", pady=2)
     ttk.Label(msg_content, text=f"User: Nachricht {i}", anchor="e", relief="solid").grid(row=i, column=4, columnspan=3, sticky="e", pady=2)
@@ -130,6 +131,7 @@ doc_canvas.configure(yscrollcommand=doc_scrollbar.set)
 doc_scrollbar.grid(row=1, column=1, sticky="ns")
 doc_canvas.grid(row=1, column=0, sticky="nsew")
 
+# Dummy-Daten für die Liste der angezeigten Arztbriefe
 for i in range(1, 11):
     ttk.Label(doc_content, text=f"Dokument {i}", relief="solid").grid(row=i, column=0, sticky="w", pady=2)
     ttk.Button(doc_content, text="🗑", command=lambda: on_button_click("Löschen")).grid(row=i, column=1, sticky="e")
