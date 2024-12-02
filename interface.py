@@ -132,8 +132,13 @@ for idx, label in enumerate(["Vorname", "Nachname", "Geburtsdatum"], start=1):
 right_frame = ttk.Frame(user_info_frame)
 right_frame.pack(side="right", fill="both", expand=True, padx=10)
 
-ttk.Label(right_frame, text="Anamnese").grid(row=0, column=0, sticky="w")
-ttk.Button(right_frame, text="Arztbrief hochladen", command=upload_file).grid(row=0, column=1, padx=5)
+# Erstelle den Container-Frame
+upload_frame = ttk.Frame(right_frame)
+upload_frame.grid(row=0, column=0, sticky="w")  # Position des Containers im übergeordneten Widget
+
+# Füge die Elemente in den Container ein
+ttk.Label(upload_frame, text="Anamnese").grid(row=0, column=0, sticky="w")
+ttk.Button(upload_frame, text="Arztbrief hochladen", command=upload_file).grid(row=0, column=1, padx=5)
 
 doc_canvas = tk.Canvas(right_frame)
 doc_scrollbar = ttk.Scrollbar(right_frame, orient="vertical", command=doc_canvas.yview)
