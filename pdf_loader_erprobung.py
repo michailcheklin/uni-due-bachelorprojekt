@@ -4,8 +4,10 @@ import asyncio
 import time
 from langchain_community.document_loaders import PyPDFLoader
 
-async def load_pdf():
-    file_path = "./Synthetische Arztbriefe.pdf"
+
+
+
+async def load_pdf(file_path):
     loader = PyPDFLoader(file_path)
     pages = []
 
@@ -21,7 +23,8 @@ async def load_pdf():
     return pages
 
 if __name__ == "__main__":
+    test_file_path = "./Synthetische Arztbriefe.pdf"
     start_time = time.time()
-    asyncio.run(load_pdf())
+    asyncio.run(load_pdf(test_file_path))
     end_time = time.time()
     print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")
