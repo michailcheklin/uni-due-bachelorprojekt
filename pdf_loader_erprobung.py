@@ -5,15 +5,13 @@ import time
 from langchain_community.document_loaders import PyPDFLoader
 
 
-
-
 async def load_pdf(file_path):
     # Zuerst wird das PDF-Dokument geladen.
     loader = PyPDFLoader(file_path)
 
     # Dann werden die Metadaten und der Inhalt jeder Seite
     # extrahiert und auf der Konsole ausgegeben zur Demonstration,
-    # dass wir die Strings aus der PDF erfolgreich extrahiert haben.
+    # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
     pages = []
     page_number = 1
     async for page in loader.alazy_load():
@@ -27,8 +25,7 @@ async def load_pdf(file_path):
     return pages
 
 if __name__ == "__main__":
-
-    # Test mit einer Beispiel-PDF: Den synthetisch generierten Arztbriefen
+    # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
     # mit dem Zweck, den Fall, dass der Zugriff auf MIMIC-IV länger dauern sollte,
     # abdecken zu können
     test_file_path = "./Synthetische Arztbriefe.pdf"
