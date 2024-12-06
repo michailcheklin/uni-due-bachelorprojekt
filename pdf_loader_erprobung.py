@@ -1,6 +1,7 @@
 # Beispiel stammt aus https://python.langchain.com/docs/how_to/document_loader_pdf/
 
 import asyncio
+import time
 from langchain_community.document_loaders import PyPDFLoader
 
 async def load_pdf():
@@ -20,4 +21,7 @@ async def load_pdf():
     return pages
 
 if __name__ == "__main__":
+    start_time = time.time()
     asyncio.run(load_pdf())
+    end_time = time.time()
+    print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")
