@@ -147,6 +147,7 @@ question_entry = ttk.Entry(lower_frame)
 question_entry.grid(row=0, column=2, columnspan=3, padx=5)
 question_entry.insert(0, "Frage senden")
 question_entry.bind("<FocusIn>", lambda e: question_entry.delete(0, tk.END) if question_entry.get() == "Frage senden" else None)
+question_entry.bind("<FocusOut>", lambda e: question_entry.insert(0, "Frage senden") if question_entry.get() == "" else question_entry.get())
 
 # Senden-Button
 ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt()).grid(row=0, column=5, padx=5)
@@ -185,6 +186,7 @@ for idx, label in enumerate(labels, start=1):
     if label == labels[2]:
         frame_entry.insert(0, "TT.MM.JJJJ")
         frame_entry.bind("<FocusIn>", lambda event: frame_entry.delete(0, tk.END) if frame_entry.get() == "TT.MM.JJJJ" else None)
+        frame_entry.bind("<FocusOut>", lambda  event: frame_entry.insert(0, "TT.MM.JJJJ") if frame_entry.get() == "" else frame_entry.get())
 
 # Rechter Bereich
 # Erstellung des Untercontainers für den Dokumentenupload
