@@ -64,7 +64,7 @@ notebook.pack(fill="both", expand=True)
 
 # Seite 1: Chat
 page1 = ttk.Frame(notebook)
-notebook.add(page1, text="Chat Interface")
+notebook.add(page1, text="Chat")
 
 # Seite 2: Benutzerdaten
 page2 = ttk.Frame(notebook)
