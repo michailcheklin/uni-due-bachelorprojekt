@@ -33,6 +33,12 @@ def user_settings_upload_ehr():
 def user_settings_delete_ehr():
     log_action("Arztbrief gelöscht")
 
+# Hilfsmethoden:
+def bind_placeholder_to_textfield(textfield, placeholder):
+    textfield.insert(0, placeholder)
+    textfield.bind("<FocusIn>", lambda e: textfield.delete(0,tk.END) if textfield.get() == placeholder else None)
+    textfield.bind("<FocusOut>", lambda e: textfield.insert(0,placeholder) if textfield.get() == "" else textfield.get())
+
 
 # Hauptfenster, Definition relevanter Parameter
 # wie der Standardschriftart und -Größe
@@ -146,9 +152,7 @@ ttk.Button(lower_frame, text="Arztbrief hochladen", command=chat_attach_ehr).gri
 question_entry = ttk.Entry(lower_frame)
 question_entry.grid(row=0, column=2, columnspan=3, padx=5)
 question_entry_placeholder="Frage senden"
-question_entry.insert(0, question_entry_placeholder)
-question_entry.bind("<FocusIn>", lambda e: question_entry.delete(0, tk.END) if question_entry.get() == question_entry_placeholder else None)
-question_entry.bind("<FocusOut>", lambda e: question_entry.insert(0, question_entry_placeholder) if question_entry.get() == "" else question_entry.get())
+bind_placeholder_to_textfield(question_entry, question_entry_placeholder)
 
 # Senden-Button
 ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt()).grid(row=0, column=5, padx=5)
@@ -186,10 +190,7 @@ for idx, label in enumerate(labels, start=1):
     frame_entry.grid(row=idx, column=1)
     if label == labels[2]:
         frame_entry_label = "TT.MM.JJJJ"
-        frame_entry.insert(0, frame_entry_label)
-        frame_entry.bind("<FocusIn>", lambda event: frame_entry.delete(0, tk.END) if frame_entry.get() == frame_entry_label else None)
-        frame_entry.bind("<FocusOut>", lambda  event: frame_entry.insert(0, frame_entry_label) if frame_entry.get() == "" else frame_entry.get())
-
+        bind_placeholder_to_textfield(frame_entry, frame_entry_label)
 # Rechter Bereich
 # Erstellung des Untercontainers für den Dokumentenupload
 right_frame = ttk.Frame(user_info_frame)
