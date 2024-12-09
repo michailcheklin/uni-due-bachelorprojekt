@@ -2,15 +2,37 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 from datetime import datetime
 
-# Funktion für Button-Klicks
-def on_button_click(button_label):
+# Logger-Funktion
+# Zur Erweiterbarkeit wird diese für das Logging benutzt
+# anstelle des normalen print()
+# Aktuell wird zusätzlich die Zeit
+# auf die Millisekunde genau mit geloggt.
+def log_action(action):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
-    print(f"{timestamp}: {button_label} gedrückt")
+    print(f"{timestamp}: {action}")
 
-def upload_file():
+# Methoden pro Button/Dateiupload,
+# um die einzelnen Funktionen modularer
+# implementieren zu können
+def chat_add_conversation():
+    log_action("Konversation hinzugefügt")
+
+def chat_send_prompt():
+    log_action("Prompt gesendet")
+
+def chat_attach_ehr():
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
-        print(f"PDF Datei hochgeladen: {file}")
+        log_action("Arztbrief an Chatnachricht angehängt")
+
+def user_settings_upload_ehr():
+    file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
+    if file:
+        log_action("Arztbrief hochgeladen über Benutzereinstellungen")
+
+def user_settings_delete_ehr():
+    log_action("Arztbrief gelöscht")
+
 
 # Hauptfenster, Definition relevanter Parameter
 # wie der Standardschriftart und -Größe
@@ -46,7 +68,7 @@ conversation_frame.pack(side="left", fill="y", padx=10, pady=10)
 
 # Hier wird der gelabelte Button zum Erstellen von Konversationen implementiert
 ttk.Label(conversation_frame, text="Konversationen").grid(row=0, column=0, sticky="w")
-ttk.Button(conversation_frame, text="+", command=lambda: on_button_click("+")).grid(row=0, column=1, sticky="e")
+ttk.Button(conversation_frame, text="+", command=lambda: chat_add_conversation()).grid(row=0, column=1, sticky="e")
 
 # Hier kommen die erstellten Konversationen hin.
 conv_list_frame = tk.Frame(conversation_frame, borderwidth=1, relief="solid")
@@ -117,7 +139,7 @@ lower_frame.pack(fill="x", pady=10)
 ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook.select(page2)).grid(row=0, column=0, padx=5)
 
 # Button "Arztbrief hochladen" - Erlaubt ein Dokument an die Anfrage zu hängen
-ttk.Button(lower_frame, text="Arztbrief hochladen", command=upload_file).grid(row=0, column=1, padx=5)
+ttk.Button(lower_frame, text="Arztbrief hochladen", command=chat_attach_ehr).grid(row=0, column=1, padx=5)
 
 # Eingabefeld für die textuelle Frage,
 # wobei der Platzhaltertext auf die Funktion des Eingabebereichs hinweist
@@ -127,7 +149,7 @@ question_entry.insert(0, "Frage senden")
 question_entry.bind("<FocusIn>", lambda e: question_entry.delete(0, tk.END) if question_entry.get() == "Frage senden" else None)
 
 # Senden-Button
-ttk.Button(lower_frame, text="Senden", command=lambda: on_button_click("Senden")).grid(row=0, column=5, padx=5)
+ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt()).grid(row=0, column=5, padx=5)
 
 # --- Layout Seite 2 ---
 # Kopfbereich
@@ -179,7 +201,7 @@ upload_frame.grid(row=0, column=0, sticky="w")
 # zur Kennzeichnung der Funktionsweise der
 # Angabe der Anamnesedaten
 ttk.Label(upload_frame, text="Anamnese").grid(row=0, column=0, sticky="w")
-ttk.Button(upload_frame, text="Arztbrief hochladen", command=upload_file).grid(row=0, column=1, padx=5)
+ttk.Button(upload_frame, text="Arztbrief hochladen", command=user_settings_upload_ehr).grid(row=0, column=1, padx=5)
 
 # Canvas für die Anzeige aller hochgeladenen Dokumente
 # mit dazugehöriger Scrollbar
@@ -199,7 +221,7 @@ doc_canvas.grid(row=1, column=0, sticky="nsew")
 # Dummy-Daten für die Liste der angezeigten Arztbriefe
 for i in range(1, 11):
     ttk.Label(doc_content, text=f"Dokument {i}", relief="solid").grid(row=i, column=0, sticky="w", pady=2)
-    ttk.Button(doc_content, text="🗑", command=lambda: on_button_click("Löschen")).grid(row=i, column=1, sticky="e")
+    ttk.Button(doc_content, text="🗑", command=lambda: user_settings_delete_ehr()).grid(row=i, column=1, sticky="e")
 
 # Start des Interfaces
 root.mainloop()
