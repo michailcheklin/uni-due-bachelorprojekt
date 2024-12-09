@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 from datetime import datetime
 
+
 # Logger-Funktion
 # Zur Erweiterbarkeit wird diese für das Logging benutzt
 # anstelle des normalen print()
@@ -11,33 +12,40 @@ def log_action(action):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
     print(f"{timestamp}: {action}")
 
+
 # Methoden pro Button/Dateiupload,
 # um die einzelnen Funktionen modularer
 # implementieren zu können
 def chat_add_conversation():
     log_action("Konversation hinzugefügt")
 
+
 def chat_send_prompt():
     log_action("Prompt gesendet")
+
 
 def chat_attach_ehr():
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         log_action("Arztbrief an Chatnachricht angehängt")
 
+
 def user_settings_upload_ehr():
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         log_action("Arztbrief hochgeladen über Benutzereinstellungen")
 
+
 def user_settings_delete_ehr():
     log_action("Arztbrief gelöscht")
+
 
 # Hilfsmethoden:
 def bind_placeholder_to_textfield(textfield, placeholder):
     textfield.insert(0, placeholder)
-    textfield.bind("<FocusIn>", lambda e: textfield.delete(0,tk.END) if textfield.get() == placeholder else None)
-    textfield.bind("<FocusOut>", lambda e: textfield.insert(0,placeholder) if textfield.get() == "" else textfield.get())
+    textfield.bind("<FocusIn>", lambda e: textfield.delete(0, tk.END) if textfield.get() == placeholder else None)
+    textfield.bind("<FocusOut>",
+                   lambda e: textfield.insert(0, placeholder) if textfield.get() == "" else textfield.get())
 
 
 # Hauptfenster, Definition relevanter Parameter
@@ -123,7 +131,8 @@ chat_wraplength = 300
 for i in range(1, 21):
     # Agentennachricht (linksbündig, großer Leerraum rechts)
     tk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid", wraplength=chat_wraplength).grid(
-        row=i * 2 - 1, column=0, columnspan=3, sticky="w", pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
+        row=i * 2 - 1, column=0, columnspan=3, sticky="w",
+        pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
 
     # Leerraum für die User-Seite
     tk.Label(msg_content, text="", anchor="e").grid(
@@ -131,7 +140,8 @@ for i in range(1, 21):
 
     # Usernachricht (rechtsbündig, großer Leerraum links)
     tk.Label(msg_content, text=f"User: Nachricht {i}", anchor="e", relief="solid", wraplength=chat_wraplength).grid(
-        row=i * 2, column=4, columnspan=3, sticky="e", pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
+        row=i * 2, column=4, columnspan=3, sticky="e",
+        pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
 
     # Leerraum für die Agentenseite
     tk.Label(msg_content, text="", anchor="w").grid(
@@ -142,7 +152,8 @@ lower_frame = ttk.Frame(page1)
 lower_frame.pack(fill="x", pady=10)
 
 # Button "Benutzerinfo bearbeiten" - Führt zu Seite 2: Benutzerinformationen
-ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook.select(page2)).grid(row=0, column=0, padx=5)
+ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook.select(page2)).grid(row=0, column=0,
+                                                                                                     padx=5)
 
 # Button "Arztbrief hochladen" - Erlaubt ein Dokument an die Anfrage zu hängen
 ttk.Button(lower_frame, text="Arztbrief hochladen", command=chat_attach_ehr).grid(row=0, column=1, padx=5)
@@ -151,7 +162,7 @@ ttk.Button(lower_frame, text="Arztbrief hochladen", command=chat_attach_ehr).gri
 # wobei der Platzhaltertext auf die Funktion des Eingabebereichs hinweist
 question_entry = ttk.Entry(lower_frame)
 question_entry.grid(row=0, column=2, columnspan=3, padx=5)
-question_entry_placeholder="Frage senden"
+question_entry_placeholder = "Frage senden"
 bind_placeholder_to_textfield(question_entry, question_entry_placeholder)
 
 # Senden-Button
