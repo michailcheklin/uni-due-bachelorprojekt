@@ -177,14 +177,14 @@ left_frame = ttk.Frame(user_info_frame)
 left_frame.pack(side="left", fill="y", padx=10)
 
 # Label und Eingabefelder erstellen
-for idx, label in enumerate(["Vorname", "Nachname", "Geburtsdatum"], start=1):
+labels = ["Vorname", "Nachname", "Geburtsdatum"]
+for idx, label in enumerate(labels, start=1):
     ttk.Label(left_frame, text=label).grid(row=idx, column=0, sticky="w")
-    entry = ttk.Entry(left_frame)
-    entry.grid(row=idx, column=1)
-    if label == "Geburtsdatum":
-        entry.insert(0, "TT.MM.JJJJ")
-        entry.bind("<FocusIn>", lambda entry: entry.delete(0, tk.END) if entry.get() == "TT.MM.JJJJ" else None)
-        # TODO - Das Geburtsdatumfeld fixen, sodass "TT.MM.JJJJ" nicht als echter Text, sondern nur als Placeholder erscheint.
+    frame_entry = ttk.Entry(left_frame)
+    frame_entry.grid(row=idx, column=1)
+    if label == labels[2]:
+        frame_entry.insert(0, "TT.MM.JJJJ")
+        frame_entry.bind("<FocusIn>", lambda event: frame_entry.delete(0, tk.END) if frame_entry.get() == "TT.MM.JJJJ" else None)
 
 # Rechter Bereich
 # Erstellung des Untercontainers für den Dokumentenupload
