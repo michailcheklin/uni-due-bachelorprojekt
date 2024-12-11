@@ -38,7 +38,7 @@ async def embed_pages(extracted_pdf, pages_to_embed):
     pass
 
 async def embed_query(query):
-    return embeddings_model.embed_query("Welche beiden Patienten wurden behandelt?")
+    return embeddings_model.embed_query(query)
     pass
 
 if __name__ == "__main__":
