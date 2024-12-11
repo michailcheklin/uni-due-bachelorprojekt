@@ -38,6 +38,11 @@ if __name__ == "__main__":
     end_time = time.time()
     print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")
 
+    # Hier werden 2 Seiten testweise embeddet.
+    # Ein Embedding ist ein Vektor aus Zahlen,
+    # der die Ähnlichkeit zweier Textabschnitte beschreibt.
+    # Die Vektordaten können mit einer Ähnlichkeitsmetrik
+    # zur weiteren Interpretation verarbeitet werden
     start_time = time.time()
     pages_to_embed = [12, 85]
     embeddings = embeddings_model.embed_documents([extracted_pdf[x - 1].page_content for x in pages_to_embed])
