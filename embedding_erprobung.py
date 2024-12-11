@@ -28,6 +28,7 @@ async def load_pdf(file_path):
 
     return pages
 
+
 if __name__ == "__main__":
     # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
     # mit dem Zweck, den Fall, dass der Zugriff auf MIMIC-IV länger dauern sollte,
@@ -51,3 +52,9 @@ if __name__ == "__main__":
     end_time = time.time()
     print(f"Zeit zum Embedding der Seiten {pages_to_embed} des PDF-Dokuments: {end_time - start_time} Sekunden")
 
+    start_time = time.time()
+    embedded_query = embeddings_model.embed_query("Welche beiden Patienten wurden behandelt?")
+    slice_length_of_embedded_query = 5
+    print(f"Die letzten {slice_length_of_embedded_query} Einträge des Vektors der Anfrage lauten {embedded_query[:5]}")
+    end_time = time.time()
+    print(f"Zeit zum Senden einer Embedding-Anfrage: {end_time - start_time} Sekunden")
