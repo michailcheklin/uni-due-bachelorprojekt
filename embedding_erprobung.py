@@ -39,10 +39,10 @@ if __name__ == "__main__":
     print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")
 
     start_time = time.time()
-    page_to_embed = 85
-    embeddings = embeddings_model.embed_documents([extracted_pdf[page_to_embed-1].page_content])
+    pages_to_embed = [12, 85]
+    embeddings = embeddings_model.embed_documents([extracted_pdf[x - 1].page_content for x in pages_to_embed])
     print(f"Anzahl der embeddeten Seiten: {len(embeddings)}")
     print(f"Anzahl der Embeddings pro Seiten: {[len(embeddings[i]) for i in range(len(embeddings))]}")
     end_time = time.time()
-    print(f"Zeit zum Embedding der Seite {page_to_embed} des PDF-Dokuments: {end_time - start_time} Sekunden")
+    print(f"Zeit zum Embedding der Seiten {pages_to_embed} des PDF-Dokuments: {end_time - start_time} Sekunden")
 
