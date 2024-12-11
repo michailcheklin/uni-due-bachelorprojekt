@@ -68,7 +68,7 @@ if __name__ == "__main__":
     # Form vor und so kann anhand eines Ähnlichkeitsmaßes
     # die Ähnlichkeit zu Informationen aus dem Dokument
     # bestimmt werden.
-    query = "Welche beiden Patienten wurden behandelt?"
+    query = "Welche beiden Patienten wurden in den vorliegenden Dokumentenseiten behandelt?"
     slice_length_of_embedded_query = 5
     start_time = time.time()
     embedded_query = asyncio.run(embed_query(query))
