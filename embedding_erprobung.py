@@ -62,6 +62,12 @@ if __name__ == "__main__":
     end_time = time.time()
     print(f"Zeit zum Embedding der Seiten {pages_to_embed} des PDF-Dokuments: {end_time - start_time} Sekunden")
 
+    # Die Anfrage wird ebenfalls in einen
+    # numerischen Vektor embedded.
+    # So liegt die Anfrage in numerischer
+    # Form vor und so kann anhand eines Ähnlichkeitsmaßes
+    # die Ähnlichkeit zu Informationen aus dem Dokument
+    # bestimmt werden.
     query = "Welche beiden Patienten wurden behandelt?"
     slice_length_of_embedded_query = 5
     start_time = time.time()
