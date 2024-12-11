@@ -30,16 +30,13 @@ async def load_pdf(file_path):
 
 
 async def embed_pages(extracted_pdf, pages_to_embed):
-    #pages_to_embed = [12, 85]
     embeddings = embeddings_model.embed_documents([extracted_pdf[x - 1].page_content for x in pages_to_embed])
     print(f"Anzahl der embeddeten Seiten: {len(embeddings)}")
     print(f"Anzahl der Embeddings pro Seiten: {[len(embeddings[i]) for i in range(len(embeddings))]}")
     return embeddings
-    pass
 
 async def embed_query(query):
     return embeddings_model.embed_query(query)
-    pass
 
 if __name__ == "__main__":
     # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
