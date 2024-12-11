@@ -29,6 +29,14 @@ async def load_pdf(file_path):
     return pages
 
 
+async def embed_pages(extracted_pdf, pages_to_embed):
+    #pages_to_embed = [12, 85]
+    embeddings = embeddings_model.embed_documents([extracted_pdf[x - 1].page_content for x in pages_to_embed])
+    print(f"Anzahl der embeddeten Seiten: {len(embeddings)}")
+    print(f"Anzahl der Embeddings pro Seiten: {[len(embeddings[i]) for i in range(len(embeddings))]}")
+    return embeddings
+    pass
+
 if __name__ == "__main__":
     # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
     # mit dem Zweck, den Fall, dass der Zugriff auf MIMIC-IV länger dauern sollte,
@@ -46,9 +54,7 @@ if __name__ == "__main__":
     # zur weiteren Interpretation verarbeitet werden
     start_time = time.time()
     pages_to_embed = [12, 85]
-    embeddings = embeddings_model.embed_documents([extracted_pdf[x - 1].page_content for x in pages_to_embed])
-    print(f"Anzahl der embeddeten Seiten: {len(embeddings)}")
-    print(f"Anzahl der Embeddings pro Seiten: {[len(embeddings[i]) for i in range(len(embeddings))]}")
+    embeddings = asyncio.run(embed_pages(extracted_pdf, pages_to_embed))
     end_time = time.time()
     print(f"Zeit zum Embedding der Seiten {pages_to_embed} des PDF-Dokuments: {end_time - start_time} Sekunden")
 
