@@ -36,20 +36,22 @@ async def load_pdf(file_path):
 # Anmerkung: Echte Absatzgrenzen markiert mit \n\n, weil
 # Zeilenumbrüche in den Kommentaren für bessere Übersichtlichkeit
 # eingefügt wurden):
-# "In mathematics and physics, a vector space (also called a linear space)
-# is a set whose elements, often called vectors, can be added together and
-# multiplied ("scaled") by numbers called scalars. The operations of vector
-# addition and scalar multiplication must satisfy certain requirements, called
-# vector axioms. Real vector spaces and complex vector spaces are kinds of vector
-# spaces based on different kinds of scalars: real numbers and complex numbers.
-# Scalars can also be, more generally, elements of any field.
-# \n\n
-# Vector spaces generalize Euclidean vectors, which allow modeling of
-# physical quantities (such as forces and velocity) that have not only a
-# magnitude, but also a direction. The concept of vector spaces is fundamental
-# for linear algebra, together with the concept of matrices, which allows
-# computing in vector spaces. This provides a concise and synthetic way for
-# manipulating and studying systems of linear equations."
+# "
+#   In mathematics and physics, a vector space (also called a linear space)
+#   is a set whose elements, often called vectors, can be added together and
+#   multiplied ("scaled") by numbers called scalars. The operations of vector
+#   addition and scalar multiplication must satisfy certain requirements, called
+#   vector axioms. Real vector spaces and complex vector spaces are kinds of vector
+#   spaces based on different kinds of scalars: real numbers and complex numbers.
+#   Scalars can also be, more generally, elements of any field.
+#   \n\n
+#   Vector spaces generalize Euclidean vectors, which allow modeling of
+#   physical quantities (such as forces and velocity) that have not only a
+#   magnitude, but also a direction. The concept of vector spaces is fundamental
+#   for linear algebra, together with the concept of matrices, which allows
+#   computing in vector spaces. This provides a concise and synthetic way for
+#   manipulating and studying systems of linear equations.
+# "
 # wird zu
 # [
 #   'In mathematics and physics, a vector space (also called a linear space) is a set whose elements, often called vectors, can be added together and multiplied ("scaled") by numbers called scalars',
