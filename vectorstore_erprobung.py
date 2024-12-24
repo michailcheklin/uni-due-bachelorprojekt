@@ -88,7 +88,7 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed):
 
 
 def query_vector_store(query_text, k=3):
-    results = vector_store.similarity_search_with_score(query_text, k=10)
+    results = vector_store.similarity_search_with_score(query_text, k=k)
     return results
 
 
@@ -108,7 +108,7 @@ if __name__ == "__main__":
     # Suchanfrage nach Similarity Score
     start_time = time.time()
     query = "Droht unmittelbare Gefahr?"
-    results = query_vector_store(query, k=1)
+    results = query_vector_store(query, k=10)
     end_time = time.time()
     print(f"Dauer der Suche: {end_time - start_time} Sekunden")
 
