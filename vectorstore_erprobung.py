@@ -104,15 +104,17 @@ def query_vector_store(query_text, k=3):
 
 
 if __name__ == "__main__":
+    file_path_of_test_file = "Synthetische Arztbriefe.pdf"
+
     start_time = time.time()
-    extracted_pdf = asyncio.run(load_pdf("Synthetische Arztbriefe.pdf"))
+    extracted_pdf = asyncio.run(load_pdf(file_path_of_test_file))
     end_time = time.time()
     print(f"Dauer des Ladens der PDF-Datei: {end_time - start_time} Sekunden")
 
     # Seiten aus der PDF für das Embedding in den Vector Store
     start_time = time.time()
     pages_to_embed = [18]
-    embed_pages_to_vector_store(extracted_pdf, pages_to_embed, "Synthetische Arztbriefe.pdf")
+    embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_path_of_test_file)
     end_time = time.time()
     print(f"Dauer des Embeddings: {end_time - start_time} Sekunden")
 
