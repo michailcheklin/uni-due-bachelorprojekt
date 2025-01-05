@@ -103,6 +103,12 @@ def query_vector_store(query_text, k=3):
     return results
 
 
+def delete_from_vector_store(file_source):
+    vector_store.delete(where={"file_source": file_source})
+    vector_store.persist()
+    print(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
+
+
 if __name__ == "__main__":
     file_path_of_test_file = ".\\Synthetische Arztbriefe.pdf"
 
@@ -133,3 +139,11 @@ if __name__ == "__main__":
         print(f"{result.page_content}")
         print(f"Metadata: [{result.metadata}]")
         print(f"-" * 50)
+
+    delete_from_vector_store(file_path_of_test_file)
+
+    all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
+    for i, doc in enumerate(all_docs["documents"]):
+        print(f"Document {i + 1}: {doc}")
+        print(f"  Metadata: {all_docs['metadatas'][i]}")
+        print("-" * 40)
