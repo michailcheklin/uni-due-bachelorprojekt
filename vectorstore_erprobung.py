@@ -5,7 +5,6 @@ from langchain_community.document_loaders import PyPDFLoader
 from langchain_ollama import OllamaEmbeddings
 from langchain_community.vectorstores import Chroma
 
-
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
@@ -22,13 +21,14 @@ async def load_pdf(file_path):
     page_number = 1
     async for page in loader.alazy_load():
         pages.append(page)
-        print(f"Seite {page_number+1} geladen")
-        print(f"{pages[page_number-1].metadata}")
-        print(f"{pages[page_number-1].page_content}")
+        print(f"Seite {page_number + 1} geladen")
+        print(f"{pages[page_number - 1].metadata}")
+        print(f"{pages[page_number - 1].page_content}")
         print("")
         page_number += 1
 
     return pages
+
 
 # Diese Methode nimmt einen langen String an gibt einen String-Array bestehend aus
 # den Sätzen des Strings zurück.
@@ -67,7 +67,7 @@ def tokenize_page(page):
     # verwendeten PDFs aus Word exportiert sind, gelten 2 Zeilenumbrüche
     # als Absatzgrenze, da in solchen PDFs das Zeilenende, aber nicht Absatzende
     # bereits 1 Zeilenumbruch ist.
-    paragraphs = page.split("\n"*2)
+    paragraphs = page.split("\n" * 2)
 
     # Innerhalb der Absätze werden die Sätze nach Satzpunkten (.) getrennt.
     # Die einzelnen Sätze werden von Whitespaces an den Rändern bereinigt und
@@ -78,12 +78,21 @@ def tokenize_page(page):
     return sentences
 
 
-def embed_pages_to_vector_store(extracted_pdf, pages_to_embed):
+def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
     # Hier werden die Seiten in den Vector Store embedded
     for page in pages_to_embed:
-        page_content = extracted_pdf[page-1].page_content
+        page_content = extracted_pdf[page - 1].page_content
         sentences_of_page = tokenize_page(page_content)
-        vector_store.add_texts(sentences_of_page)
+
+        metadata = [
+            {
+                "file_source": file_source,
+                "page_number": page,
+                "sentence": i + 1
+            } for i in range(len(sentences_of_page))
+        ]
+
+        vector_store.add_texts(texts=sentences_of_page, metadatas=metadata)
 
     # Die Vektoren werden auf die Festplatte geschrieben.
     vector_store.persist()
@@ -96,14 +105,14 @@ def query_vector_store(query_text, k=3):
 
 if __name__ == "__main__":
     start_time = time.time()
-    extracted_pdf = asyncio.run( load_pdf("Synthetische Arztbriefe.pdf"))
+    extracted_pdf = asyncio.run(load_pdf("Synthetische Arztbriefe.pdf"))
     end_time = time.time()
     print(f"Dauer des Ladens der PDF-Datei: {end_time - start_time} Sekunden")
 
     # Seiten aus der PDF für das Embedding in den Vector Store
     start_time = time.time()
     pages_to_embed = [18]
-    embed_pages_to_vector_store(extracted_pdf, pages_to_embed)
+    embed_pages_to_vector_store(extracted_pdf, pages_to_embed, "Synthetische Arztbriefe.pdf")
     end_time = time.time()
     print(f"Dauer des Embeddings: {end_time - start_time} Sekunden")
 
@@ -121,6 +130,4 @@ if __name__ == "__main__":
         print(f"Similarity Score={score:3f}")
         print(f"{result.page_content}")
         print(f"Metadata: [{result.metadata}]")
-        print(f"-"*50)
-
-
+        print(f"-" * 50)
