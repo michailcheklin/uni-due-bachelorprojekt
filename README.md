@@ -1,4 +1,4 @@
-# Bachelorprojekt WS 2024/25 Test-Agent
+# Bachelorprojekt WS 2024/25 Modulerprobungen
 
 ## Beschreibung
 In diesem Branch werden die Komponenten der Pipeline des Agenten erprobt. Dies dient zum besseren Verständnis der am Agenten beteiligten Komponenten und hilft, einen strukturierten Ansatz zur Annäherung an die finale Implementierung zu finden.
