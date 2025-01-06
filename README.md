@@ -8,6 +8,9 @@ Dieses Bachelorprojekt verfolgt das Ziel, ein Agent-Interface zur Vereinfachung 
 * `modul-erprobungen`: In diesem Branch wurde das Verständnis für die für den Agenten nötigen Komponenten der Pipeline gewonnen
 * `finaler-agent`: Dieser Branch enthält das finale Produkt (Stand 05.01.2025 steht die Verbindung zwischen GUI und Agent noch nicht, da noch das Verständnis, wie Retrieval funktioniert fehlt)
 
+Zum Wechseln des Branch führen Sie folgenden Befehl aus:
+`git checkout <branch-name>`
+
 ## Installation
 Zuerst ist erforderlich, folgende Software zu installieren:
 * Git (https://git-scm.com/), für den Klonvorgang
