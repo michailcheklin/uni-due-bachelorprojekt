@@ -9,7 +9,9 @@ Dieses Bachelorprojekt verfolgt das Ziel, ein Agent-Interface zur Vereinfachung 
 * `finaler-agent`: Dieser Branch enthält das finale Produkt (Stand 05.01.2025 steht die Verbindung zwischen GUI und Agent noch nicht, da noch das Verständnis, wie Retrieval funktioniert fehlt)
 
 Zum Wechseln des Branch führen Sie folgenden Befehl aus:
-`git checkout <branch-name>`
+```bash
+git checkout <branch-name>
+```
 
 ## Installation
 Zuerst ist erforderlich, folgende Software zu installieren:
