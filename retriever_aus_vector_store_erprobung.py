@@ -1,0 +1,177 @@
+# Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
+import asyncio
+import time
+from langchain_community.document_loaders import PyPDFLoader
+from langchain_ollama import OllamaEmbeddings
+from langchain_community.vectorstores import Chroma
+from langchain_core.runnables import chain
+
+embeddings_model = OllamaEmbeddings(model="llama3.2")
+vector_store_directory = "./vector_store"
+vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
+retriever = vector_store.as_retriever()
+
+
+async def load_pdf(file_path):
+    # Zuerst wird das PDF-Dokument geladen.
+    loader = PyPDFLoader(file_path)
+
+    # Dann werden die Metadaten und der Inhalt jeder Seite
+    # extrahiert und auf der Konsole ausgegeben zur Demonstration,
+    # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
+    pages = []
+    page_number = 1
+    async for page in loader.alazy_load():
+        pages.append(page)
+        print(f"Seite {page_number + 1} geladen")
+        print(f"{pages[page_number - 1].metadata}")
+        print(f"{pages[page_number - 1].page_content}")
+        print("")
+        page_number += 1
+
+    return pages
+
+
+# Diese Methode nimmt einen langen String an gibt einen String-Array bestehend aus
+# den Sätzen des Strings zurück.
+# Beispiel (Quelle: https://en.wikipedia.org/wiki/Vector_space)
+# Anmerkung: Echte Absatzgrenzen markiert mit \n\n, weil
+# Zeilenumbrüche in den Kommentaren für bessere Übersichtlichkeit
+# eingefügt wurden):
+# "
+#   In mathematics and physics, a vector space (also called a linear space)
+#   is a set whose elements, often called vectors, can be added together and
+#   multiplied ("scaled") by numbers called scalars. The operations of vector
+#   addition and scalar multiplication must satisfy certain requirements, called
+#   vector axioms. Real vector spaces and complex vector spaces are kinds of vector
+#   spaces based on different kinds of scalars: real numbers and complex numbers.
+#   Scalars can also be, more generally, elements of any field.
+#   \n\n
+#   Vector spaces generalize Euclidean vectors, which allow modeling of
+#   physical quantities (such as forces and velocity) that have not only a
+#   magnitude, but also a direction. The concept of vector spaces is fundamental
+#   for linear algebra, together with the concept of matrices, which allows
+#   computing in vector spaces. This provides a concise and synthetic way for
+#   manipulating and studying systems of linear equations.
+# "
+# wird zu
+# [
+#   'In mathematics and physics, a vector space (also called a linear space) is a set whose elements, often called vectors, can be added together and multiplied ("scaled") by numbers called scalars',
+#   'The operations of vector addition and scalar multiplication must satisfy certain requirements, called vector axioms',
+#   'Real vector spaces and complex vector spaces are kinds of vector spaces based on different kinds of scalars: real numbers and complex numbers',
+#   'Scalars can also be, more generally, elements of any field',
+#   'Vector spaces generalize Euclidean vectors, which allow modeling of physical quantities (such as forces and velocity) that have not only a magnitude, but also a direction',
+#   'The concept of vector spaces is fundamental for linear algebra, together with the concept of matrices, which allows computing in vector spaces',
+#   'This provides a concise and synthetic way for manipulating and studying systems of linear equations'
+# ]
+def tokenize_page(page):
+    # Unter der besprochenen Annahme, dass die im Bachelorprojekt
+    # verwendeten PDFs aus Word exportiert sind, gelten 2 Zeilenumbrüche
+    # als Absatzgrenze, da in solchen PDFs das Zeilenende, aber nicht Absatzende
+    # bereits 1 Zeilenumbruch ist.
+    paragraphs = page.split("\n" * 2)
+
+    # Innerhalb der Absätze werden die Sätze nach Satzpunkten (.) getrennt.
+    # Die einzelnen Sätze werden von Whitespaces an den Rändern bereinigt und
+    # so leer gewordene Strings (wenn versehentlich 2 Punkte nacheinander stehen)
+    # verworfen
+    sentences = [sentence.strip() for paragraph in paragraphs for sentence in paragraph.split('.') if sentence]
+    print(sentences)
+    return sentences
+
+
+def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
+    # Hier werden die Seiten in den Vector Store embedded
+    for page in pages_to_embed:
+        page_content = extracted_pdf[page - 1].page_content
+        sentences_of_page = tokenize_page(page_content)
+
+        metadata = [
+            {
+                "file_source": file_source,
+                "page_number": page,
+                "sentence": i + 1
+            } for i in range(len(sentences_of_page))
+        ]
+
+        vector_store.add_texts(texts=sentences_of_page, metadatas=metadata)
+
+    # Die Vektoren werden auf die Festplatte geschrieben.
+    vector_store.persist()
+
+
+def delete_from_vector_store(file_source):
+    vector_store.delete(where={"file_source": file_source})
+    vector_store.persist()
+    print(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
+
+
+
+def print_all_vectors():
+    # Dies ist eine Debug-Methode zum Überprüfen,
+    # ob Datenbankoperationen korrekt ausgeführt wurden.
+    # WICHTIG: Dieser Code greift auf eine geschützte Variable
+    # (gekennzeichnet mit einem Unterstrich davor) zu, deswegen wird dieser
+    # Code nur zum Debugging benutzt.
+    all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
+
+    # Prüfe, ob der Vector Store leer ist
+    if all_docs["documents"]:
+        # Wenn der Vector Store nicht leer ist,
+        # werden alle Vektoren mit ihren Metadaten ausgegeben.
+        for i, doc in enumerate(all_docs["documents"]):
+            print(f"Dokument {i + 1}: {doc}")
+            print(f"  Metadata: {all_docs['metadatas'][i]}")
+            print("-" * 40)
+    else:
+        # Ist der Vector Store leer, so wird eine entsprechende
+        # Meldung ausgegeben
+        print("Der Vector Store ist leer.")
+
+
+
+def invoke_retriever(query_text, k=3):
+    @chain
+    def retrieve(query_text, k=3):
+        docs, scores = zip(*vector_store.similarity_search_with_score(query_text, k=k))
+        for doc, score in zip(docs, scores):
+            doc.metadata["score"] = score
+
+        return docs
+
+    return retrieve.invoke(query_text, k=k)
+
+
+if __name__ == "__main__":
+    file_path_of_test_file = ".\\Synthetische Arztbriefe.pdf"
+
+    start_time = time.time()
+    extracted_pdf = asyncio.run(load_pdf(file_path_of_test_file))
+    end_time = time.time()
+    print(f"Dauer des Ladens der PDF-Datei: {end_time - start_time} Sekunden")
+
+    # Seiten aus der PDF für das Embedding in den Vector Store
+    start_time = time.time()
+    pages_to_embed = [18]
+    embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_path_of_test_file)
+    end_time = time.time()
+    print(f"Dauer des Embeddings: {end_time - start_time} Sekunden")
+
+    # Suchanfrage nach Similarity Score
+    start_time = time.time()
+    query = "Droht unmittelbare Gefahr?"
+    results = invoke_retriever(query, k=5)
+    end_time = time.time()
+    print(f"Dauer der Suche mit Retriever: {end_time - start_time} Sekunden")
+
+    # Ergebnisse ausgeben
+    print("Suchergebnisse (nach Similarity Search):")
+
+    for result in results:
+        print(f"{result.page_content}")
+        print(f"Metadata: [{result.metadata}]")
+        print(f"-" * 50)
+
+    # Löschen aus dem Vector Store testen
+    delete_from_vector_store(file_path_of_test_file)
+    print_all_vectors()
