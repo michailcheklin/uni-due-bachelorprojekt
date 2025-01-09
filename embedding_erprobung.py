@@ -4,7 +4,7 @@ import asyncio
 import time
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_ollama import OllamaEmbeddings
-
+from config import print_intermediate_steps
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 
@@ -20,10 +20,11 @@ async def load_pdf(file_path):
     page_number = 1
     async for page in loader.alazy_load():
         pages.append(page)
-        print(f"Seite {page_number+1} geladen")
-        print(f"{pages[page_number-1].metadata}")
-        print(f"{pages[page_number-1].page_content}")
-        print("")
+        if print_intermediate_steps:
+            print(f"Seite {page_number+1} geladen")
+            print(f"{pages[page_number-1].metadata}")
+            print(f"{pages[page_number-1].page_content}")
+            print("")
         page_number += 1
 
     return pages
