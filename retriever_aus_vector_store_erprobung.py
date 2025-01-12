@@ -163,6 +163,10 @@ def print_all_vectors():
 # aufgerufen werden anstelle des Einsatzes von invoke_retriever.invoke(...).
 # Durch diese Arbeitsweise wird zusätzlich das Debugging vereinfacht
 def invoke_retriever(query_text, k=3):
+    # Der Chain-Decorator wird hier verwendet,
+    # da ich für Erprobungszwecke auch die Similarity-Scores mit ausgeben möchte.
+    # Normalerweise gibt der Retriever nur die Dokumente aus, s.
+    # https://python.langchain.com/docs/how_to/vectorstore_retriever/
     @chain
     def retrieve(query_text, k=3):
         docs, scores = zip(*vector_store.similarity_search_with_score(query_text, k=k))
