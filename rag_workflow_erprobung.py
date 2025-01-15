@@ -1,19 +1,21 @@
 # Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
 import asyncio
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_ollama import OllamaEmbeddings
+import os
+import time
+
+from dotenv import load_dotenv
 from langchain_chroma import Chroma
-from config import print_intermediate_steps
-from langchain_ollama.chat_models import ChatOllama
+from langchain_community.document_loaders import PyPDFLoader
 from langchain_community.tools.tavily_search import TavilySearchResults
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.tools import tool
+from langchain_ollama import OllamaEmbeddings
+from langchain_ollama.chat_models import ChatOllama
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
-from dotenv import load_dotenv
+
+from config import print_intermediate_steps
 from custom_exceptions import APIKeyError
-import os
-import time
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
@@ -160,6 +162,7 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
 
     # Die Vektoren werden auf die Festplatte geschrieben.
     # vector_store.persist()
+
 
 def call_llm(query):
     config = {"configurable": {"thread_id": str(1)}}
