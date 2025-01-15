@@ -22,7 +22,7 @@ vector_store_directory = "./vector_store"
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 retriever = vector_store.as_retriever()
 
-# Lade die Umgebungsvariablen aus der .env-Datei
+# Lade die Umgebungsvariablen aus der .env-Datei.
 # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
 # Die .env-Datei muss sich im obersten Ordner des Projekts befinden.
 # In der .env-Datei müssen die Keys für die zum Einsatz kommenden LLMs und Tools enthalten sein.
@@ -83,9 +83,9 @@ async def load_pdf(file_path):
     return pages
 
 
-# Diese Methode nimmt einen langen String an gibt einen String-Array bestehend aus
+# Diese Methode nimmt einen langen String an und gibt einen String-Array bestehend aus
 # den Sätzen des Strings zurück.
-# Beispiel (Quelle: https://en.wikipedia.org/wiki/Vector_space)
+# Beispiel (Quelle: https://en.wikipedia.org/wiki/Vector_space;
 # Anmerkung: Echte Absatzgrenzen markiert mit \n\n, weil
 # Zeilenumbrüche in den Kommentaren für bessere Übersichtlichkeit
 # eingefügt wurden):
@@ -172,6 +172,7 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
 #
 # Die finale Antwort wird von dieser Methode zurückgegeben.
 
+
 def call_llm(query):
     config = {"configurable": {"thread_id": str(1)}}
 
@@ -213,7 +214,7 @@ if __name__ == "__main__":
     end_time = time.time()
     print(f"Dauer des Ladens der PDF-Datei: {end_time - start_time} Sekunden")
 
-    # Seiten aus der PDF für das Embedding in den Vector Store
+    # Seiten aus der PDF-Datei für das Embedding in den Vector Store
     start_time = time.time()
     pages_to_embed = [18]
     embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_path_of_test_file)
