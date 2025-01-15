@@ -162,11 +162,20 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
 
     # Die Vektoren werden auf die Festplatte geschrieben.
     # vector_store.persist()
-
+# In dieser Methode werden Anfragen an den Agenten getätigt.
+# Zuerst werden basierend auf die Anfrage mit dem Retriever
+# die relevantesten Dokumente für die Anfrage extrahiert.
+#
+# Danach wird zusammen mit der Rolle des Systems und den extrahierten
+# Dokumenten eine Anfrage an das LLM formuliert. Bei Bedarf werden
+# Informationen aus dem Internet über Tavily bezogen.
+#
+# Die finale Antwort wird von dieser Methode zurückgegeben.
 
 def call_llm(query):
     config = {"configurable": {"thread_id": str(1)}}
 
+    # Rolle des Systems: Vereinfachung medizinischer Dokumente
     system_prompt = """Du bist ein Assistent zur Unterstützung des Verständnisses 
     medizinischer Dokumente. Versuche zuerst aus den gegebenen Dokumenten die Antwort
     zu formulieren. Sind nicht genug Informationen im Dokument vorhanden, benutze Tavily,
@@ -174,18 +183,21 @@ def call_llm(query):
 
     Die Dokumente sind: {context}"""
 
+    # Dokumente, die extrahiert wurden
     documents = invoke_retriever(query)
 
+    # Einsetzen des Kontextes in den System-Prompt
     system_prompt_formatted = system_prompt.format(context=documents)
 
+    # Der Message-Stream wird gesammelt, um die finale Antwort extrahieren zu können
     chunks = []
-
     for chunk in agent_executor.stream(
             {"messages": [SystemMessage(content=system_prompt_formatted), HumanMessage(content=query)]}, config):
         chunks.append(chunk)
         print(chunk)
         print("----")
 
+    # Extraktion und Rückgabe der Antwort
     last_chunk = chunks[-1]
     messages = last_chunk.get('agent', {}).get('messages', [])
     ai_message = messages[-1]
@@ -208,7 +220,7 @@ if __name__ == "__main__":
     end_time = time.time()
     print(f"Dauer des Embeddings: {end_time - start_time} Sekunden")
 
-    # Suchanfrage nach Similarity Score
+    # Anfrage an den Agenten
     start_time = time.time()
     query = "Droht unmittelbare Gefahr?"
     answer = call_llm(query)
