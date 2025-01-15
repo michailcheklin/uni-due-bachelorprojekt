@@ -3,7 +3,6 @@ import asyncio
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
-from langchain_core.runnables import chain
 from config import print_intermediate_steps
 from langchain_ollama.chat_models import ChatOllama
 from langchain_community.tools.tavily_search import TavilySearchResults
@@ -20,8 +19,6 @@ embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 retriever = vector_store.as_retriever()
-
-
 
 # Lade die Umgebungsvariablen aus der .env-Datei
 # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
@@ -44,37 +41,10 @@ model = ChatOllama(model="llama3.2")
 
 
 # In dieser Methode wird der Retriever mit der Rückgabe der
-# Similarity Scores aufgerufen.
-#
-# Der @chain-Decorator wandelt die Methode in ein Runnable um,
-# da das Langchain-Retrieval-Interface erfordert, dass die Methode Runnable ist.
-# Ein Runnable in LangChain ist eine abstrakte Basisklasse,
-# die für alle direkt ausführbaren Operationen verwendet wird.
-# Dies ermöglicht eine einheitliche Schnittstelle und erleichtert das Verketten
-# von Funktionen innerhalb eines LangChain-Workflows.
-#
-# Gleichzeitig besteht das Ziel, die Applikation für die Verständlichkeit
-# des Codes angemessen zu strukturieren. Darunter fällt auch das Ziel,
-# Komponentenaufrufe so einfach wie möglich zu machen.
-# Dies wird dadurch erreicht, dass das Retrieval geschieht,
-# indem in der Methode ein Runnable definiert wird, welches sofort aufgerufen wird.
-# So kann das Retrieval dennoch von außen als regulärer Funktionsaufruf invoke_retriever(...)
-# aufgerufen werden anstelle des Einsatzes von invoke_retriever.invoke(...).
-# Durch diese Arbeitsweise wird zusätzlich das Debugging vereinfacht
-
+# relevantesten Dokumente aus dem Vector Store
+# bzgl. der Suchanfrage aufgerufen.
 @tool
 def invoke_retriever(query_text):
-    # Der Chain-Decorator wird hier verwendet,
-    # da ich für Erprobungszwecke auch die Similarity-Scores mit ausgeben möchte.
-    # Normalerweise gibt der Retriever nur die Dokumente aus, s.
-    # https://python.langchain.com/docs/how_to/vectorstore_retriever/
-
-    '''
-    :param query_text: Anfragetext für das Retrieval
-    :param k: Anzahl der maximal zu findenden Suchergebnisse.
-    :return: Relevante Dokumente
-    '''
-
     return vector_store.similarity_search(query=query_text, k=6)
 
 
@@ -242,14 +212,11 @@ def call_llm(query):
         print(chunk)
         print("----")
 
-
     last_chunk = chunks[-1]
     messages = last_chunk.get('agent', {}).get('messages', [])
     ai_message = messages[-1]
     content = ai_message.content
     return content
-
-
 
 
 if __name__ == "__main__":
@@ -275,4 +242,3 @@ if __name__ == "__main__":
     print(f"Dauer der Verarbeitung durch LLM: {end_time - start_time} Sekunden")
     print(f"Benutzeranfrage: {query}")
     print(f"LLM-Antwort: {answer}")
-
