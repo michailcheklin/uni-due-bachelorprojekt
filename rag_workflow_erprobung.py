@@ -243,6 +243,13 @@ def call_llm(query):
         print("----")
 
 
+    last_chunk = chunks[-1]
+    messages = last_chunk.get('agent', {}).get('messages', [])
+    ai_message = messages[-1]
+    content = ai_message.content
+    return content
+
+
 
 
 if __name__ == "__main__":
@@ -263,8 +270,9 @@ if __name__ == "__main__":
     # Suchanfrage nach Similarity Score
     start_time = time.time()
     query = "Droht unmittelbare Gefahr?"
-    call_llm(query)
+    answer = call_llm(query)
     end_time = time.time()
     print(f"Dauer der Verarbeitung durch LLM: {end_time - start_time} Sekunden")
     print(f"Benutzeranfrage: {query}")
+    print(f"LLM-Antwort: {answer}")
 
