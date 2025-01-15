@@ -1,17 +1,94 @@
-# Hier wird der Workflow aus https://python.langchain.com/docs/concepts/rag/ mit Ollama
-# durchgeführt, welches auch das Tool Tavily besitzt
-
-
+# Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
 import asyncio
-import time
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_ollama import OllamaEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
+from langchain_core.runnables import chain
 from config import print_intermediate_steps
+from langchain_ollama.chat_models import ChatOllama
+from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.tools import tool
+from langgraph.checkpoint.memory import MemorySaver
+from langgraph.prebuilt import create_react_agent
+from dotenv import load_dotenv
+from custom_exceptions import APIKeyError
+import os
+import time
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
+retriever = vector_store.as_retriever()
+
+
+
+# Lade die Umgebungsvariablen aus der .env-Datei
+# Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
+# Die .env-Datei muss sich im obersten Ordner des Projekts befinden.
+# In der .env-Datei müssen die Keys für die zum Einsatz kommenden LLMs und Tools enthalten sein.
+load_dotenv()
+
+# Lade die API-Keys
+tavily_api_key = os.getenv('TAVILY_API_KEY')
+
+# Prüfe, ob die API-Keys korrekt geladen wurden.
+# Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
+if tavily_api_key is None:
+    raise APIKeyError('TAVILY_API_KEY: Fehler beim Laden')
+else:
+    print("TAVILY_API_KEY: Laden erfolgreich")
+
+# Initialisiere das LLM von Ollama
+model = ChatOllama(model="llama3.2")
+
+
+# In dieser Methode wird der Retriever mit der Rückgabe der
+# Similarity Scores aufgerufen.
+#
+# Der @chain-Decorator wandelt die Methode in ein Runnable um,
+# da das Langchain-Retrieval-Interface erfordert, dass die Methode Runnable ist.
+# Ein Runnable in LangChain ist eine abstrakte Basisklasse,
+# die für alle direkt ausführbaren Operationen verwendet wird.
+# Dies ermöglicht eine einheitliche Schnittstelle und erleichtert das Verketten
+# von Funktionen innerhalb eines LangChain-Workflows.
+#
+# Gleichzeitig besteht das Ziel, die Applikation für die Verständlichkeit
+# des Codes angemessen zu strukturieren. Darunter fällt auch das Ziel,
+# Komponentenaufrufe so einfach wie möglich zu machen.
+# Dies wird dadurch erreicht, dass das Retrieval geschieht,
+# indem in der Methode ein Runnable definiert wird, welches sofort aufgerufen wird.
+# So kann das Retrieval dennoch von außen als regulärer Funktionsaufruf invoke_retriever(...)
+# aufgerufen werden anstelle des Einsatzes von invoke_retriever.invoke(...).
+# Durch diese Arbeitsweise wird zusätzlich das Debugging vereinfacht
+
+@tool
+def invoke_retriever(query_text):
+    # Der Chain-Decorator wird hier verwendet,
+    # da ich für Erprobungszwecke auch die Similarity-Scores mit ausgeben möchte.
+    # Normalerweise gibt der Retriever nur die Dokumente aus, s.
+    # https://python.langchain.com/docs/how_to/vectorstore_retriever/
+
+    '''
+    :param query_text: Anfragetext für das Retrieval
+    :param k: Anzahl der maximal zu findenden Suchergebnisse.
+    :return: Relevante Dokumente
+    '''
+
+    return vector_store.similarity_search(query=query_text, k=6)
+
+
+# Initialisiere Suchtool Tavily
+search = TavilySearchResults(max_results=2, tavily_api_key=tavily_api_key)
+retrieve = invoke_retriever
+
+# Stelle die Tools zusammen
+tools = [search, retrieve]
+
+# Erstelle Agenten mit Anfragenspeicher
+memory = MemorySaver()
+agent_executor = create_react_agent(model, tools, checkpointer=memory)
+
 
 async def load_pdf(file_path):
     # Zuerst wird das PDF-Dokument geladen.
@@ -112,12 +189,7 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
         vector_store.add_texts(texts=sentences_of_page, metadatas=metadata)
 
     # Die Vektoren werden auf die Festplatte geschrieben.
-    vector_store.persist()
-
-
-def query_vector_store(query_text, k=3):
-    results = vector_store.similarity_search_with_score(query_text, k=k)
-    return results
+    # vector_store.persist()
 
 
 def delete_from_vector_store(file_source):
@@ -148,6 +220,31 @@ def print_all_vectors():
         print("Der Vector Store ist leer.")
 
 
+def call_llm(query):
+    config = {"configurable": {"thread_id": str(1)}}
+
+    system_prompt = """Du bist ein Assistent zur Unterstützung des Verständnisses 
+    medizinischer Dokumente. Versuche zuerst aus den gegebenen Dokumenten die Antwort
+    zu formulieren. Sind nicht genug Informationen im Dokument vorhanden, benutze Tavily,
+    um weitere Informationen zu suchen. Formuliere die Antwort kurz und prägnant.
+
+    Die Dokumente sind: {context}"""
+
+    documents = invoke_retriever(query)
+
+    system_prompt_formatted = system_prompt.format(context=documents)
+
+    chunks = []
+
+    for chunk in agent_executor.stream(
+            {"messages": [SystemMessage(content=system_prompt_formatted), HumanMessage(content=query)]}, config):
+        chunks.append(chunk)
+        print(chunk)
+        print("----")
+
+
+
+
 if __name__ == "__main__":
     file_path_of_test_file = ".\\Synthetische Arztbriefe.pdf"
 
@@ -166,17 +263,8 @@ if __name__ == "__main__":
     # Suchanfrage nach Similarity Score
     start_time = time.time()
     query = "Droht unmittelbare Gefahr?"
-    results = query_vector_store(query, k=10)
+    call_llm(query)
     end_time = time.time()
-    print(f"Dauer der Suche: {end_time - start_time} Sekunden")
-
-    # Ergebnisse ausgeben
-    print("Suchergebnisse (nach Similarity Search):")
-
-    for result, score in results:
-        print(f"Similarity Score={score:3f}")
-        print(f"{result.page_content}")
-        print(f"Metadata: [{result.metadata}]")
-        print(f"-" * 50)
-
+    print(f"Dauer der Verarbeitung durch LLM: {end_time - start_time} Sekunden")
+    print(f"Benutzeranfrage: {query}")
 
