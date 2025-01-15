@@ -161,35 +161,6 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
     # Die Vektoren werden auf die Festplatte geschrieben.
     # vector_store.persist()
 
-
-def delete_from_vector_store(file_source):
-    vector_store.delete(where={"file_source": file_source})
-    vector_store.persist()
-    print(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
-
-
-def print_all_vectors():
-    # Dies ist eine Debug-Methode zum Überprüfen,
-    # ob Datenbankoperationen korrekt ausgeführt wurden.
-    # WICHTIG: Dieser Code greift auf eine geschützte Variable
-    # (gekennzeichnet mit einem Unterstrich davor) zu, deswegen wird dieser
-    # Code nur zum Debugging benutzt.
-    all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
-
-    # Prüfe, ob der Vector Store leer ist
-    if all_docs["documents"]:
-        # Wenn der Vector Store nicht leer ist,
-        # werden alle Vektoren mit ihren Metadaten ausgegeben.
-        for i, doc in enumerate(all_docs["documents"]):
-            print(f"Dokument {i + 1}: {doc}")
-            print(f"  Metadata: {all_docs['metadatas'][i]}")
-            print("-" * 40)
-    else:
-        # Ist der Vector Store leer, so wird eine entsprechende
-        # Meldung ausgegeben
-        print("Der Vector Store ist leer.")
-
-
 def call_llm(query):
     config = {"configurable": {"thread_id": str(1)}}
 
