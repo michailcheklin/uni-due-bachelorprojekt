@@ -63,36 +63,7 @@ agent_executor = create_react_agent(model, tools, checkpointer=memory)
 
 
 
-def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
-    # TODO/Überlegung: Spätestens beim Verbinden des GUI implementieren,
-    #  dass das Embedding nicht ausgeführt wird, wenn bereits Vektoren aus
-    #  einer gleichnamigen Datei (anhand der Metadaten file_source) existieren,
-    #  damit keine Datei doppelt embedded wird.
-    #  Annahme 1: Innerhalb der Application werden die Dateien nie umbenannt
-    #  Annahme 2: Wird eine Datei aus der Benutzerseite gelöscht,
-    #  werden auch die zugehörigen Vektoren gelöscht, was Konflikte
-    #  beim Löschen und Wiederhochladen ausschließt
-    #  Annahme 3: Die Dokumente werden beim Hochladen in die Application kopiert,
-    #  damit alle Dateien über relative Ordnerpfade wie . oder .\application_data
-    #  adressiert werden können (Annahme 3 kann noch variieren)
 
-    # Hier werden die Seiten in den Vector Store embedded
-    for page in pages_to_embed:
-        page_content = extracted_pdf[page - 1].page_content
-        sentences_of_page = tokenize_page(page_content)
-
-        metadata = [
-            {
-                "file_source": file_source,
-                "page_number": page,
-                "sentence": i + 1
-            } for i in range(len(sentences_of_page))
-        ]
-
-        vector_store.add_texts(texts=sentences_of_page, metadatas=metadata)
-
-    # Die Vektoren werden auf die Festplatte geschrieben.
-    # vector_store.persist()
 # In dieser Methode werden Anfragen an den Agenten getätigt.
 # Zuerst werden basierend auf die Anfrage mit dem Retriever
 # die relevantesten Dokumente für die Anfrage extrahiert.
