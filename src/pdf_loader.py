@@ -1,7 +1,9 @@
 # Beispiel stammt aus https://python.langchain.com/docs/how_to/document_loader_pdf/
 
 from langchain_community.document_loaders import PyPDFLoader
+
 from config import print_intermediate_steps
+
 
 async def load_pdf(file_path):
     # Zuerst wird das PDF-Dokument geladen.
@@ -15,9 +17,9 @@ async def load_pdf(file_path):
     async for page in loader.alazy_load():
         pages.append(page)
         if print_intermediate_steps:
-            print(f"Seite {page_number+1} geladen")
-            print(f"{pages[page_number-1].metadata}")
-            print(f"{pages[page_number-1].page_content}")
+            print(f"Seite {page_number + 1} geladen")
+            print(f"{pages[page_number - 1].metadata}")
+            print(f"{pages[page_number - 1].page_content}")
             print("")
         page_number += 1
 
