@@ -13,29 +13,6 @@ vector_store = Chroma(persist_directory=vector_store_directory, embedding_functi
 retriever = vector_store.as_retriever()
 
 
-
-def print_all_vectors():
-    # Dies ist eine Debug-Methode zum Überprüfen,
-    # ob Datenbankoperationen korrekt ausgeführt wurden.
-    # WICHTIG: Dieser Code greift auf eine geschützte Variable
-    # (gekennzeichnet mit einem Unterstrich davor) zu, deswegen wird dieser
-    # Code nur zum Debugging benutzt.
-    all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
-
-    # Prüfe, ob der Vector Store leer ist
-    if all_docs["documents"]:
-        # Wenn der Vector Store nicht leer ist,
-        # werden alle Vektoren mit ihren Metadaten ausgegeben.
-        for i, doc in enumerate(all_docs["documents"]):
-            print(f"Dokument {i + 1}: {doc}")
-            print(f"  Metadata: {all_docs['metadatas'][i]}")
-            print("-" * 40)
-    else:
-        # Ist der Vector Store leer, so wird eine entsprechende
-        # Meldung ausgegeben
-        print("Der Vector Store ist leer.")
-
-
 # In dieser Methode wird der Retriever mit der Rückgabe der
 # Similarity Scores aufgerufen.
 #
