@@ -13,9 +13,9 @@ from langgraph.prebuilt import create_react_agent
 from custom_exceptions import APIKeyError
 from src.retriever import invoke_retriever
 from src.logger import logger
+from src.config import *
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
-vector_store_directory = "./vector_store"
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 retriever = vector_store.as_retriever()
 

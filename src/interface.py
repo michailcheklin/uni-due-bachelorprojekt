@@ -1,6 +1,4 @@
 import tkinter as tk
-from tkinter import ttk, filedialog
-from datetime import datetime
 from src.interface_actions import *
 
 
