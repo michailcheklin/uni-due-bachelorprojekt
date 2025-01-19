@@ -14,13 +14,6 @@ retriever = vector_store.as_retriever()
 
 
 
-def delete_from_vector_store(file_source):
-    vector_store.delete(where={"file_source": file_source})
-    vector_store.persist()
-    print(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
-
-
-
 def print_all_vectors():
     # Dies ist eine Debug-Methode zum Überprüfen,
     # ob Datenbankoperationen korrekt ausgeführt wurden.
