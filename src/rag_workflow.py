@@ -61,32 +61,3 @@ tools = [search, retrieve]
 memory = MemorySaver()
 agent_executor = create_react_agent(model, tools, checkpointer=memory)
 
-
-
-
-
-
-
-if __name__ == "__main__":
-    file_path_of_test_file = "../Synthetische Arztbriefe.pdf"
-
-    start_time = time.time()
-    extracted_pdf = asyncio.run(load_pdf(file_path_of_test_file))
-    end_time = time.time()
-    print(f"Dauer des Ladens der PDF-Datei: {end_time - start_time} Sekunden")
-
-    # Seiten aus der PDF-Datei für das Embedding in den Vector Store
-    start_time = time.time()
-    pages_to_embed = [18]
-    embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_path_of_test_file)
-    end_time = time.time()
-    print(f"Dauer des Embeddings: {end_time - start_time} Sekunden")
-
-    # Anfrage an den Agenten
-    start_time = time.time()
-    query = "Droht unmittelbare Gefahr?"
-    answer = call_llm(query)
-    end_time = time.time()
-    print(f"Dauer der Verarbeitung durch LLM: {end_time - start_time} Sekunden")
-    print(f"Benutzeranfrage: {query}")
-    print(f"LLM-Antwort: {answer}")
