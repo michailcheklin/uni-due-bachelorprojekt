@@ -1,0 +1,36 @@
+# Beispiel stammt aus https://python.langchain.com/docs/how_to/document_loader_pdf/
+
+import asyncio
+import time
+from langchain_community.document_loaders import PyPDFLoader
+from config import print_intermediate_steps
+
+async def load_pdf(file_path):
+    # Zuerst wird das PDF-Dokument geladen.
+    loader = PyPDFLoader(file_path)
+
+    # Dann werden die Metadaten und der Inhalt jeder Seite
+    # extrahiert und auf der Konsole ausgegeben zur Demonstration,
+    # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
+    pages = []
+    page_number = 1
+    async for page in loader.alazy_load():
+        pages.append(page)
+        if print_intermediate_steps:
+            print(f"Seite {page_number+1} geladen")
+            print(f"{pages[page_number-1].metadata}")
+            print(f"{pages[page_number-1].page_content}")
+            print("")
+        page_number += 1
+
+    return pages
+
+if __name__ == "__main__":
+    # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
+    # mit dem Zweck, den Fall, dass der Zugriff auf MIMIC-IV länger dauern sollte,
+    # abdecken zu können
+    test_file_path = "./Synthetische Arztbriefe.pdf"
+    start_time = time.time()
+    asyncio.run(load_pdf(test_file_path))
+    end_time = time.time()
+    print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")

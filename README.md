@@ -1,7 +1,14 @@
-# Bachelorprojekt WS 2024/25 Test-Agent
+# Bachelorprojekt WS 2024/25 Modulerprobungen
 
 ## Beschreibung
-Dieses Python-Projekt enthält einen Test-Agenten, welcher zur Erprobung der für das finale Agenten-Interface eingesetzten Technologien implementiert wurde.
+In diesem Branch werden die Komponenten der Pipeline des Agenten erprobt. Dies dient zum besseren Verständnis der am Agenten beteiligten Komponenten und hilft, einen strukturierten Ansatz zur Annäherung an die finale Implementierung zu finden.
+
+Es werden folgende Komponenten geplant:
+* PDF-Loader
+* Embedding
+* Vector Stores
+* Retrieval
+* Einbindung des LLM an die Pipeline
 
 ## Installation
 Zuerst ist erforderlich, folgende Software zu installieren:
@@ -38,8 +45,8 @@ Private Repositories können von Hackerangriffen oder Leaks betroffen sein, was 
 Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen.
 
 ## Weitere geplante Implementierung
-Nach der Gewinnung von ausreichendem Verständnis über die in Agenten eingesetzten Technologien wird begonnen, den Agenten entsprechend der Themenvorgabe zu implementieren.
-
+* Retrieval
+* Einbindung des LLM in die erlernten Komponenten
 ## Mitwirkende
 Autor: Michail Cheklin      
 Betreuer: Dr. Henrik Detjen     

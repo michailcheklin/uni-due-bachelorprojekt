@@ -102,3 +102,6 @@ __pycache__/
 # Aus Sicherheitsgründen wird von einer Veröffentlichung von API-Keys,
 # selbst in "privaten" Repositories, abgeraten.
 .env
+
+# Vector-Stores
+vector_store
