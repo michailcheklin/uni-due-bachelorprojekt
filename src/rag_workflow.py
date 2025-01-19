@@ -62,27 +62,6 @@ memory = MemorySaver()
 agent_executor = create_react_agent(model, tools, checkpointer=memory)
 
 
-async def load_pdf(file_path):
-    # Zuerst wird das PDF-Dokument geladen.
-    loader = PyPDFLoader(file_path)
-
-    # Dann werden die Metadaten und der Inhalt jeder Seite
-    # extrahiert und auf der Konsole ausgegeben zur Demonstration,
-    # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
-    pages = []
-    page_number = 1
-    async for page in loader.alazy_load():
-        pages.append(page)
-        if print_intermediate_steps:
-            print(f"Seite {page_number + 1} geladen")
-            print(f"{pages[page_number - 1].metadata}")
-            print(f"{pages[page_number - 1].page_content}")
-            print("")
-        page_number += 1
-
-    return pages
-
-
 # Diese Methode nimmt einen langen String an und gibt einen String-Array bestehend aus
 # den Sätzen des Strings zurück.
 # Beispiel (Quelle: https://en.wikipedia.org/wiki/Vector_space;
