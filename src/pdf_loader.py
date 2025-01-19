@@ -2,8 +2,6 @@
 
 from langchain_community.document_loaders import PyPDFLoader
 
-from config import print_intermediate_steps
-
 from src.logger import logger
 
 async def load_pdf(file_path):
