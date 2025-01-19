@@ -9,7 +9,12 @@ from custom_exceptions import APIKeyError
 import os
 import time
 
-# Lade die Umgebungsvariablen aus der .env-Datei
+embeddings_model = OllamaEmbeddings(model="llama3.2")
+vector_store_directory = "./vector_store"
+vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
+retriever = vector_store.as_retriever()
+
+# Lade die Umgebungsvariablen aus der .env-Datei.
 # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
 # Die .env-Datei muss sich im obersten Ordner des Projekts befinden.
 # In der .env-Datei müssen die Keys für die zum Einsatz kommenden LLMs und Tools enthalten sein.
@@ -25,19 +30,23 @@ if tavily_api_key is None:
 else:
     print("TAVILY_API_KEY: Laden erfolgreich")
 
-
 # Initialisiere das LLM von Ollama
 model = ChatOllama(model="llama3.2")
 
+
+
+
 # Initialisiere Suchtool Tavily
 search = TavilySearchResults(max_results=2, tavily_api_key=tavily_api_key)
+retrieve = invoke_retriever
 
 # Stelle die Tools zusammen
-tools = [search]
+tools = [search, retrieve]
 
 # Erstelle Agenten mit Anfragenspeicher
 memory = MemorySaver()
 agent_executor = create_react_agent(model, tools, checkpointer=memory)
+
 
 # In dieser Methode werden Anfragen an den Agenten getätigt.
 # Zuerst werden basierend auf die Anfrage mit dem Retriever
