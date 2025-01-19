@@ -1,13 +1,17 @@
 # Vorgegangen nach Beispiel aus https://python.langchain.com/docs/tutorials/agents/
+from langchain_chroma import Chroma
+from langchain_ollama import OllamaEmbeddings
 from langchain_ollama.chat_models import ChatOllama
 from langchain_community.tools.tavily_search import TavilySearchResults
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 from dotenv import load_dotenv
 from custom_exceptions import APIKeyError
 import os
 import time
+
+from src.retriever import invoke_retriever
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"

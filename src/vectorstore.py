@@ -6,6 +6,8 @@ from langchain_ollama import OllamaEmbeddings
 from langchain_community.vectorstores import Chroma
 from config import print_intermediate_steps
 
+from src.pdf_loader import tokenize_page
+
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
