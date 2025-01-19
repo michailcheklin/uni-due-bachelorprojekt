@@ -61,6 +61,7 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
+# TODO Ersetzen damit, dass die Liste der echten Konversationen geladen wird
 # Dummy-Daten
 for i in range(1, 21):
     conv_list.insert("end", f"Konversation {i}")
@@ -89,6 +90,7 @@ chat_upper_vpadding = 15
 chat_lower_vpadding = 15
 chat_wraplength = 300
 
+# TODO Ersetzen damit, dass die echten Konversationsdaten geladen werden
 # Dummy-Daten für den Chat
 for i in range(1, 21):
     # Agentennachricht (linksbündig, großer Leerraum rechts)
@@ -196,6 +198,7 @@ doc_canvas.configure(yscrollcommand=doc_scrollbar.set)
 doc_scrollbar.grid(row=1, column=1, sticky="ns")
 doc_canvas.grid(row=1, column=0, sticky="nsew")
 
+# TODO Ersetzen mit dem Laden der Liste der echt hochgeladenen Arztbriefe
 # Dummy-Daten für die Liste der angezeigten Arztbriefe
 for i in range(1, 11):
     ttk.Label(doc_content, text=f"Dokument {i}", relief="solid").grid(row=i, column=0, sticky="w", pady=2)
