@@ -207,7 +207,7 @@ def call_llm(query):
 
 
 if __name__ == "__main__":
-    file_path_of_test_file = ".\\Synthetische Arztbriefe.pdf"
+    file_path_of_test_file = "../Synthetische Arztbriefe.pdf"
 
     start_time = time.time()
     extracted_pdf = asyncio.run(load_pdf(file_path_of_test_file))
