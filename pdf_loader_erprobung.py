@@ -24,13 +24,3 @@ async def load_pdf(file_path):
         page_number += 1
 
     return pages
-
-if __name__ == "__main__":
-    # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
-    # mit dem Zweck, den Fall, dass der Zugriff auf MIMIC-IV länger dauern sollte,
-    # abdecken zu können
-    test_file_path = "./Synthetische Arztbriefe.pdf"
-    start_time = time.time()
-    asyncio.run(load_pdf(test_file_path))
-    end_time = time.time()
-    print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")

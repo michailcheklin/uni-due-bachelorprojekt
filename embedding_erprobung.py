@@ -39,37 +39,3 @@ async def embed_pages(extracted_pdf, pages_to_embed):
 async def embed_query(query):
     return embeddings_model.embed_query(query)
 
-if __name__ == "__main__":
-    # Test mit einem Beispiel-PDF: Den synthetisch generierten Arztbriefen
-    # mit dem Zweck, den Fall, dass der Zugriff auf MIMIC-IV länger dauern sollte,
-    # abdecken zu können
-    test_file_path = "./Synthetische Arztbriefe.pdf"
-    start_time = time.time()
-    extracted_pdf = asyncio.run(load_pdf(test_file_path))
-    end_time = time.time()
-    print(f"Zeit zum Laden des PDF-Dokuments: {end_time - start_time} Sekunden")
-
-    # Hier werden 2 Seiten testweise embeddet.
-    # Ein Embedding ist ein Vektor aus Zahlen,
-    # der die Ähnlichkeit zweier Textabschnitte beschreibt.
-    # Die Vektordaten können mit einer Ähnlichkeitsmetrik
-    # zur weiteren Interpretation verarbeitet werden
-    pages_to_embed = [12, 85]
-    start_time = time.time()
-    embeddings = asyncio.run(embed_pages(extracted_pdf, pages_to_embed))
-    end_time = time.time()
-    print(f"Zeit zum Embedding der Seiten {pages_to_embed} des PDF-Dokuments: {end_time - start_time} Sekunden")
-
-    # Die Anfrage wird ebenfalls in einen
-    # numerischen Vektor embedded.
-    # So liegt die Anfrage in numerischer
-    # Form vor und so kann anhand eines Ähnlichkeitsmaßes
-    # die Ähnlichkeit zu Informationen aus dem Dokument
-    # bestimmt werden.
-    query = "Welche beiden Patienten wurden in den vorliegenden Dokumentenseiten behandelt?"
-    slice_length_of_embedded_query = 5
-    start_time = time.time()
-    embedded_query = asyncio.run(embed_query(query))
-    print(f"Die letzten {slice_length_of_embedded_query} Einträge des Vektors der Anfrage lauten {embedded_query[:5]}")
-    end_time = time.time()
-    print(f"Zeit zum Senden einer Embedding-Anfrage: {end_time - start_time} Sekunden")

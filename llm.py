@@ -38,28 +38,3 @@ tools = [search]
 # Erstelle Agenten mit Anfragenspeicher
 memory = MemorySaver()
 agent_executor = create_react_agent(model, tools, checkpointer=memory)
-
-# Benutze den Agenten, wobei Zwischennachrichten auch ausgegeben werden
-# Die thread_id identifiziert eindeutig eine Konversation.
-# Wird die thread_id geändert, wird in einem neuen Chat geprompted.
-# Ein HumanMessage-Objekt ist das Prompt.
-# Zur Zeit ist die Anfrage noch die aus dem Beispiel
-"""
-config = {"configurable": {"thread_id": str(1)}}
-prompts = ["hi im bob! and i live in sf. whats the weather where I live?"]
-
-print("Prompt-Kette gestartet")
-start_time = time.time()
-
-for i, prompt in enumerate(prompts):
-    print(f"Prompt {i + 1}/{len(prompts)}")
-    for chunk in agent_executor.stream(
-            {"messages": [HumanMessage(content=prompt)]}, config
-    ):
-        print(chunk)
-        print("----")
-
-end_time = time.time()
-elapsed_time = end_time - start_time
-print(f"Zeit für Ausführung der Prompts: {elapsed_time:.3f} Sekunden")
-"""

@@ -176,38 +176,3 @@ def invoke_retriever(query_text, k=3):
         return docs
 
     return retrieve.invoke(query_text, k=k)
-
-
-if __name__ == "__main__":
-    file_path_of_test_file = ".\\Synthetische Arztbriefe.pdf"
-
-    start_time = time.time()
-    extracted_pdf = asyncio.run(load_pdf(file_path_of_test_file))
-    end_time = time.time()
-    print(f"Dauer des Ladens der PDF-Datei: {end_time - start_time} Sekunden")
-
-    # Seiten aus der PDF für das Embedding in den Vector Store
-    start_time = time.time()
-    pages_to_embed = [18]
-    embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_path_of_test_file)
-    end_time = time.time()
-    print(f"Dauer des Embeddings: {end_time - start_time} Sekunden")
-
-    # Suchanfrage nach Similarity Score
-    start_time = time.time()
-    query = "Droht unmittelbare Gefahr?"
-    results = invoke_retriever(query, k=5)
-    end_time = time.time()
-    print(f"Dauer der Suche mit Retriever: {end_time - start_time} Sekunden")
-
-    # Ergebnisse ausgeben
-    print("Suchergebnisse (nach Similarity Search):")
-
-    for result in results:
-        print(f"{result.page_content}")
-        print(f"Metadata: [{result.metadata}]")
-        print(f"-" * 50)
-
-    # Löschen aus dem Vector Store testen
-    delete_from_vector_store(file_path_of_test_file)
-    print_all_vectors()
