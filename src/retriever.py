@@ -1,12 +1,8 @@
 # Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
-import asyncio
-import time
-from langchain_community.document_loaders import PyPDFLoader
+
 from langchain_core.tools import tool
 from langchain_ollama import OllamaEmbeddings
 from langchain_community.vectorstores import Chroma
-from langchain_core.runnables import chain
-from config import print_intermediate_steps
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"

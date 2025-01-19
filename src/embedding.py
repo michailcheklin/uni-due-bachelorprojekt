@@ -1,10 +1,7 @@
 # Beispiel stammt aus https://python.langchain.com/docs/how_to/document_loader_pdf/
 
-import asyncio
-import time
-from langchain_community.document_loaders import PyPDFLoader
+
 from langchain_ollama import OllamaEmbeddings
-from config import print_intermediate_steps
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 

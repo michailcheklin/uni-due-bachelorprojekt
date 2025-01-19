@@ -1,10 +1,7 @@
 # Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
-import asyncio
-import time
-from langchain_community.document_loaders import PyPDFLoader
+
 from langchain_ollama import OllamaEmbeddings
 from langchain_community.vectorstores import Chroma
-from config import print_intermediate_steps
 
 from src.pdf_loader import tokenize_page
 
