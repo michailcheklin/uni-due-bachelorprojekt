@@ -30,7 +30,7 @@ Dann, um zu diesem Branch wechseln, führen Sie folgenden Befehl aus:
 git checkout test-agent
 ```
 
-Erstellen Sie anschließend im obersten Ordner des Projekt eine Datei mit dem Namen `.env` mit den folgenden Umgebungsvariablen:
+Erstellen Sie anschließend im obersten Ordner des Projekts eine Datei mit dem Namen `.env` mit den folgenden Umgebungsvariablen:
 ```
 LANGCHAIN_TRACING_V2=true
 LANGCHAIN_ENDPOINT=https://eu.api.smith.langchain.com
@@ -48,6 +48,6 @@ Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen.
 * Retrieval
 * Einbindung des LLM in die erlernten Komponenten
 ## Mitwirkende
-Autor: Michail Cheklin      
-Betreuer: Dr. Henrik Detjen     
+Autor: Michail Cheklin
+Betreuer: Dr. Henrik Detjen
 Prüfer: Prof. Dr. Stefan Schneegaß      

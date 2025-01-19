@@ -3,7 +3,7 @@ from tkinter import ttk, filedialog
 from datetime import datetime
 
 
-# Logger-Funktion
+# Logger-Funktion:
 # Zur Erweiterbarkeit wird diese für das Logging benutzt
 # anstelle des normalen print()
 # Aktuell wird zusätzlich die Zeit
@@ -56,7 +56,7 @@ root.title("Multi-Agent System Interface")
 root.geometry("800x600")
 root.option_add("*Font", "Arial 12")
 
-# Notebook für Seiten
+# Notebook für Seiten:
 # Ein Notebook ist in der ttk-Bibliothek
 # eine Struktur, in der mehrere Tabs oben angezeigt werden.
 notebook = ttk.Notebook(root)
@@ -75,7 +75,7 @@ notebook.add(page2, text="Benutzerinfo")
 upper_frame = ttk.Frame(page1)
 upper_frame.pack(fill="both", expand=True)
 
-# Linker Bereich: Konversationen
+# Linker Bereich: Konversationen:
 # Umfassendes Frame der Elemente der Konversationsauswahl
 conversation_frame = ttk.Frame(upper_frame)
 conversation_frame.pack(side="left", fill="y", padx=10, pady=10)
@@ -155,7 +155,7 @@ lower_frame.pack(fill="x", pady=10)
 ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook.select(page2)).grid(row=0, column=0,
                                                                                                      padx=5)
 
-# Button "Arztbrief hochladen" - Erlaubt ein Dokument an die Anfrage zu hängen
+# Button "Arztbrief hochladen": Erlaubt ein Dokument an die Anfrage zu hängen
 ttk.Button(lower_frame, text="Arztbrief hochladen", command=chat_attach_ehr).grid(row=0, column=1, padx=5)
 
 # Eingabefeld für die textuelle Frage,
