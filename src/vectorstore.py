@@ -4,6 +4,7 @@ from langchain_community.vectorstores import Chroma
 from langchain_ollama import OllamaEmbeddings
 
 from src.pdf_loader import tokenize_page
+from src.logger import logger
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
@@ -50,7 +51,7 @@ def query_vector_store(query_text, k=3):
 def delete_from_vector_store(file_source):
     vector_store.delete(where={"file_source": file_source})
     vector_store.persist()
-    print(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
+    logger.info(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
 
 
 def print_all_vectors():
@@ -61,15 +62,17 @@ def print_all_vectors():
     # Code nur zum Debugging benutzt.
     all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
 
+    out = "Ausgabe aller Dokumente des Vector Store:\n"
+
     # Prüfe, ob der Vector Store leer ist
     if all_docs["documents"]:
         # Wenn der Vector Store nicht leer ist,
         # werden alle Vektoren mit ihren Metadaten ausgegeben.
         for i, doc in enumerate(all_docs["documents"]):
-            print(f"Dokument {i + 1}: {doc}")
-            print(f"  Metadata: {all_docs['metadatas'][i]}")
-            print("-" * 40)
+            out += f"Ausgabe aller Vektoren des Vector Stores:\nDokument {i + 1}: {doc}\nMetadata: {all_docs['metadatas'][i]}\n{'-' * 40}"
     else:
         # Ist der Vector Store leer, so wird eine entsprechende
         # Meldung ausgegeben
-        print("Der Vector Store ist leer.")
+        out += "Der Vector Store ist leer."
+
+    logger.debug(out)

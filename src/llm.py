@@ -12,6 +12,7 @@ from langgraph.prebuilt import create_react_agent
 
 from custom_exceptions import APIKeyError
 from src.retriever import invoke_retriever
+from src.logger import logger
 
 embeddings_model = OllamaEmbeddings(model="llama3.2")
 vector_store_directory = "./vector_store"
@@ -32,7 +33,7 @@ tavily_api_key = os.getenv('TAVILY_API_KEY')
 if tavily_api_key is None:
     raise APIKeyError('TAVILY_API_KEY: Fehler beim Laden')
 else:
-    print("TAVILY_API_KEY: Laden erfolgreich")
+    logger.info("TAVILY_API_KEY: Laden erfolgreich")
 
 # Initialisiere das LLM von Ollama
 model = ChatOllama(model="llama3.2")
@@ -60,6 +61,8 @@ agent_executor = create_react_agent(model, tools, checkpointer=memory)
 # Die finale Antwort wird von dieser Methode zurückgegeben.
 
 def call_llm(query):
+    logger.info(f"Das LLM wurde aufgerufen mit der Anfrage {query}")
+
     config = {"configurable": {"thread_id": str(1)}}
 
     # Rolle des Systems: Vereinfachung medizinischer Dokumente
@@ -81,12 +84,13 @@ def call_llm(query):
     for chunk in agent_executor.stream(
             {"messages": [SystemMessage(content=system_prompt_formatted), HumanMessage(content=query)]}, config):
         chunks.append(chunk)
-        print(chunk)
-        print("----")
+        logger.info(chunk)
 
     # Extraktion und Rückgabe der Antwort
     last_chunk = chunks[-1]
     messages = last_chunk.get('agent', {}).get('messages', [])
     ai_message = messages[-1]
     content = ai_message.content
+
+    logger.info(f"Die Antwort des LLM lautet: {content}")
     return content

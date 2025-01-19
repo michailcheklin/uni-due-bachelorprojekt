@@ -2,42 +2,34 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 from datetime import datetime
 
-
-# Logger-Funktion:
-# Zur Erweiterbarkeit wird diese für das Logging benutzt
-# anstelle des normalen print()
-# Aktuell wird zusätzlich die Zeit
-# auf die Millisekunde genau mit geloggt.
-def log_action(action):
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3]
-    print(f"{timestamp}: {action}")
+from logger import logger
 
 
 # Methoden pro Button/Dateiupload,
 # um die einzelnen Funktionen modularer
 # implementieren zu können
 def chat_add_conversation():
-    log_action("Konversation hinzugefügt")
+    logger.info("Konversation hinzugefügt")
 
 
 def chat_send_prompt():
-    log_action("Prompt gesendet")
+    logger.info("Prompt gesendet")
 
 
 def chat_attach_ehr():
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
-        log_action("Arztbrief an Chatnachricht angehängt")
+        logger.info("Arztbrief an Chatnachricht angehängt")
 
 
 def user_settings_upload_ehr():
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
-        log_action("Arztbrief hochgeladen über Benutzereinstellungen")
+        logger.info("Arztbrief hochgeladen über Benutzereinstellungen")
 
 
 def user_settings_delete_ehr():
-    log_action("Arztbrief gelöscht")
+    logger.info("Arztbrief gelöscht")
 
 
 # Hilfsmethoden:

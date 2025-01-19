@@ -4,6 +4,7 @@ from langchain_community.document_loaders import PyPDFLoader
 
 from config import print_intermediate_steps
 
+from src.logger import logger
 
 async def load_pdf(file_path):
     # Zuerst wird das PDF-Dokument geladen.
@@ -13,15 +14,10 @@ async def load_pdf(file_path):
     # extrahiert und auf der Konsole ausgegeben zur Demonstration,
     # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
     pages = []
-    page_number = 1
     async for page in loader.alazy_load():
         pages.append(page)
-        if print_intermediate_steps:
-            print(f"Seite {page_number + 1} geladen")
-            print(f"{pages[page_number - 1].metadata}")
-            print(f"{pages[page_number - 1].page_content}")
-            print("")
-        page_number += 1
+
+    logger.info(f"PDF-Datei {file_path}: {len(pages)} Seiten geladen")
 
     return pages
 
@@ -70,6 +66,6 @@ def tokenize_page(page):
     # so leer gewordene Strings (wenn versehentlich 2 Punkte nacheinander stehen)
     # verworfen
     sentences = [sentence.strip() for paragraph in paragraphs for sentence in paragraph.split('.') if sentence]
-    if print_intermediate_steps:
-        print(sentences)
+    logger.info(f"Seite wurde erfolgreich tokenisiert.")
+
     return sentences
