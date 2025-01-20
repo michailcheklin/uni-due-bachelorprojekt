@@ -2,6 +2,7 @@
 from logger import logger
 from tkinter import ttk, filedialog
 
+
 # Methoden pro Button/Dateiupload,
 # um die einzelnen Funktionen modularer
 # implementieren zu können
@@ -28,6 +29,16 @@ def chat_attach_ehr():
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         logger.info("Arztbrief an Chatnachricht angehängt")
+
+def chat_get_selected_conversation(conv_list):
+    selected_index = conv_list.curselection()
+    if selected_index:
+        selected_item = conv_list.get(selected_index)
+        print(f"Ausgewähltes Element: {selected_item}")
+    else:
+        print("Kein Element ausgewählt")
+
+
 
 
 # TODO Implementieren, dass der hochgeladene Arztbrief sich in den Ordner der Application kopiert,
