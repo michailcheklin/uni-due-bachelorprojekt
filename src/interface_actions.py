@@ -13,6 +13,10 @@ from tkinter import ttk, filedialog
 def chat_add_conversation():
     logger.info("Konversation hinzugefügt")
 
+
+def chat_del_conversation():
+    logger.info("Konversation gelöscht")
+
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
 #  Später: Implementieren, dass auch die Quelle der angehangegen PDF (falls anwendbar)
 #  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)

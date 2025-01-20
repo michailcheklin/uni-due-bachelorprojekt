@@ -66,6 +66,14 @@ conv_scroll.config(command=conv_list.yview)
 for i in range(1, 21):
     conv_list.insert("end", f"Konversation {i}")
 
+# Löschen-Button etwas abgesetzt unter der Konversationsliste,
+# damit dieser weniger wahrscheinlich versehentlich geklickt wird,
+# wenn man eigentlich zu einer Konversation gehen wollte
+# oder eine neue Konversation hinzufügen wollte.
+ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, sticky="w")
+ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen", command=lambda: chat_del_conversation()).grid(row=3, column=0, columnspan=2, sticky="w")
+
+
 # Rechter Bereich: Nachrichten
 # Container für den Bereich, wo die Nachrichten angezeigt werden
 msg_frame = ttk.Frame(upper_frame)
