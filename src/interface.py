@@ -44,7 +44,7 @@ conversation_frame.pack(side="left", fill="y", padx=10, pady=10)
 
 # Hier wird der gelabelte Button zum Erstellen von Konversationen implementiert
 ttk.Label(conversation_frame, text="Konversationen").grid(row=0, column=0, sticky="w")
-ttk.Button(conversation_frame, text="+", command=lambda: chat_add_conversation()).grid(row=0, column=1, sticky="e")
+ttk.Button(conversation_frame, text="+", command=lambda: chat_add_conversation(conv_list)).grid(row=0, column=1, sticky="e")
 
 # Hier kommen die erstellten Konversationen hin.
 conv_list_frame = tk.Frame(conversation_frame, borderwidth=1, relief="solid")
@@ -71,7 +71,7 @@ for i in range(1, 21):
 # wenn man eigentlich zu einer Konversation gehen wollte
 # oder eine neue Konversation hinzufügen wollte.
 ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, sticky="w")
-ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen", command=lambda: chat_del_conversation()).grid(row=3, column=0, columnspan=2, sticky="w")
+ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen", command=lambda: chat_del_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
 
 
 # Rechter Bereich: Nachrichten

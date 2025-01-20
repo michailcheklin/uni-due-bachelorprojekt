@@ -1,3 +1,4 @@
+import datetime
 
 from logger import logger
 from tkinter import ttk, filedialog
@@ -11,12 +12,28 @@ from tkinter import ttk, filedialog
 #  sich eine Datei in dem Konversationsspeicher anlegt mit niedrigster noch unvergebener
 #  Konversations-ID im Namen. Dort werden dann die Konversationsnachrichten abgelegt.
 #  Dies ist nötig, damit die Konversationen nach Beenden des Programms nicht verloren gehen
-def chat_add_conversation():
+
+# Die conv_list wird übergeben, auch wenn es nur eine conv_list gibt,
+# da sonst der Fehler "zirkulärer Import" auftritt, denn diese Klasse wurde erstellt,
+# um die Interface-Aktionen auslagern zu können.
+
+def chat_add_conversation(conv_list):
+    conv_list.insert("end", f"Konversation vom {datetime.datetime.now().strftime('%d.%m.%Y %H:%M:%S')}")
     logger.info("Konversation hinzugefügt")
 
 
-def chat_del_conversation():
-    logger.info("Konversation gelöscht")
+def chat_del_conversation(conv_list):
+    selected_conversation = chat_get_selected_conversation(conv_list)
+
+    for index in range(conv_list.size()):
+        if conv_list.get(index) == selected_conversation:
+            conv_list.delete(index)  # Löscht das Element mit dem gefundenen Index
+            logger.info(f"Konversation '{selected_conversation}' entfernt.")
+            return
+    else:
+        logger.error("Keine Konversation ausgewählt")
+
+
 
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
 #  Später: Implementieren, dass auch die Quelle der angehangegen PDF (falls anwendbar)
@@ -34,9 +51,10 @@ def chat_get_selected_conversation(conv_list):
     selected_index = conv_list.curselection()
     if selected_index:
         selected_item = conv_list.get(selected_index)
-        print(f"Ausgewähltes Element: {selected_item}")
+        logger.debug(f"Abfrage der aktuell ausgewählten Konversation: Aktuell ausgewählte Konversation: {selected_item}")
+        return selected_item
     else:
-        print("Kein Element ausgewählt")
+        logger.debug("Kein Element ausgewählt")
 
 
 
