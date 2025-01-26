@@ -1,4 +1,6 @@
 import tkinter as tk
+from functools import partial
+
 from src.interface_actions import *
 
 
@@ -209,11 +211,19 @@ doc_canvas.configure(yscrollcommand=doc_scrollbar.set)
 doc_scrollbar.grid(row=1, column=1, sticky="ns")
 doc_canvas.grid(row=1, column=0, sticky="nsew")
 
+ehr_widgets_dict = {}
+
 # TODO Ersetzen mit dem Laden der Liste der echt hochgeladenen Arztbriefe
 # Dummy-Daten für die Liste der angezeigten Arztbriefe
 for i in range(1, 40):
-    ttk.Label(doc_content, text=f"Dokument {i}", relief="solid").grid(row=i, column=0, sticky="w", pady=2)
-    ttk.Button(doc_content, text="🗑", command=lambda: user_settings_delete_ehr(docs_list=doc_content)).grid(row=i, column=1, sticky="e")
+    text = f"Dokument {i}"
+    label = ttk.Label(doc_content, text=text, relief="solid")
+    label.grid(row=i, column=0, sticky="w", pady=2)
+    button = ttk.Button(doc_content, text="🗑",
+                        command=partial(user_settings_delete_ehr, docs_list=doc_content, document_to_delete=text, widgets_dict=ehr_widgets_dict))
+    button.grid(row=i, column=1, sticky="e")
+
+    ehr_widgets_dict[text] = {'label': label, 'button': button}
 
 # Start des Interfaces
 root.mainloop()
