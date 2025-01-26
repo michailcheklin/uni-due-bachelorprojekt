@@ -215,21 +215,6 @@ ehr_widgets_dict = {}
 
 upload_button.config(command=lambda: user_settings_upload_ehr(docs_list=doc_content, widgets_dict=ehr_widgets_dict))
 
-# TODO Ersetzen mit dem Laden der Liste der echt hochgeladenen Arztbriefe
-# Dummy-Daten für die Liste der angezeigten Arztbriefe
-
-"""
-for i in range(1, 40):
-    text = f"Dokument {i}"
-    label = ttk.Label(doc_content, text=text, relief="solid")
-    label.grid(row=i, column=0, sticky="w", pady=2)
-    button = ttk.Button(doc_content, text="🗑",
-                        command=partial(user_settings_delete_ehr, docs_list=doc_content, document_to_delete=text, widgets_dict=ehr_widgets_dict))
-    button.grid(row=i, column=1, sticky="e")
-
-    ehr_widgets_dict[text] = {'label': label, 'button': button}
-"""
-
 for filename in os.listdir(uploaded_patient_history_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
     # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
