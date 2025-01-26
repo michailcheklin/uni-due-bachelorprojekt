@@ -103,5 +103,5 @@ __pycache__/
 # selbst in "privaten" Repositories, abgeraten.
 .env
 
-# Vector-Stores
-vector_store
+# Anwendungsspezifische Dateien
+application_data/
