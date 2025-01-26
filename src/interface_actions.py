@@ -62,6 +62,15 @@ def chat_get_selected_conversation(conv_list):
         logger.debug("Kein Element ausgewählt")
 
 
+def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
+    amount_of_already_present_widgets = len(widgets_dict)
+
+    label = ttk.Label(docs_list, text=document_to_add, relief="solid")
+    label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
+    button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr, docs_list=docs_list, document_to_delete=document_to_add, widgets_dict=widgets_dict))
+    button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
+
+    widgets_dict[document_to_add] = {'label': label, 'button': button}
 
 
 # TODO Implementieren, dass der hochgeladene Arztbrief sich in den Ordner der Application kopiert,
@@ -73,14 +82,7 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
         # Hier wird das Hochladen der PDF-Datei in der Liste der
         # Arztbriefe vermerkt.
         file_name_after_last_slash = file_path.split("/")[-1]
-        amount_of_already_present_widgets = len(widgets_dict)
-
-        label = ttk.Label(docs_list, text=file_name_after_last_slash, relief="solid")
-        label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
-        button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr, docs_list=docs_list, document_to_delete=file_name_after_last_slash, widgets_dict=widgets_dict))
-        button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
-
-        widgets_dict[file_name_after_last_slash] = {'label': label, 'button': button}
+        interface_append_to_ehr_list(docs_list=docs_list, widgets_dict=widgets_dict, document_to_add=file_name_after_last_slash)
         logger.info(f"Arztbrief {file_path} hochgeladen über Benutzereinstellungen")
 
         # Hier wird die hochgeladene PDF-Datei in den Speicher der Anwendung kopiert,

@@ -2,6 +2,7 @@ import tkinter as tk
 from functools import partial
 
 from src.interface_actions import *
+from src.config import *
 
 
 # Hilfsmethoden:
@@ -228,6 +229,13 @@ for i in range(1, 40):
 
     ehr_widgets_dict[text] = {'label': label, 'button': button}
 """
+
+for filename in os.listdir(uploaded_patient_history_directory):
+    # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
+    # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
+    file_path = os.path.join(uploaded_patient_history_directory, filename)
+    if os.path.isfile(file_path):
+        interface_append_to_ehr_list(docs_list=doc_content, widgets_dict=ehr_widgets_dict, document_to_add=filename)
 
 
 # Start des Interfaces
