@@ -24,6 +24,14 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
     #  damit alle Dateien über relative Ordnerpfade wie . oder .\application_data
     #  adressiert werden können (Annahme 3 kann noch variieren)
 
+
+    # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
+    # existieren, wird nicht embedded.
+    if len(query_vector_store_by_file_source(file_source=file_source)) == 0:
+        logger.warning(f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} im Vector Store existieren.")
+        return
+
+
     # Hier werden die Seiten in den Vector Store embedded
     for page in pages_to_embed:
         page_content = extracted_pdf[page - 1].page_content
@@ -47,6 +55,14 @@ def query_vector_store(query_text, k=3):
     results = vector_store.similarity_search_with_score(query_text, k=k)
     return results
 
+# Ausgabe aller (bis zu 999) Vektoren, die aus einer angegebenen Datei stammen.
+# Die Begrenzung auf 999 erfolgt zur Zeitersparnis unter Annahme, dass ein einzelner Arztbrief
+# nicht länger als 20-30 DIN-A4-Seiten ist
+def query_vector_store_by_file_source(file_source):
+    results = vector_store.similarity_search_with_score(file_source, k=999, filter={
+        "file_source": file_source
+    })
+    return results
 
 def delete_from_vector_store(file_source):
     vector_store.delete(where={"file_source": file_source})
