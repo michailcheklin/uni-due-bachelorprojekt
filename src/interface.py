@@ -200,7 +200,6 @@ doc_canvas = tk.Canvas(right_frame)
 doc_scrollbar = ttk.Scrollbar(right_frame, orient="vertical", command=doc_canvas.yview)
 doc_content = ttk.Frame(doc_canvas)
 
-upload_button.config(command=lambda: user_settings_upload_ehr(doc_content))
 
 # Verbinden der Dokumentenliste und der Scrollbars
 doc_content.bind("<Configure>", lambda e: doc_canvas.configure(scrollregion=doc_canvas.bbox("all")))
@@ -213,8 +212,11 @@ doc_canvas.grid(row=1, column=0, sticky="nsew")
 
 ehr_widgets_dict = {}
 
+upload_button.config(command=lambda: user_settings_upload_ehr(docs_list=doc_content, widgets_dict=ehr_widgets_dict))
+
 # TODO Ersetzen mit dem Laden der Liste der echt hochgeladenen Arztbriefe
 # Dummy-Daten für die Liste der angezeigten Arztbriefe
+
 for i in range(1, 40):
     text = f"Dokument {i}"
     label = ttk.Label(doc_content, text=text, relief="solid")

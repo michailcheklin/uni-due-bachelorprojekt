@@ -1,4 +1,5 @@
 import datetime
+from functools import partial
 
 from logger import logger
 from tkinter import ttk, filedialog
@@ -61,10 +62,20 @@ def chat_get_selected_conversation(conv_list):
 
 # TODO Implementieren, dass der hochgeladene Arztbrief sich in den Ordner der Application kopiert,
 #  damit diese für das Anzeigen der Liste abgerufen werden können, damit man später diese löschen kann
-def user_settings_upload_ehr(docs_list):
+def user_settings_upload_ehr(docs_list, widgets_dict):
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
+        file_name_after_last_slash = file.split("/")[-1]
+        amount_of_already_present_widgets = len(widgets_dict)
 
+        label = ttk.Label(docs_list, text=file_name_after_last_slash, relief="solid")
+        label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
+        button = ttk.Button(docs_list, text="🗑",
+                            command=partial(user_settings_delete_ehr, docs_list=docs_list, document_to_delete=file_name_after_last_slash,
+                                            widgets_dict=widgets_dict))
+        button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
+
+        widgets_dict[file_name_after_last_slash] = {'label': label, 'button': button}
 
         logger.info(f"Arztbrief {file} hochgeladen über Benutzereinstellungen")
 
