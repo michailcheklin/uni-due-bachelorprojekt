@@ -96,11 +96,22 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
 
 def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
+
     if document_to_delete in widgets_dict:
+
+        # Hier wird Eintrag des zu löschenden Arztbriefs aus dem Interface gelöscht
         widgets_dict[document_to_delete]['label'].destroy()
         widgets_dict[document_to_delete]['button'].destroy()
         del widgets_dict[document_to_delete]
-        logger.info(f"Arztbrief '{document_to_delete}' wurde entfernt.")
+        logger.info(f"Arztbrief '{document_to_delete}' wurde aus dem Interface entfernt.")
+
+        # Hier wird der zu löschende Arztbrief aus dem Anwendungsspeicher gelöscht
+        try:
+            os.remove(path=uploaded_patient_history_directory + "/" + document_to_delete)
+            logger.info(f"Arztbrief '{document_to_delete}' wurde aus dem Anwendungsspeicher entfernt")
+        except FileNotFoundError:
+            logger.error(f"Zu löschender Arztbrief in existiert nicht")
+
     else:
         logger.error(f"Arztbrief '{document_to_delete}' wurde nicht gefunden.")
 
