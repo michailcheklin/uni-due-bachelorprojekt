@@ -189,13 +189,16 @@ upload_frame.grid(row=0, column=0, sticky="w")
 # zur Kennzeichnung der Funktionsweise der
 # Angabe der Anamnesedaten
 ttk.Label(upload_frame, text="Anamnese").grid(row=0, column=0, sticky="w")
-ttk.Button(upload_frame, text="Arztbrief hochladen", command=user_settings_upload_ehr).grid(row=0, column=1, padx=5)
+upload_button = ttk.Button(upload_frame, text="Arztbrief hochladen")
+upload_button.grid(row=0, column=1, padx=5)
 
 # Canvas für die Anzeige aller hochgeladenen Dokumente
 # mit dazugehöriger Scrollbar
 doc_canvas = tk.Canvas(right_frame)
 doc_scrollbar = ttk.Scrollbar(right_frame, orient="vertical", command=doc_canvas.yview)
 doc_content = ttk.Frame(doc_canvas)
+
+upload_button.config(command=lambda: user_settings_upload_ehr(doc_content))
 
 # Verbinden der Dokumentenliste und der Scrollbars
 doc_content.bind("<Configure>", lambda e: doc_canvas.configure(scrollregion=doc_canvas.bbox("all")))
@@ -208,9 +211,9 @@ doc_canvas.grid(row=1, column=0, sticky="nsew")
 
 # TODO Ersetzen mit dem Laden der Liste der echt hochgeladenen Arztbriefe
 # Dummy-Daten für die Liste der angezeigten Arztbriefe
-for i in range(1, 11):
+for i in range(1, 40):
     ttk.Label(doc_content, text=f"Dokument {i}", relief="solid").grid(row=i, column=0, sticky="w", pady=2)
-    ttk.Button(doc_content, text="🗑", command=lambda: user_settings_delete_ehr()).grid(row=i, column=1, sticky="e")
+    ttk.Button(doc_content, text="🗑", command=lambda: user_settings_delete_ehr(docs_list=doc_content)).grid(row=i, column=1, sticky="e")
 
 # Start des Interfaces
 root.mainloop()

@@ -61,12 +61,17 @@ def chat_get_selected_conversation(conv_list):
 
 # TODO Implementieren, dass der hochgeladene Arztbrief sich in den Ordner der Application kopiert,
 #  damit diese für das Anzeigen der Liste abgerufen werden können, damit man später diese löschen kann
-def user_settings_upload_ehr():
+def user_settings_upload_ehr(docs_list):
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
-        logger.info("Arztbrief hochgeladen über Benutzereinstellungen")
 
 
-def user_settings_delete_ehr():
+        logger.info(f"Arztbrief {file} hochgeladen über Benutzereinstellungen")
+
+
+def user_settings_delete_ehr(docs_list):
+
+
+
     logger.info("Arztbrief gelöscht")
 
