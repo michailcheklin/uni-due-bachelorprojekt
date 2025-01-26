@@ -22,7 +22,7 @@ def chat_add_conversation(conv_list):
     logger.info("Konversation hinzugefügt")
 
 
-def chat_del_conversation(conv_list):
+def chat_delete_conversation(conv_list):
     selected_conversation = chat_get_selected_conversation(conv_list)
 
     for index in range(conv_list.size()):

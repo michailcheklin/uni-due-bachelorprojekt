@@ -71,7 +71,7 @@ for i in range(1, 21):
 # wenn man eigentlich zu einer Konversation gehen wollte
 # oder eine neue Konversation hinzufügen wollte.
 ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, sticky="w")
-ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen", command=lambda: chat_del_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
+ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen", command=lambda: chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
 
 
 # Rechter Bereich: Nachrichten
