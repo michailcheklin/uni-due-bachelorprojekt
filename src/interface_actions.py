@@ -81,22 +81,13 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
 
 
 def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
-    logger.debug(docs_list)
-    logger.debug(widgets_dict)
-
-
     if document_to_delete in widgets_dict:
-        # Destroy both the label and the button
         widgets_dict[document_to_delete]['label'].destroy()
         widgets_dict[document_to_delete]['button'].destroy()
-
-        # Remove from dictionary
         del widgets_dict[document_to_delete]
-
-        print(f"Document '{document_to_delete}' deleted.")
+        logger.info(f"Arztbrief '{document_to_delete}' wurde entfernt.")
     else:
-        print(f"Document '{document_to_delete}' not found.")
+        logger.error(f"Arztbrief '{document_to_delete}' wurde nicht gefunden.")
 
 
-    logger.info("Arztbrief gelöscht")
 
