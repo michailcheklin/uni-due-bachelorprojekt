@@ -217,6 +217,7 @@ upload_button.config(command=lambda: user_settings_upload_ehr(docs_list=doc_cont
 # TODO Ersetzen mit dem Laden der Liste der echt hochgeladenen Arztbriefe
 # Dummy-Daten für die Liste der angezeigten Arztbriefe
 
+"""
 for i in range(1, 40):
     text = f"Dokument {i}"
     label = ttk.Label(doc_content, text=text, relief="solid")
@@ -226,6 +227,8 @@ for i in range(1, 40):
     button.grid(row=i, column=1, sticky="e")
 
     ehr_widgets_dict[text] = {'label': label, 'button': button}
+"""
+
 
 # Start des Interfaces
 root.mainloop()
