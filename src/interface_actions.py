@@ -1,8 +1,12 @@
 import datetime
+import os
+import shutil
 from functools import partial
 
 from logger import logger
 from tkinter import ttk, filedialog
+
+from src.config import *
 
 
 # Methoden pro Button/Dateiupload,
@@ -63,22 +67,33 @@ def chat_get_selected_conversation(conv_list):
 # TODO Implementieren, dass der hochgeladene Arztbrief sich in den Ordner der Application kopiert,
 #  damit diese für das Anzeigen der Liste abgerufen werden können, damit man später diese löschen kann
 def user_settings_upload_ehr(docs_list, widgets_dict):
-    file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
-    if file:
-        file_name_after_last_slash = file.split("/")[-1]
+    file_path = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
+    if file_path:
+
+        # Hier wird das Hochladen der PDF-Datei in der Liste der
+        # Arztbriefe vermerkt.
+        file_name_after_last_slash = file_path.split("/")[-1]
         amount_of_already_present_widgets = len(widgets_dict)
 
         label = ttk.Label(docs_list, text=file_name_after_last_slash, relief="solid")
         label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
-        button = ttk.Button(docs_list, text="🗑",
-                            command=partial(user_settings_delete_ehr, docs_list=docs_list, document_to_delete=file_name_after_last_slash,
-                                            widgets_dict=widgets_dict))
+        button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr, docs_list=docs_list, document_to_delete=file_name_after_last_slash, widgets_dict=widgets_dict))
         button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
 
         widgets_dict[file_name_after_last_slash] = {'label': label, 'button': button}
+        logger.info(f"Arztbrief {file_path} hochgeladen über Benutzereinstellungen")
 
-        logger.info(f"Arztbrief {file} hochgeladen über Benutzereinstellungen")
+        # Hier wird die hochgeladene PDF-Datei in den Speicher der Anwendung kopiert,
+        # um nach dem Programmneustart alle jemals hochgeladenen Arztbriefe anzeigen
+        # zu können
+        os.makedirs(uploaded_patient_history_directory, exist_ok=True)
+        file_name = os.path.basename(file_path)
+        destination_path = os.path.join(uploaded_patient_history_directory, file_name)
+        shutil.copy(file_path, destination_path)
 
+        logger.info(f"Arztbrief {file_path} wurde in den Anwendungsspeicher kopiert")
+    else:
+        logger.info(f"Hochladen des Arztbriefes abgebrochen")
 
 def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
     if document_to_delete in widgets_dict:
