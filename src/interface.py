@@ -65,9 +65,12 @@ conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
 # TODO Ersetzen damit, dass die Liste der echten Konversationen geladen wird
+"""
 # Dummy-Daten
 for i in range(1, 21):
     conv_list.insert("end", f"Konversation {i}")
+"""
+
 
 # Löschen-Button etwas abgesetzt unter der Konversationsliste,
 # damit dieser weniger wahrscheinlich versehentlich geklickt wird,
