@@ -32,7 +32,6 @@ def chat_add_conversation(conv_list):
         logger.info(f"Konversationsdatei '{conv_name}' in den Anwendungsdaten wurde angelegt")
 
 
-
 def chat_delete_conversation(conv_list):
     selected_conversation = chat_get_selected_conversation(conv_list)
 
@@ -57,7 +56,6 @@ def chat_delete_conversation(conv_list):
         logger.error("Keine Konversation ausgewählt")
 
 
-
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
 #  Später: Implementieren, dass auch die Quelle der angehangegen PDF (falls anwendbar)
 #  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)
@@ -70,11 +68,13 @@ def chat_attach_ehr():
     if file:
         logger.info("Arztbrief an Chatnachricht angehängt")
 
+
 def chat_get_selected_conversation(conv_list):
     selected_index = conv_list.curselection()
     if selected_index:
         selected_item = conv_list.get(selected_index)
-        logger.debug(f"Abfrage der aktuell ausgewählten Konversation: Aktuell ausgewählte Konversation: {selected_item}")
+        logger.debug(
+            f"Abfrage der aktuell ausgewählten Konversation: Aktuell ausgewählte Konversation: {selected_item}")
         return selected_item
     else:
         logger.debug("Kein Element ausgewählt")
@@ -85,7 +85,9 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 
     label = ttk.Label(docs_list, text=document_to_add, relief="solid")
     label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
-    button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr, docs_list=docs_list, document_to_delete=document_to_add, widgets_dict=widgets_dict))
+    button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr, docs_list=docs_list,
+                                                             document_to_delete=document_to_add,
+                                                             widgets_dict=widgets_dict))
     button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
 
     widgets_dict[document_to_add] = {'label': label, 'button': button}
@@ -100,7 +102,8 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
         # Hier wird das Hochladen der PDF-Datei in der Liste der
         # Arztbriefe vermerkt.
         file_name_after_last_slash = file_path.split("/")[-1]
-        interface_append_to_ehr_list(docs_list=docs_list, widgets_dict=widgets_dict, document_to_add=file_name_after_last_slash)
+        interface_append_to_ehr_list(docs_list=docs_list, widgets_dict=widgets_dict,
+                                     document_to_add=file_name_after_last_slash)
         logger.info(f"Arztbrief {file_path} hochgeladen über Benutzereinstellungen")
 
         # Hier wird die hochgeladene PDF-Datei in den Speicher der Anwendung kopiert,
@@ -115,8 +118,8 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
     else:
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
 
-def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
 
+def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
     if document_to_delete in widgets_dict:
 
         # Hier wird Eintrag des zu löschenden Arztbriefs aus dem Interface gelöscht
@@ -134,6 +137,3 @@ def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
 
     else:
         logger.error(f"Arztbrief '{document_to_delete}' wurde nicht gefunden.")
-
-
-
