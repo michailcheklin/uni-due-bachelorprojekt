@@ -13,15 +13,9 @@ from src.config import *
 # um die einzelnen Funktionen modularer
 # implementieren zu können
 
-# TODO Implementieren, dass wenn eine Konversation hinzugefügt wird,
-#  sich eine Datei in dem Konversationsspeicher anlegt mit niedrigster noch unvergebener
-#  Konversations-ID im Namen. Dort werden dann die Konversationsnachrichten abgelegt.
-#  Dies ist nötig, damit die Konversationen nach Beenden des Programms nicht verloren gehen
-
 # Die conv_list wird übergeben, auch wenn es nur eine conv_list gibt,
 # da sonst der Fehler "zirkulärer Import" auftritt, denn diese Klasse wurde erstellt,
 # um die Interface-Aktionen auslagern zu können.
-
 def chat_add_conversation(conv_list):
     # Hier wird beim Hinzufügen der Konversation
     # im Konversationsauswahlmenü ein neuer Menüeintrag angelegt
