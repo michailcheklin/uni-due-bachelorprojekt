@@ -44,8 +44,19 @@ def chat_delete_conversation(conv_list):
 
     for index in range(conv_list.size()):
         if conv_list.get(index) == selected_conversation:
-            conv_list.delete(index)  # Löscht das Element mit dem gefundenen Index
-            logger.info(f"Konversation '{selected_conversation}' entfernt.")
+            # Löscht das Element mit dem gefundenen Index aus dem
+            # Konversationsauswahlmenü
+            conv_list.delete(index)
+            logger.info(f"Konversation '{selected_conversation}' aus dem Menü entfernt.")
+
+            # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
+            try:
+                file_path = conversations_directory + "/" + selected_conversation
+                os.remove(file_path)
+                logger.info(f"Konversation '{selected_conversation}' aus dem Anwendungsspeicher entfernt.")
+            except FileNotFoundError:
+                logger.error(f"Konversation '{selected_conversation}' im Anwendungsspeicher nicht gefunden.")
+
             return
     else:
         logger.error("Keine Konversation ausgewählt")
