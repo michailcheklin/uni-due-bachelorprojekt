@@ -50,12 +50,13 @@ def chat_delete_conversation(conv_list):
             logger.info(f"Konversation '{selected_conversation}' aus dem Menü entfernt.")
 
             # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
+
+            file_path = conversations_directory + "/" + selected_conversation
             try:
-                file_path = conversations_directory + "/" + selected_conversation
                 os.remove(file_path)
-                logger.info(f"Konversation '{selected_conversation}' aus dem Anwendungsspeicher entfernt.")
+                logger.info(f"Konversationsdatei '{file_path}' aus dem Anwendungsspeicher entfernt.")
             except FileNotFoundError:
-                logger.error(f"Konversation '{selected_conversation}' im Anwendungsspeicher nicht gefunden.")
+                logger.error(f"Konversationsdatei '{file_path}' im Anwendungsspeicher nicht gefunden.")
 
             return
     else:
