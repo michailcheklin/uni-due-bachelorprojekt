@@ -64,12 +64,6 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
-# TODO Ersetzen damit, dass die Liste der echten Konversationen geladen wird
-"""
-# Dummy-Daten
-for i in range(1, 21):
-    conv_list.insert("end", f"Konversation {i}")
-"""
 for filename in os.listdir(conversations_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
     # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
