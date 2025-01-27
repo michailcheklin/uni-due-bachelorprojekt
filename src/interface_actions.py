@@ -23,8 +23,21 @@ from src.config import *
 # um die Interface-Aktionen auslagern zu können.
 
 def chat_add_conversation(conv_list):
-    conv_list.insert("end", f"Konversation vom {datetime.datetime.now().strftime('%d.%m.%Y %H:%M:%S')}")
-    logger.info("Konversation hinzugefügt")
+    # Hier wird beim Hinzufügen der Konversation
+    # im Konversationsauswahlmenü ein neuer Menüeintrag angelegt
+    conv_name = f"Konversation vom {datetime.datetime.now().strftime('%d.%m.%Y %H.%M.%S')}"
+    #conv_name.replace(":", ".")
+    conv_list.insert("end", conv_name)
+    logger.info(f"Eintrag der Konversation '{conv_name}' im Interface hinzugefügt")
+
+    # Hier wird die Konversationsdatei vorbereitet, um die Chatnachrichten
+    # über Neustarts hinweg speichern zu können.
+    file_path = conversations_directory + "/" + conv_name + ".txt"
+    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+    with open(file_path, "w") as conv_file:
+        conv_file.write("")
+        logger.info(f"Konversationsdatei '{conv_name}' in den Anwendungsdaten wurde angelegt")
+
 
 
 def chat_delete_conversation(conv_list):
