@@ -26,7 +26,6 @@ def chat_add_conversation(conv_list):
     # Hier wird beim Hinzufügen der Konversation
     # im Konversationsauswahlmenü ein neuer Menüeintrag angelegt
     conv_name = f"Konversation vom {datetime.datetime.now().strftime('%d.%m.%Y %H.%M.%S')}"
-    #conv_name.replace(":", ".")
     conv_list.insert("end", conv_name)
     logger.info(f"Eintrag der Konversation '{conv_name}' im Interface hinzugefügt")
 
