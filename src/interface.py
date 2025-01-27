@@ -70,6 +70,12 @@ conv_scroll.config(command=conv_list.yview)
 for i in range(1, 21):
     conv_list.insert("end", f"Konversation {i}")
 """
+for filename in os.listdir(conversations_directory):
+    # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
+    # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
+    file_path = os.path.join(conversations_directory, filename)
+    if os.path.isfile(file_path):
+        conv_list.insert("end", filename)
 
 
 # Löschen-Button etwas abgesetzt unter der Konversationsliste,
