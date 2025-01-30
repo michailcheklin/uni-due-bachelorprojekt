@@ -111,6 +111,7 @@ conv_list.bind("<<ListboxSelect>>", partial(chat_load_conv_history, msg_content=
 
 # TODO Ersetzen damit, dass die echten Konversationsdaten geladen werden
 # Dummy-Daten für den Chat
+"""
 for i in range(1, 21):
     # Agentennachricht (linksbündig, großer Leerraum rechts)
     tk.Label(msg_content, text=f"Agent: Nachricht {i}", anchor="w", relief="solid", wraplength=chat_wraplength).grid(
@@ -129,7 +130,7 @@ for i in range(1, 21):
     # Leerraum für die Agentenseite
     tk.Label(msg_content, text="", anchor="w").grid(
         row=i * 2, column=0, columnspan=3, pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
-
+"""
 # Unten: Steuerung des Chats
 lower_frame = ttk.Frame(page1)
 lower_frame.pack(fill="x", pady=10)
