@@ -151,8 +151,6 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
     widgets_dict[document_to_add] = {'label': label, 'button': button}
 
 
-# TODO Implementieren, dass der hochgeladene Arztbrief sich in den Ordner der Application kopiert,
-#  damit diese für das Anzeigen der Liste abgerufen werden können, damit man später diese löschen kann
 def user_settings_upload_ehr(docs_list, widgets_dict):
     file_path = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file_path:
