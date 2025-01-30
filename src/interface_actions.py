@@ -25,7 +25,7 @@ def chat_add_conversation(conv_list):
 
     # Hier wird die Konversationsdatei vorbereitet, um die Chatnachrichten
     # über Neustarts hinweg speichern zu können.
-    file_path = conversations_directory + "/" + conv_name + ".txt"
+    file_path = conversations_directory + "/" + conv_name + "/chat.txt"
     os.makedirs(os.path.dirname(file_path), exist_ok=True)
     with open(file_path, "w") as conv_file:
         conv_file.write("")
@@ -46,7 +46,7 @@ def chat_delete_conversation(conv_list):
 
             file_path = conversations_directory + "/" + selected_conversation
             try:
-                os.remove(file_path)
+                shutil.rmtree(file_path)
                 logger.info(f"Konversationsdatei '{file_path}' aus dem Anwendungsspeicher entfernt.")
             except FileNotFoundError:
                 logger.error(f"Konversationsdatei '{file_path}' im Anwendungsspeicher nicht gefunden.")
