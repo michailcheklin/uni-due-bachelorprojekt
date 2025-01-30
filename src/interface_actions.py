@@ -56,6 +56,18 @@ def chat_delete_conversation(conv_list):
         logger.error("Keine Konversation ausgewählt")
 
 
+
+def chat_load_conv_history(event):
+    # Erhalte die Listbox
+    widget = event.widget
+
+    # Berechne, welche Konversation ausgewählt wurde
+    selected_indices = widget.curselection()
+    if selected_indices:
+        selected_text = widget.get(selected_indices[0])
+        logger.debug(f"Konversation {selected_text} ausgewählt")
+
+
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
 #  Später: Implementieren, dass auch die Quelle der angehangegen PDF (falls anwendbar)
 #  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)

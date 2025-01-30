@@ -64,12 +64,15 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
+conv_list.bind("<<ListboxSelect>>", chat_load_conv_history)
+
 for filename in os.listdir(conversations_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
     # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
     file_path = os.path.join(conversations_directory, filename)
     if os.path.isdir(file_path):
         conv_list.insert("end", filename)
+
 
 
 # Löschen-Button etwas abgesetzt unter der Konversationsliste,
