@@ -1,9 +1,5 @@
-import json
-import tkinter as tk
-from functools import partial
-
-from src.interface_actions import *
 from src.config import *
+from src.interface_actions import *
 
 
 # Hilfsmethoden:
@@ -48,7 +44,8 @@ conversation_frame.pack(side="left", fill="y", padx=10, pady=10)
 
 # Hier wird der gelabelte Button zum Erstellen von Konversationen implementiert
 ttk.Label(conversation_frame, text="Konversationen").grid(row=0, column=0, sticky="w")
-ttk.Button(conversation_frame, text="+", command=lambda: chat_add_conversation(conv_list)).grid(row=0, column=1, sticky="e")
+ttk.Button(conversation_frame, text="+", command=lambda: chat_add_conversation(conv_list)).grid(row=0, column=1,
+                                                                                                sticky="e")
 
 # Hier kommen die erstellten Konversationen hin.
 conv_list_frame = tk.Frame(conversation_frame, borderwidth=1, relief="solid")
@@ -65,7 +62,6 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
-
 for filename in os.listdir(conversations_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
     # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
@@ -73,15 +69,13 @@ for filename in os.listdir(conversations_directory):
     if os.path.isdir(file_path):
         conv_list.insert("end", filename)
 
-
-
 # Löschen-Button etwas abgesetzt unter der Konversationsliste,
 # damit dieser weniger wahrscheinlich versehentlich geklickt wird,
 # wenn man eigentlich zu einer Konversation gehen wollte
 # oder eine neue Konversation hinzufügen wollte.
 ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, sticky="w")
-ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen", command=lambda: chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
-
+ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen",
+           command=lambda: chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
 
 # Rechter Bereich: Nachrichten
 # Container für den Bereich, wo die Nachrichten angezeigt werden
@@ -159,8 +153,7 @@ vorname_var = tk.StringVar()
 nachname_var = tk.StringVar()
 geburtsdatum_var = tk.StringVar()
 
-data = {}
-with open (user_info_file, "r") as json_file:
+with open(user_info_file, "r") as json_file:
     data = json.load(json_file)
 
 vorname_var.set(data.get("vorname", ""))
@@ -169,7 +162,7 @@ geburtsdatum_var.set(data.get("geburtsdatum", ""))
 
 for idx, label in enumerate(labels, start=1):
     ttk.Label(left_frame, text=label).grid(row=idx, column=0, sticky="w")
-    frame_entry = ttk.Entry(left_frame, textvariable=[vorname_var, nachname_var, geburtsdatum_var][idx-1])
+    frame_entry = ttk.Entry(left_frame, textvariable=[vorname_var, nachname_var, geburtsdatum_var][idx - 1])
     frame_entry.grid(row=idx, column=1)
     if label == labels[2]:
 
@@ -181,7 +174,6 @@ for idx, label in enumerate(labels, start=1):
 
 notebook.bind("<<NotebookTabChanged>>", partial(interface_notebook_changed, notebook=notebook,
                                                 string_var_data=[vorname_var, nachname_var, geburtsdatum_var]))
-
 
 # Rechter Bereich
 # Erstellung des Untercontainers für den Dokumentenupload
@@ -207,7 +199,6 @@ doc_canvas = tk.Canvas(right_frame)
 doc_scrollbar = ttk.Scrollbar(right_frame, orient="vertical", command=doc_canvas.yview)
 doc_content = ttk.Frame(doc_canvas)
 
-
 # Verbinden der Dokumentenliste und der Scrollbars
 doc_content.bind("<Configure>", lambda e: doc_canvas.configure(scrollregion=doc_canvas.bbox("all")))
 doc_canvas.create_window((0, 0), window=doc_content, anchor="nw")
@@ -227,7 +218,6 @@ for filename in os.listdir(uploaded_patient_history_directory):
     file_path = os.path.join(uploaded_patient_history_directory, filename)
     if os.path.isfile(file_path):
         interface_append_to_ehr_list(docs_list=doc_content, widgets_dict=ehr_widgets_dict, document_to_add=filename)
-
 
 # Start des Interfaces
 root.mainloop()

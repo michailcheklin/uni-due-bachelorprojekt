@@ -59,9 +59,7 @@ def chat_delete_conversation(conv_list):
         logger.error("Keine Konversation ausgewählt")
 
 
-
 def chat_load_conv_history(event, msg_content):
-
     # Erhalte die Listbox
     widget = event.widget
 
@@ -81,7 +79,9 @@ def chat_load_conv_history(event, msg_content):
         with open(file_path, "r") as conv_file:
             lines = conv_file.readlines()
             if len(lines) == 0:
-                tk.Label(msg_content, text="Es wurde noch keine Frage gestellt. Tippen Sie eine Nachricht ein und drücken Sie auf Senden, um eine Frage zu senden", anchor="w", relief="solid",
+                tk.Label(msg_content,
+                         text="Es wurde noch keine Frage gestellt. Tippen Sie eine Nachricht ein und drücken Sie auf Senden, um eine Frage zu senden",
+                         anchor="w", relief="solid",
                          wraplength=chat_wraplength).grid(
                     row=0, column=0, columnspan=3, sticky="w",
                     pady=(chat_upper_vpadding, chat_lower_vpadding))
@@ -116,8 +116,9 @@ def chat_load_conv_history(event, msg_content):
                 else:
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
 
+
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
-#  Später: Implementieren, dass auch die Quelle der angehangegen PDF (falls anwendbar)
+#  Später: Implementieren, dass auch die Quelle der angehängten PDF (falls anwendbar)
 #  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)
 def chat_send_prompt():
     logger.info("Prompt gesendet")
@@ -152,7 +153,10 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 
     widgets_dict[document_to_add] = {'label': label, 'button': button}
 
+
 old_tab_index = None
+
+
 def interface_notebook_changed(event, notebook, string_var_data):
     # In dieser Methode wird jeder Wechsel des Notebook-Tabs abgefangen.
     # Um den früheren Tab-Index zu speichern, muss dieser global zugreifbar sein.
@@ -174,12 +178,13 @@ def interface_notebook_changed(event, notebook, string_var_data):
 
     old_tab_index = current_tab
 
+
 def save_user_settings(string_var_data):
     # Extrahiere die in der Benutzerseite eingegebenen Benutzerdaten in dieser Reihenfolge:
     # Vorname, Nachname, Geburtsdatum
     [vorname, nachname, geburtsdatum] = [x.get() for x in string_var_data]
 
-    # Wird ein Feld leer gelassen, wird eine entsprechende Nachricht in die Konsole geschrieben
+    # Wird ein Feld leer gelassen, wird eine entsprechende Nachricht in die Konsole geschrieben.
     # Ist das Geburtsdatum der Standardtext TT.MM.JJJJ, dann wird daraus interpretiert,
     # dass kein Geburtsdatum eingegeben wurde. Für die JSON-Datei wird ein leerer String notiert
     if vorname == "":
@@ -211,6 +216,7 @@ def save_user_settings(string_var_data):
         json.dump(data_for_json, json_file, indent=4)
 
     logger.info(f"Folgende Benutzerdaten wurden gespeichert {data_for_json}")
+
 
 def user_settings_upload_ehr(docs_list, widgets_dict):
     file_path = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
