@@ -154,13 +154,21 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 
 old_tab_index = None
 def interface_notebook_changed(event, notebook, string_var_data):
+    # In dieser Methode wird jeder Wechsel des Notebook-Tabs abgefangen.
+    # Um den früheren Tab-Index zu speichern, muss dieser global zugreifbar sein.
+    # Die Notebook-Tabs sind so nummeriert:
+    # 0: Chat
+    # 1: Benutzerseite
     global old_tab_index
     current_tab = notebook.index("current")
 
+    # Die Variable old_tab_index ist dann None, wenn das Interface gerade geladen wurde.
     if old_tab_index is not None:
         old_tab = old_tab_index
         logger.info(f"Notebook-Tab gewechselt: {old_tab} nach {current_tab}")
 
+    # Wurde aus der Benutzerseite in den Chat gewechselt, werden die Benutzereinstellungen
+    # in die JSON-Datei gespeichert
     if (old_tab_index, current_tab) == (1, 0):
         save_user_settings(string_var_data=string_var_data)
 
@@ -171,6 +179,7 @@ def save_user_settings(string_var_data):
     # Vorname, Nachname, Geburtsdatum
     [vorname, nachname, geburtsdatum] = [x.get() for x in string_var_data]
 
+    # Wird ein Feld leer gelassen, wird eine entsprechende Nachricht in die Konsole geschrieben
     # Ist das Geburtsdatum der Standardtext TT.MM.JJJJ, dann wird daraus interpretiert,
     # dass kein Geburtsdatum eingegeben wurde. Für die JSON-Datei wird ein leerer String notiert
     if vorname == "":
@@ -181,6 +190,8 @@ def save_user_settings(string_var_data):
         logger.info("Kein Geburtsdatum eingegeben")
         geburtsdatum = ""
     else:
+        # Wenn ein Geburtsdatum eingegeben wurde, wird es auf die Gültigkeit überprüft.
+        # Ein ungültiges Geburtsdatum wird ignoriert beim Erstellen der JSON-Datei.
         try:
             datetime.strptime(geburtsdatum, "%d.%m.%Y")
         except ValueError:
@@ -189,6 +200,7 @@ def save_user_settings(string_var_data):
 
     logger.info("Benutzerseite wurde verlassen")
 
+    # Hier wird die JSON-Datei nach Prüfung der Eingaben beschrieben.
     data_for_json = {
         "vorname": vorname,
         "nachname": nachname,
