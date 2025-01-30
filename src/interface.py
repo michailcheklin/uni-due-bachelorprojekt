@@ -64,7 +64,6 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
-conv_list.bind("<<ListboxSelect>>", chat_load_conv_history)
 
 for filename in os.listdir(conversations_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
@@ -106,6 +105,9 @@ msg_canvas.pack(side="left", fill="both", expand=True)
 chat_upper_vpadding = 15
 chat_lower_vpadding = 15
 chat_wraplength = 300
+
+conv_list.bind("<<ListboxSelect>>", partial(chat_load_conv_history, msg_content=msg_content))
+
 
 # TODO Ersetzen damit, dass die echten Konversationsdaten geladen werden
 # Dummy-Daten für den Chat

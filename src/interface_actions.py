@@ -4,6 +4,7 @@ import shutil
 from functools import partial
 
 from logger import logger
+import tkinter as tk
 from tkinter import ttk, filedialog
 
 from src.config import *
@@ -57,16 +58,61 @@ def chat_delete_conversation(conv_list):
 
 
 
-def chat_load_conv_history(event):
+def chat_load_conv_history(event, msg_content):
+
     # Erhalte die Listbox
     widget = event.widget
 
     # Berechne, welche Konversation ausgewählt wurde
     selected_indices = widget.curselection()
+
+    # Entlade die vorher angezeigte Konversation aus dem Fenster
+    for message in msg_content.winfo_children():
+        message.destroy()
+
     if selected_indices:
         selected_text = widget.get(selected_indices[0])
         logger.debug(f"Konversation {selected_text} ausgewählt")
 
+        # Lade den Konversationsverlauf aus der Konversationsdatei
+        file_path = conversations_directory + "/" + selected_text + "/chat.txt"
+        with open(file_path, "r") as conv_file:
+            lines = conv_file.readlines()
+            if len(lines) == 0:
+                tk.Label(msg_content, text="Es wurde noch keine Frage gestellt. Tippen Sie eine Nachricht ein und drücken Sie auf Senden, um eine Frage zu senden", anchor="w", relief="solid",
+                         wraplength=chat_wraplength).grid(
+                    row=0, column=0, columnspan=3, sticky="w",
+                    pady=(chat_upper_vpadding, chat_lower_vpadding))
+
+            line_number = 0
+            for line in lines:
+                # Agentennachricht erkannt
+                if line.startswith("Agent: "):
+                    # Agentennachricht (linksbündig, großer Leerraum rechts)
+                    tk.Label(msg_content, text=line.removeprefix("Agent: "), anchor="w", relief="solid",
+                             wraplength=chat_wraplength).grid(
+                        row=line_number, column=0, columnspan=3, sticky="w",
+                        pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
+
+                    # Leerraum für die User-Seite
+                    tk.Label(msg_content, text=" ", anchor="e").grid(
+                        row=line_number, column=4, columnspan=3,
+                        pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
+                    line_number += 1
+                # Usernachricht erkannt
+                elif line.startswith("User: "):
+                    tk.Label(msg_content, text=line.removeprefix("User: "), anchor="e", relief="solid",
+                             wraplength=chat_wraplength).grid(
+                        row=line_number, column=4, columnspan=3, sticky="e",
+                        pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
+
+                    # Leerraum für die Agentenseite
+                    tk.Label(msg_content, text=" ", anchor="w").grid(
+                        row=line_number, column=0, columnspan=3,
+                        pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
+                    line_number += 1
+                else:
+                    logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
 
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
 #  Später: Implementieren, dass auch die Quelle der angehangegen PDF (falls anwendbar)
