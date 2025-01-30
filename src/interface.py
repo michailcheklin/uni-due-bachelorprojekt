@@ -26,7 +26,6 @@ root.option_add("*Font", "Arial 12")
 # eine Struktur, in der mehrere Tabs oben angezeigt werden.
 notebook = ttk.Notebook(root)
 notebook.pack(fill="both", expand=True)
-notebook.bind("<<NotebookTabChanged>>", partial(interface_notebook_changed, notebook=notebook))
 
 # Seite 1: Chat
 page1 = ttk.Frame(notebook)
@@ -153,13 +152,24 @@ left_frame.pack(side="left", fill="y", padx=10)
 
 # Label und Eingabefelder erstellen
 labels = ["Vorname", "Nachname", "Geburtsdatum"]
+
+# Creating StringVar variables to bind data to
+vorname_var = tk.StringVar()
+nachname_var = tk.StringVar()
+geburtsdatum_var = tk.StringVar()
+
 for idx, label in enumerate(labels, start=1):
     ttk.Label(left_frame, text=label).grid(row=idx, column=0, sticky="w")
-    frame_entry = ttk.Entry(left_frame)
+    frame_entry = ttk.Entry(left_frame, textvariable=[vorname_var, nachname_var, geburtsdatum_var][idx-1])
     frame_entry.grid(row=idx, column=1)
     if label == labels[2]:
         frame_entry_label = "TT.MM.JJJJ"
         bind_placeholder_to_textfield(frame_entry, frame_entry_label)
+
+notebook.bind("<<NotebookTabChanged>>", partial(interface_notebook_changed, notebook=notebook,
+                                                string_var_data=[vorname_var, nachname_var, geburtsdatum_var]))
+
+
 # Rechter Bereich
 # Erstellung des Untercontainers für den Dokumentenupload
 right_frame = ttk.Frame(user_info_frame)
