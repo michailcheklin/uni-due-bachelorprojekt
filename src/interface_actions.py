@@ -150,6 +150,16 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 
     widgets_dict[document_to_add] = {'label': label, 'button': button}
 
+old_tab_index = None
+def interface_notebook_changed(event, notebook):
+    global old_tab_index
+    current_tab = notebook.index("current")
+
+    if old_tab_index is not None:
+        old_tab = old_tab_index
+        logger.info(f"Notebook-Tab gewechselt: {old_tab} nach {current_tab}")
+
+    old_tab_index = current_tab
 
 def user_settings_upload_ehr(docs_list, widgets_dict):
     file_path = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])

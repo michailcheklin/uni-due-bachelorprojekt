@@ -26,6 +26,7 @@ root.option_add("*Font", "Arial 12")
 # eine Struktur, in der mehrere Tabs oben angezeigt werden.
 notebook = ttk.Notebook(root)
 notebook.pack(fill="both", expand=True)
+notebook.bind("<<NotebookTabChanged>>", partial(interface_notebook_changed, notebook=notebook))
 
 # Seite 1: Chat
 page1 = ttk.Frame(notebook)
