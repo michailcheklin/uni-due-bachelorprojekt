@@ -162,38 +162,43 @@ def interface_notebook_changed(event, notebook, string_var_data):
         logger.info(f"Notebook-Tab gewechselt: {old_tab} nach {current_tab}")
 
     if (old_tab_index, current_tab) == (1, 0):
-        # Extrahiere die in der Benutzerseite eingegebenen Benutzerdaten in dieser Reihenfolge:
-        # Vorname, Nachname, Geburtsdatum
-        [vorname, nachname, geburtsdatum] = [x.get() for x in string_var_data]
-
-        # Ist das Geburtsdatum der Standardtext TT.MM.JJJJ, dann wird daraus interpretiert,
-        # dass kein Geburtsdatum eingegeben wurde. Für die JSON-Datei wird ein leerer String notiert
-        if vorname == "":
-            logger.info("Kein Vorname eingegeben")
-        if nachname == "":
-            logger.info("Kein Nachname eingegeben")
-        if geburtsdatum == "TT.MM.JJJJ":
-            logger.info("Kein Geburtsdatum eingegeben")
-            geburtsdatum = ""
-        else:
-            try:
-                datetime.strptime(geburtsdatum, "%d.%m.%Y")
-            except ValueError:
-                logger.error("Ungültiges Geburtsdatum eingegeben")
-                geburtsdatum = ""
-
-        logger.info("Benutzerseite wurde verlassen")
-
-        data_for_json = {
-            "vorname": vorname,
-            "nachname": nachname,
-            "geburtsdatum": geburtsdatum
-        }
-
-        with open(user_info_file, "w") as json_file:
-            json.dump(data_for_json, json_file, indent=4)
+        save_user_settings(string_var_data=string_var_data)
 
     old_tab_index = current_tab
+
+def save_user_settings(string_var_data):
+    # Extrahiere die in der Benutzerseite eingegebenen Benutzerdaten in dieser Reihenfolge:
+    # Vorname, Nachname, Geburtsdatum
+    [vorname, nachname, geburtsdatum] = [x.get() for x in string_var_data]
+
+    # Ist das Geburtsdatum der Standardtext TT.MM.JJJJ, dann wird daraus interpretiert,
+    # dass kein Geburtsdatum eingegeben wurde. Für die JSON-Datei wird ein leerer String notiert
+    if vorname == "":
+        logger.info("Kein Vorname eingegeben")
+    if nachname == "":
+        logger.info("Kein Nachname eingegeben")
+    if geburtsdatum == "TT.MM.JJJJ":
+        logger.info("Kein Geburtsdatum eingegeben")
+        geburtsdatum = ""
+    else:
+        try:
+            datetime.strptime(geburtsdatum, "%d.%m.%Y")
+        except ValueError:
+            logger.error("Ungültiges Geburtsdatum eingegeben")
+            geburtsdatum = ""
+
+    logger.info("Benutzerseite wurde verlassen")
+
+    data_for_json = {
+        "vorname": vorname,
+        "nachname": nachname,
+        "geburtsdatum": geburtsdatum
+    }
+
+    with open(user_info_file, "w") as json_file:
+        json.dump(data_for_json, json_file, indent=4)
+
+    logger.info(f"Folgende Benutzerdaten wurden gespeichert {data_for_json}")
 
 def user_settings_upload_ehr(docs_list, widgets_dict):
     file_path = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])

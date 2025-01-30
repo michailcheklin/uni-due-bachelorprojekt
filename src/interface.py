@@ -1,3 +1,4 @@
+import json
 import tkinter as tk
 from functools import partial
 
@@ -153,18 +154,30 @@ left_frame.pack(side="left", fill="y", padx=10)
 # Label und Eingabefelder erstellen
 labels = ["Vorname", "Nachname", "Geburtsdatum"]
 
-# Creating StringVar variables to bind data to
+# Anbindung der Daten zu den Textfeldern
 vorname_var = tk.StringVar()
 nachname_var = tk.StringVar()
 geburtsdatum_var = tk.StringVar()
+
+data = {}
+with open (user_info_file, "r") as json_file:
+    data = json.load(json_file)
+
+vorname_var.set(data.get("vorname", ""))
+nachname_var.set(data.get("nachname", ""))
+geburtsdatum_var.set(data.get("geburtsdatum", ""))
 
 for idx, label in enumerate(labels, start=1):
     ttk.Label(left_frame, text=label).grid(row=idx, column=0, sticky="w")
     frame_entry = ttk.Entry(left_frame, textvariable=[vorname_var, nachname_var, geburtsdatum_var][idx-1])
     frame_entry.grid(row=idx, column=1)
     if label == labels[2]:
+
         frame_entry_label = "TT.MM.JJJJ"
         bind_placeholder_to_textfield(frame_entry, frame_entry_label)
+        if data["geburtsdatum"]:
+            frame_entry.delete(0, tk.END)
+            frame_entry.insert(0, data["geburtsdatum"])
 
 notebook.bind("<<NotebookTabChanged>>", partial(interface_notebook_changed, notebook=notebook,
                                                 string_var_data=[vorname_var, nachname_var, geburtsdatum_var]))
