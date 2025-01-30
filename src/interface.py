@@ -101,11 +101,6 @@ msg_canvas.configure(yscrollcommand=msg_scrollbar.set)
 msg_scrollbar.pack(side="right", fill="y")
 msg_canvas.pack(side="left", fill="both", expand=True)
 
-# Style-Konstanten für die Chatnachrichten
-chat_upper_vpadding = 15
-chat_lower_vpadding = 15
-chat_wraplength = 300
-
 # Wird eine andere Konversation ausgewählt, so laden sich die Nachrichten aus der Konversationsdatei
 conv_list.bind("<<ListboxSelect>>", partial(chat_load_conv_history, msg_content=msg_content))
 
