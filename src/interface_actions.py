@@ -121,10 +121,21 @@ def chat_load_conv_history(event, msg_content):
 #  Später: Implementieren, dass auch die Quelle der angehängten PDF (falls anwendbar)
 #  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)
 def chat_send_prompt():
+    # TODO Implementieren, dass die Konversationsdatei am Ende mit der Eingabe ergänzt wird
+    #  Bevor der LLM-Call implementiert ist, ist die Antwort konstant "Dies ist ein Test"
+
+    # TODO Implementieren, dass ein mitgegebener Anhang in den Konversationsordner kopiert wird
+
+    # TODO Implementieren, dass ein mitgegebener Anhang in den Vector Store embedded wird
+
     logger.info("Prompt gesendet")
 
 
 def chat_attach_ehr():
+    # TODO Implementieren, dass wenn ein Anhang gegeben wurde,
+    #  im GUI unter dem Chat eine Meldung "Anhang wurde hochgeladen: (Dateiname)"
+    #  mit Button "Anhang entfernen", was den Anhang entfernt
+
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         logger.info("Arztbrief an Chatnachricht angehängt")
@@ -238,6 +249,12 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
         shutil.copy(file_path, destination_path)
 
         logger.info(f"Arztbrief {file_path} wurde in den Anwendungsspeicher kopiert")
+
+        # TODO Implementieren des Embedding des Arztbriefs in den Vector Store
+        #  Als File Source in den Metadaten diese Überlegungen:
+        #  1. Ein Flag unter "patient_history" setzen
+        #  2. Als File Source ":patient_history:" setzen
+        #       (Annahme: Keine Datei hat einen Doppelpunkt im Namen)
     else:
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
 
