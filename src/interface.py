@@ -62,12 +62,18 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
+
+
+
 for filename in os.listdir(conversations_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
     # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
     file_path = os.path.join(conversations_directory, filename)
     if os.path.isdir(file_path):
         conv_list.insert("end", filename)
+
+
+
 
 # Löschen-Button etwas abgesetzt unter der Konversationsliste,
 # damit dieser weniger wahrscheinlich versehentlich geklickt wird,
@@ -76,6 +82,46 @@ for filename in os.listdir(conversations_directory):
 ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, sticky="w")
 ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen",
            command=lambda: chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
+
+### NEU: Attachments-Bereich ###
+attachments_frame = ttk.Frame(upper_frame, borderwidth=1, relief="solid")
+attachments_frame.pack(side="right", fill="y", padx=10, pady=10)
+
+ttk.Label(attachments_frame, text="Attachments").pack(anchor="w", padx=5, pady=5)
+
+attachments_list_frame = tk.Frame(attachments_frame)
+attachments_list_frame.pack(fill="both", expand=True)
+
+attachments_scroll = tk.Scrollbar(attachments_list_frame, orient="vertical")
+attachments_scroll.pack(side="right", fill="y")
+
+attachments_canvas = tk.Canvas(attachments_list_frame, yscrollcommand=attachments_scroll.set)
+attachments_scroll.config(command=attachments_canvas.yview)
+
+attachments_inner_frame = ttk.Frame(attachments_canvas)
+attachments_inner_frame.bind("<Configure>", lambda e: attachments_canvas.configure(scrollregion=attachments_canvas.bbox("all")))
+
+attachments_canvas.create_window((0, 0), window=attachments_inner_frame, anchor="nw")
+attachments_canvas.pack(side="left", fill="both", expand=True)
+
+# Dummy Anhangs-Daten für Testzwecke
+# TODO Dummygenerierung durch echte Anhangserkennung ersetzen
+test_attachments = ["Dokument_1.pdf", "Bild_2.png", "Scan_3.jpg"]
+
+
+
+# Befüllen der Liste mit Attachments
+for attachment in test_attachments:
+    frame = ttk.Frame(attachments_inner_frame)
+    frame.pack(fill="x", pady=2, padx=5)
+
+    lbl = ttk.Label(frame, text=attachment)
+    lbl.pack(side="left", fill="x", expand=True)
+
+    btn = ttk.Button(frame, text="Löschen")
+    btn.config(command=lambda l=lbl, b=btn: chat_remove_attachment(l, b))
+    btn.pack(side="right", padx=5)
+
 
 # Rechter Bereich: Nachrichten
 # Container für den Bereich, wo die Nachrichten angezeigt werden
@@ -98,6 +144,8 @@ msg_canvas.pack(side="left", fill="both", expand=True)
 
 # Wird eine andere Konversation ausgewählt, so laden sich die Nachrichten aus der Konversationsdatei
 conv_list.bind("<<ListboxSelect>>", partial(chat_load_conv_history, msg_content=msg_content))
+
+
 
 # Unten: Steuerung des Chats
 lower_frame = ttk.Frame(page1)

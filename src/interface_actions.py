@@ -140,6 +140,9 @@ def chat_attach_ehr():
     if file:
         logger.info("Arztbrief an Chatnachricht angehängt")
 
+def chat_remove_attachment(label, button):
+    label.destroy()
+    button.destroy()
 
 def chat_get_selected_conversation(conv_list):
     selected_index = conv_list.curselection()
