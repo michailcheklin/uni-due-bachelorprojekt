@@ -87,7 +87,7 @@ ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen"
 attachments_frame = ttk.Frame(upper_frame, borderwidth=1, relief="solid")
 attachments_frame.pack(side="right", fill="y", padx=10, pady=10)
 
-ttk.Label(attachments_frame, text="Attachments").pack(anchor="w", padx=5, pady=5)
+ttk.Label(attachments_frame, text="Anhänge").pack(anchor="w", padx=5, pady=5)
 
 attachments_list_frame = tk.Frame(attachments_frame)
 attachments_list_frame.pack(fill="both", expand=True)
@@ -103,23 +103,6 @@ attachments_inner_frame.bind("<Configure>", lambda e: attachments_canvas.configu
 
 attachments_canvas.create_window((0, 0), window=attachments_inner_frame, anchor="nw")
 attachments_canvas.pack(side="left", fill="both", expand=True)
-
-# Dummy Anhangs-Daten für Testzwecke
-# TODO Dummygenerierung durch echte Anhangserkennung ersetzen
-test_attachments = ["Dokument_1.pdf", "Bild_2.png", "Scan_3.jpg"]
-
-
-
-# Befüllen der Liste mit Attachments
-for attachment in test_attachments:
-    frame = ttk.Frame(attachments_inner_frame)
-    frame.pack(fill="x", pady=2, padx=5)
-
-    lbl = ttk.Label(frame, text=attachment)
-    lbl.pack(side="left", fill="x", expand=True)
-
-    btn = ttk.Button(frame, text="Löschen", command=lambda f=frame: chat_remove_attachment(attachments_inner_frame, f, attachment))
-    btn.pack(side="right", padx=5)
 
 
 # Rechter Bereich: Nachrichten
@@ -155,7 +138,7 @@ ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook
                                                                                                      padx=5)
 
 # Button "Arztbrief hochladen": Erlaubt ein Dokument an die Anfrage zu hängen
-ttk.Button(lower_frame, text="Arztbrief hochladen", command=chat_attach_ehr).grid(row=0, column=1, padx=5)
+ttk.Button(lower_frame, text="Arztbrief hochladen", command= lambda: chat_attach_ehr(attachments_inner_frame)).grid(row=0, column=1, padx=5)
 
 # Eingabefeld für die textuelle Frage,
 # wobei der Platzhaltertext auf die Funktion des Eingabebereichs hinweist

@@ -131,17 +131,28 @@ def chat_send_prompt():
     logger.info("Prompt gesendet")
 
 
-def chat_attach_ehr():
-    # TODO Implementieren, dass wenn ein Anhang gegeben wurde,
-    #  im GUI unter dem Chat eine Meldung "Anhang wurde hochgeladen: (Dateiname)"
-    #  mit Button "Anhang entfernen", was den Anhang entfernt
-
+def chat_attach_ehr(attachments_inner_frame):
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         os.makedirs(roaming_attachments_directory, exist_ok=True)
         shutil.copy(file, roaming_attachments_directory)
         logger.info("Arztbrief an Chatnachricht angehängt")
 
+        # Extrahiere den Dateinamen
+        file_name = os.path.basename(file)
+
+        # Erstelle einen neuen Anhang-Frame mit Name und Lösch-Button
+        frame = ttk.Frame(attachments_inner_frame)
+        frame.pack(fill="x", pady=2, padx=5)
+
+        lbl = ttk.Label(frame, text=file_name)
+        lbl.pack(side="left", fill="x", expand=True)
+
+        btn = ttk.Button(frame, text="Löschen",
+                         command=lambda f=frame: chat_remove_attachment(attachments_inner_frame, f, file_name))
+        btn.pack(side="right", padx=5)
+
+        logger.info(f"Anhang '{file_name}' wurde im UI hinzugefügt.")
 
 def chat_remove_attachment(attachments_inner_frame, frame, attachment_to_delete):
     os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
