@@ -12,14 +12,16 @@ from tkinter import ttk, filedialog
 from src.config import *
 
 
-# Methoden pro Button/Dateiupload,
-# um die einzelnen Funktionen modularer
-# implementieren zu können
+# Methoden pro Button/Dateiupload, um die einzelnen Funktionen modularer implementieren zu können
+# Die GUI-Elemente werden übergeben, auch wenn sie nur einmal existieren,
+# da sonst der Fehler "zirkulärer Import" auftritt.
 
-# Die conv_list wird übergeben, auch wenn es nur eine conv_list gibt,
-# da sonst der Fehler "zirkulärer Import" auftritt, denn diese Klasse wurde erstellt,
-# um die Interface-Aktionen auslagern zu können.
+
 def chat_add_conversation(conv_list):
+    """
+
+    :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
+    """
     # Hier wird beim Hinzufügen der Konversation
     # im Konversationsauswahlmenü ein neuer Menüeintrag angelegt
     conv_name = f"Konversation vom {datetime.now().strftime('%d.%m.%Y %H.%M.%S')}"
@@ -36,6 +38,10 @@ def chat_add_conversation(conv_list):
 
 
 def chat_delete_conversation(conv_list):
+    """
+
+    :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
+    """
     selected_conversation = chat_get_selected_conversation(conv_list)
 
     for index in range(conv_list.size()):
@@ -60,6 +66,11 @@ def chat_delete_conversation(conv_list):
 
 
 def chat_load_conv_history(msg_content, conv_list):
+    """
+
+    :param msg_content: Bereich, in dem die Chatnachrichten erscheinen
+    :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
+    """
     # Berechne, welche Konversation ausgewählt wurde
     selected_indices = conv_list.curselection()
 
@@ -115,6 +126,12 @@ def chat_load_conv_history(msg_content, conv_list):
 
 
 def chat_send_prompt(conv_list, prompt_var, msg_content):
+    """
+
+    :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
+    :param prompt_var: Referenz zum Inhalt der eingegebenen Frage
+    :param msg_content: Bereich, in dem die Chatnachrichten erscheinen
+    """
     # TODO Implementieren, dass ein mitgegebener Anhang in den Konversationsordner kopiert wird
 
     # TODO Implementieren, dass ein mitgegebener Anhang in den Vector Store embedded wird
@@ -144,6 +161,10 @@ def chat_send_prompt(conv_list, prompt_var, msg_content):
 
 
 def chat_add_attachment(attachments_inner_frame):
+    """
+
+    :param attachments_inner_frame: Bereich, in dem die Anhänge angezeigt werden und gelöscht werden können
+    """
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         os.makedirs(roaming_attachments_directory, exist_ok=True)
@@ -168,12 +189,23 @@ def chat_add_attachment(attachments_inner_frame):
 
 
 def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_delete):
+    """
+
+    :param attachments_inner_frame: Bereich, in dem die Anhänge angezeigt werden und gelöscht werden können
+    :param item_frame: Bereich, in dem der zu entfernende Anhang im GUI angezeigt wurde
+    :param attachment_to_delete: Name des zu löschenden Anhangs
+    """
     os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
     item_frame.destroy()
     attachments_inner_frame.update_idletasks()
 
 
 def chat_get_selected_conversation(conv_list):
+    """
+
+    :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
+    :return: der Name der gewählten Konversation
+    """
     selected_index = conv_list.curselection()
     if selected_index:
         selected_item = conv_list.get(selected_index)
@@ -185,6 +217,12 @@ def chat_get_selected_conversation(conv_list):
 
 
 def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
+    """
+
+    :param docs_list: Liste der Arztbriefe
+    :param widgets_dict: Speicher der Labels und Buttons
+    :param document_to_add: Name des hochzuladenden Dokuments
+    """
     amount_of_already_present_widgets = len(widgets_dict)
 
     label = ttk.Label(docs_list, text=document_to_add, relief="solid")
@@ -201,6 +239,11 @@ old_tab_index = None
 
 
 def interface_notebook_changed(notebook, string_var_data):
+    """
+
+    :param notebook: Informationen zu den Tabs des GUI
+    :param string_var_data: Referenzvariablen zu den Benutzerdaten
+    """
     # In dieser Methode wird jeder Wechsel des Notebook-Tabs abgefangen.
     # Um den früheren Tab-Index zu speichern, muss dieser global zugreifbar sein.
     # Die Notebook-Tabs sind so nummeriert:
@@ -223,6 +266,10 @@ def interface_notebook_changed(notebook, string_var_data):
 
 
 def save_user_settings(string_var_data):
+    """
+
+    :param string_var_data: Referenzvariablen zu den Benutzerdaten
+    """
     # Extrahiere die in der Benutzerseite eingegebenen Benutzerdaten in dieser Reihenfolge:
     # Vorname, Nachname, Geburtsdatum
     [vorname, nachname, geburtsdatum] = [x.get() for x in string_var_data]
@@ -262,6 +309,11 @@ def save_user_settings(string_var_data):
 
 
 def user_settings_upload_ehr(docs_list, widgets_dict):
+    """
+
+    :param docs_list: Liste der Arztbriefe
+    :param widgets_dict: Speicher der Labels und Buttons
+    """
     file_path = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file_path:
 
@@ -292,6 +344,11 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
 
 
 def user_settings_delete_ehr(document_to_delete, widgets_dict):
+    """
+
+    :param widgets_dict: Speicher der Labels und Buttons
+    :param document_to_delete: Der Name des zu löschenden Dokuments
+    """
     if document_to_delete in widgets_dict:
 
         # Hier wird Eintrag des zu löschenden Arztbriefs aus dem Interface gelöscht
