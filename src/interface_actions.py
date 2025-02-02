@@ -59,26 +59,16 @@ def chat_delete_conversation(conv_list):
         logger.error("Keine Konversation ausgewählt")
 
 
-def chat_load_conv_history(event, msg_content, conv_list=None):
-    # Erhalte die Listbox
-    if event:
-        # Über das Listbox-Select-Event
-        widget = event.widget
-    elif conv_list:
-        # Über das Neuladen
-        widget = conv_list
-    else:
-        widget = None
-
+def chat_load_conv_history(msg_content, conv_list):
     # Berechne, welche Konversation ausgewählt wurde
-    selected_indices = widget.curselection()
+    selected_indices = conv_list.curselection()
 
     # Entlade die vorher angezeigte Konversation aus dem Fenster
     for message in msg_content.winfo_children():
         message.destroy()
 
     if selected_indices:
-        selected_text = widget.get(selected_indices[0])
+        selected_text = conv_list.get(selected_indices[0])
         logger.debug(f"Konversation {selected_text} ausgewählt")
 
         # Lade den Konversationsverlauf aus der Konversationsdatei
@@ -137,7 +127,7 @@ def chat_send_prompt(conv_list, prompt_var, msg_content):
     # Lade die Benutzereingabe in den Chatverlauf
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(user_prefix + prompt + "\n")
-    chat_load_conv_history(event=None, msg_content=msg_content, conv_list=conv_list)
+    chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
 
     # Warten auf LLM-Antwort:
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
@@ -146,14 +136,14 @@ def chat_send_prompt(conv_list, prompt_var, msg_content):
     # Hat die LLM des Agenten geantwortet, lade diese ins Fenster
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(agent_prefix + llm_answer + "\n")
-    chat_load_conv_history(event=None, msg_content=msg_content, conv_list=conv_list)
+    chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
 
     # Leere das Eingabefeld
     prompt_var.set("")
     logger.info("Prompt gesendet")
 
 
-def chat_attach_ehr(attachments_inner_frame):
+def chat_add_attachment(attachments_inner_frame):
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
         os.makedirs(roaming_attachments_directory, exist_ok=True)

@@ -118,7 +118,9 @@ msg_scrollbar.pack(side="right", fill="y")
 msg_canvas.pack(side="left", fill="both", expand=True)
 
 # Wird eine andere Konversation ausgewählt, so laden sich die Nachrichten aus der Konversationsdatei
-conv_list.bind("<<ListboxSelect>>", partial(chat_load_conv_history, msg_content=msg_content))
+# Das Event wird ignoriert, weil immer die gleiche Listbox zur Berechnung der ausgewählten Konversation
+# und immer das gleiche Chatfenster zum Anzeigen der Nachrichten verwendet wird
+conv_list.bind("<<ListboxSelect>>", lambda event: chat_load_conv_history(msg_content=msg_content, conv_list=conv_list))
 
 # Unten: Steuerung des Chats
 lower_frame = ttk.Frame(page1)
@@ -129,7 +131,7 @@ ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook
                                                                                                      padx=5)
 
 # Button "Arztbrief hochladen": Erlaubt ein Dokument an die Anfrage zu hängen
-ttk.Button(lower_frame, text="Arztbrief hochladen", command=lambda: chat_attach_ehr(attachments_inner_frame)).grid(
+ttk.Button(lower_frame, text="Arztbrief hochladen", command=lambda: chat_add_attachment(attachments_inner_frame)).grid(
     row=0, column=1, padx=5)
 
 # Eingabefeld für die textuelle Frage,
@@ -200,8 +202,7 @@ for idx, label in enumerate(labels, start=1):
             frame_entry.delete(0, tk.END)
             frame_entry.insert(0, data["geburtsdatum"])
 
-notebook.bind("<<NotebookTabChanged>>", partial(interface_notebook_changed, notebook=notebook,
-                                                string_var_data=[vorname_var, nachname_var, geburtsdatum_var]))
+notebook.bind("<<NotebookTabChanged>>", lambda event: interface_notebook_changed(notebook=notebook, string_var_data=[vorname_var, nachname_var, geburtsdatum_var]))
 
 # Rechter Bereich
 # Erstellung des Untercontainers für den Dokumentenupload
