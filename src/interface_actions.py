@@ -22,7 +22,7 @@ from src.config import *
 def chat_add_conversation(conv_list):
     # Hier wird beim Hinzufügen der Konversation
     # im Konversationsauswahlmenü ein neuer Menüeintrag angelegt
-    conv_name = f"Konversation vom {datetime.datetime.now().strftime('%d.%m.%Y %H.%M.%S')}"
+    conv_name = f"Konversation vom {datetime.now().strftime('%d.%m.%Y %H.%M.%S')}"
     conv_list.insert("end", conv_name)
     logger.info(f"Eintrag der Konversation '{conv_name}' im Interface hinzugefügt")
 
@@ -59,9 +59,16 @@ def chat_delete_conversation(conv_list):
         logger.error("Keine Konversation ausgewählt")
 
 
-def chat_load_conv_history(event, msg_content):
+def chat_load_conv_history(event, msg_content, conv_list=None):
     # Erhalte die Listbox
-    widget = event.widget
+    if event:
+        # Über das Listbox-Select-Event
+        widget = event.widget
+    elif conv_list:
+        # Über das Neuladen
+        widget = conv_list
+    else:
+        widget = None
 
     # Berechne, welche Konversation ausgewählt wurde
     selected_indices = widget.curselection()
@@ -117,13 +124,7 @@ def chat_load_conv_history(event, msg_content):
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
 
 
-# TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
-#  Später: Implementieren, dass auch die Quelle der angehängten PDF (falls anwendbar)
-#  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)
-def chat_send_prompt(conv_list, prompt_var):
-    # TODO Implementieren, dass die Konversationsdatei am Ende mit der Eingabe ergänzt wird
-    #  Bevor der LLM-Call implementiert ist, ist die Antwort konstant "Dies ist ein Test"
-
+def chat_send_prompt(conv_list, prompt_var, msg_content,):
     # TODO Implementieren, dass ein mitgegebener Anhang in den Konversationsordner kopiert wird
 
     # TODO Implementieren, dass ein mitgegebener Anhang in den Vector Store embedded wird
@@ -132,18 +133,22 @@ def chat_send_prompt(conv_list, prompt_var):
 
     current_conversation = chat_get_selected_conversation(conv_list)
     conv_file_path = conversations_directory + "/" + current_conversation + "/chat.txt"
+
+    # Lade die Benutzereingabe in den Chatverlauf
     with open(conv_file_path, "a") as conv_file:
-        # Benutzeranfrage
         conv_file.write(user_prefix + prompt + "\n")
+    chat_load_conv_history(event=None, msg_content=msg_content, conv_list=conv_list)
 
     # Warten auf LLM-Antwort
-    # LLM-Antwort vorerst auf "Testantwort" gesetzt bevor der LLM-Call implementiert ist
+    # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
     llm_answer = "Antwort"
 
+    # Hat die LLM des Agenten geantwortet, lade diese ins Fenster
     with open(conv_file_path, "a") as conv_file:
-        # Agentenantwort
         conv_file.write(agent_prefix + llm_answer + "\n")
+    chat_load_conv_history(event=None, msg_content=msg_content, conv_list=conv_list)
 
+    # Leere das Eingabefeld
     prompt_var.set("")
     logger.info("Prompt gesendet")
 
@@ -171,9 +176,10 @@ def chat_attach_ehr(attachments_inner_frame):
 
         logger.info(f"Anhang '{file_name}' wurde im UI hinzugefügt.")
 
-def chat_remove_attachment(attachments_inner_frame, frame, attachment_to_delete):
+
+def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_delete):
     os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
-    frame.destroy()
+    item_frame.destroy()
     attachments_inner_frame.update_idletasks()
 
 def chat_get_selected_conversation(conv_list):
