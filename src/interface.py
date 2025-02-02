@@ -118,8 +118,7 @@ for attachment in test_attachments:
     lbl = ttk.Label(frame, text=attachment)
     lbl.pack(side="left", fill="x", expand=True)
 
-    btn = ttk.Button(frame, text="Löschen")
-    btn.config(command=lambda l=lbl, b=btn: chat_remove_attachment(l, b))
+    btn = ttk.Button(frame, text="Löschen", command=lambda f=frame: chat_remove_attachment(attachments_inner_frame, f))
     btn.pack(side="right", padx=5)
 
 
