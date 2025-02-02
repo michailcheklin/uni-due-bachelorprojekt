@@ -124,7 +124,7 @@ def chat_load_conv_history(event, msg_content, conv_list=None):
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
 
 
-def chat_send_prompt(conv_list, prompt_var, msg_content,):
+def chat_send_prompt(conv_list, prompt_var, msg_content):
     # TODO Implementieren, dass ein mitgegebener Anhang in den Konversationsordner kopiert wird
 
     # TODO Implementieren, dass ein mitgegebener Anhang in den Vector Store embedded wird
@@ -139,7 +139,7 @@ def chat_send_prompt(conv_list, prompt_var, msg_content,):
         conv_file.write(user_prefix + prompt + "\n")
     chat_load_conv_history(event=None, msg_content=msg_content, conv_list=conv_list)
 
-    # Warten auf LLM-Antwort
+    # Warten auf LLM-Antwort:
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
     llm_answer = "Antwort"
 
@@ -182,6 +182,7 @@ def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_de
     item_frame.destroy()
     attachments_inner_frame.update_idletasks()
 
+
 def chat_get_selected_conversation(conv_list):
     selected_index = conv_list.curselection()
     if selected_index:
@@ -209,7 +210,7 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 old_tab_index = None
 
 
-def interface_notebook_changed(event, notebook, string_var_data):
+def interface_notebook_changed(notebook, string_var_data):
     # In dieser Methode wird jeder Wechsel des Notebook-Tabs abgefangen.
     # Um den früheren Tab-Index zu speichern, muss dieser global zugreifbar sein.
     # Die Notebook-Tabs sind so nummeriert:
@@ -300,7 +301,7 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
 
 
-def user_settings_delete_ehr(docs_list, document_to_delete, widgets_dict):
+def user_settings_delete_ehr(document_to_delete, widgets_dict):
     if document_to_delete in widgets_dict:
 
         # Hier wird Eintrag des zu löschenden Arztbriefs aus dem Interface gelöscht

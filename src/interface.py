@@ -1,4 +1,3 @@
-from src.config import *
 from src.interface_actions import *
 
 
@@ -62,18 +61,12 @@ conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
 conv_list.pack(side="left", fill="both", expand=True)
 conv_scroll.config(command=conv_list.yview)
 
-
-
-
 for filename in os.listdir(conversations_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
     # Dokumentenliste aus dem Ordner, wo die Anamnesedaten gespeichert sind
     file_path = os.path.join(conversations_directory, filename)
     if os.path.isdir(file_path):
         conv_list.insert("end", filename)
-
-
-
 
 # Löschen-Button etwas abgesetzt unter der Konversationsliste,
 # damit dieser weniger wahrscheinlich versehentlich geklickt wird,
@@ -83,7 +76,7 @@ ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, stic
 ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen",
            command=lambda: chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
 
-### NEU: Attachments-Bereich ###
+# Attachment-Bereich
 attachments_frame = ttk.Frame(upper_frame, borderwidth=1, relief="solid")
 attachments_frame.pack(side="right", fill="y", padx=10, pady=10)
 
@@ -99,11 +92,11 @@ attachments_canvas = tk.Canvas(attachments_list_frame, yscrollcommand=attachment
 attachments_scroll.config(command=attachments_canvas.yview)
 
 attachments_inner_frame = ttk.Frame(attachments_canvas)
-attachments_inner_frame.bind("<Configure>", lambda e: attachments_canvas.configure(scrollregion=attachments_canvas.bbox("all")))
+attachments_inner_frame.bind("<Configure>",
+                             lambda e: attachments_canvas.configure(scrollregion=attachments_canvas.bbox("all")))
 
 attachments_canvas.create_window((0, 0), window=attachments_inner_frame, anchor="nw")
 attachments_canvas.pack(side="left", fill="both", expand=True)
-
 
 # Rechter Bereich: Nachrichten
 # Container für den Bereich, wo die Nachrichten angezeigt werden
@@ -127,8 +120,6 @@ msg_canvas.pack(side="left", fill="both", expand=True)
 # Wird eine andere Konversation ausgewählt, so laden sich die Nachrichten aus der Konversationsdatei
 conv_list.bind("<<ListboxSelect>>", partial(chat_load_conv_history, msg_content=msg_content))
 
-
-
 # Unten: Steuerung des Chats
 lower_frame = ttk.Frame(page1)
 lower_frame.pack(fill="x", pady=10)
@@ -138,7 +129,8 @@ ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook
                                                                                                      padx=5)
 
 # Button "Arztbrief hochladen": Erlaubt ein Dokument an die Anfrage zu hängen
-ttk.Button(lower_frame, text="Arztbrief hochladen", command= lambda: chat_attach_ehr(attachments_inner_frame)).grid(row=0, column=1, padx=5)
+ttk.Button(lower_frame, text="Arztbrief hochladen", command=lambda: chat_attach_ehr(attachments_inner_frame)).grid(
+    row=0, column=1, padx=5)
 
 # Eingabefeld für die textuelle Frage,
 # wobei der Platzhaltertext auf die Funktion des Eingabebereichs hinweist
@@ -148,11 +140,10 @@ question_entry.grid(row=0, column=2, columnspan=3, padx=5)
 question_entry_placeholder = "Frage senden"
 bind_placeholder_to_textfield(question_entry, question_entry_placeholder)
 
-
 # Senden-Button
 ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt(
     conv_list, prompt_var=question_var,
-msg_content=msg_content)).grid(row=0, column=5, padx=5)
+    msg_content=msg_content)).grid(row=0, column=5, padx=5)
 
 # TODO: Implementieren eines bedingt gerenderten Bereichs für den Indikator,
 #  dass eine PDF angehangen wurde, mit Möglichkeit, den Anhang wieder zu löschen
