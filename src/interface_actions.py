@@ -138,9 +138,13 @@ def chat_attach_ehr():
 
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
     if file:
+        os.makedirs(roaming_attachments_directory, exist_ok=True)
+        shutil.copy(file, roaming_attachments_directory)
         logger.info("Arztbrief an Chatnachricht angehängt")
 
-def chat_remove_attachment(attachments_inner_frame, frame):
+
+def chat_remove_attachment(attachments_inner_frame, frame, attachment_to_delete):
+    os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
     frame.destroy()
     attachments_inner_frame.update_idletasks()
 
