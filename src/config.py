@@ -1,3 +1,7 @@
+from langchain_chroma import Chroma
+from langchain_ollama import OllamaEmbeddings
+
+# Anwendungsdatenspeicherorte
 application_data_directory = "./application_data"
 vector_store_directory = application_data_directory + "/vector_store"
 conversations_directory = application_data_directory + "/conversations"
@@ -13,3 +17,8 @@ chat_wraplength = 300
 # Präfixe in den Konversationsdateien:
 user_prefix= "User: "
 agent_prefix = "Agent: "
+
+# Modellkonfigurationen
+embeddings_model = OllamaEmbeddings(model="llama3.2")
+vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
+retriever = vector_store.as_retriever()

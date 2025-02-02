@@ -2,22 +2,16 @@
 import os
 
 from dotenv import load_dotenv
-from langchain_chroma import Chroma
 from langchain_community.tools.tavily_search import TavilySearchResults
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_ollama import OllamaEmbeddings
 from langchain_ollama.chat_models import ChatOllama
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 
-from custom_exceptions import APIKeyError
+from src.custom_exceptions import APIKeyError
 from src.retriever import invoke_retriever
 from src.logger import logger
-from src.config import *
 
-embeddings_model = OllamaEmbeddings(model="llama3.2")
-vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
-retriever = vector_store.as_retriever()
 
 # Lade die Umgebungsvariablen aus der .env-Datei.
 # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.

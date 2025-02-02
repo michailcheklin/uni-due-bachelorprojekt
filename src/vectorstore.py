@@ -1,14 +1,9 @@
 # Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
 
-from langchain_community.vectorstores import Chroma
-from langchain_ollama import OllamaEmbeddings
-
 from src.config import *
 from src.pdf_loader import tokenize_page
 from src.logger import logger
 
-embeddings_model = OllamaEmbeddings(model="llama3.2")
-vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 
 
 def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):

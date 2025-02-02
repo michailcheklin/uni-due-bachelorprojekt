@@ -1,11 +1,7 @@
 # Beispiel stammt aus https://python.langchain.com/docs/how_to/document_loader_pdf/
 
-
-from langchain_ollama import OllamaEmbeddings
-
 from src.logger import logger
-
-embeddings_model = OllamaEmbeddings(model="llama3.2")
+from src.config import embeddings_model
 
 
 async def embed_pages(extracted_pdf, pages_to_embed):

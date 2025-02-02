@@ -1,15 +1,10 @@
 # Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
 
 from langchain_core.tools import tool
-from langchain_ollama import OllamaEmbeddings
-from langchain_community.vectorstores import Chroma
 
 from src.logger import logger
 from src.config import *
 
-embeddings_model = OllamaEmbeddings(model="llama3.2")
-vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
-retriever = vector_store.as_retriever()
 
 
 # In dieser Methode wird der Retriever mit der Rückgabe der
