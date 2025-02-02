@@ -15,7 +15,7 @@ def bind_placeholder_to_textfield(textfield, placeholder):
 # und der Fenstergröße
 root = tk.Tk()
 root.title("Multi-Agent System Interface")
-root.geometry("800x600")
+root.geometry("1200x600")
 root.option_add("*Font", "Arial 12")
 
 # Notebook für Seiten:
