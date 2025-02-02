@@ -27,7 +27,7 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
 
     # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
     # existieren, wird nicht embedded.
-    if len(query_vector_store_by_file_source(file_source=file_source)) == 0:
+    if len(query_vector_store_by_file_source(file_source=file_source)) > 0:
         logger.warning(f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} im Vector Store existieren.")
         return
 
