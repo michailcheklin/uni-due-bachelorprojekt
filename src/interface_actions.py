@@ -97,9 +97,9 @@ def chat_load_conv_history(msg_content, conv_list):
             line_number = 0
             for line in lines:
                 # Agentennachricht erkannt
-                if line.startswith("Agent: "):
+                if line.startswith(agent_prefix):
                     # Agentennachricht (linksbündig, großer Leerraum rechts)
-                    tk.Label(msg_content, text=line.removeprefix("Agent: "), anchor="w", relief="solid",
+                    tk.Label(msg_content, text=line.removeprefix(agent_prefix), anchor="w", relief="solid",
                              wraplength=chat_wraplength).grid(
                         row=line_number, column=0, columnspan=3, sticky="w",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
@@ -110,8 +110,8 @@ def chat_load_conv_history(msg_content, conv_list):
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
                     line_number += 1
                 # Usernachricht erkannt
-                elif line.startswith("User: "):
-                    tk.Label(msg_content, text=line.removeprefix("User: "), anchor="e", relief="solid",
+                elif line.startswith(user_prefix):
+                    tk.Label(msg_content, text=line.removeprefix(user_prefix), anchor="e", relief="solid",
                              wraplength=chat_wraplength).grid(
                         row=line_number, column=4, columnspan=3, sticky="e",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
