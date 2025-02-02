@@ -142,13 +142,15 @@ ttk.Button(lower_frame, text="Arztbrief hochladen", command= lambda: chat_attach
 
 # Eingabefeld für die textuelle Frage,
 # wobei der Platzhaltertext auf die Funktion des Eingabebereichs hinweist
-question_entry = ttk.Entry(lower_frame)
+question_var = tk.StringVar()
+question_entry = ttk.Entry(lower_frame, textvariable=question_var)
 question_entry.grid(row=0, column=2, columnspan=3, padx=5)
 question_entry_placeholder = "Frage senden"
 bind_placeholder_to_textfield(question_entry, question_entry_placeholder)
 
+
 # Senden-Button
-ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt(conv_list, prompt=question_entry.get())).grid(row=0, column=5, padx=5)
+ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt(conv_list, prompt_var=question_var)).grid(row=0, column=5, padx=5)
 
 # TODO: Implementieren eines bedingt gerenderten Bereichs für den Indikator,
 #  dass eine PDF angehangen wurde, mit Möglichkeit, den Anhang wieder zu löschen

@@ -120,13 +120,15 @@ def chat_load_conv_history(event, msg_content):
 # TODO Implementieren, dass die Nachricht in die Konversationsdatei geschrieben wird
 #  Später: Implementieren, dass auch die Quelle der angehängten PDF (falls anwendbar)
 #  mit gespeichert wird (z. B. mit [PDF angehangen] nach dem Text)
-def chat_send_prompt(conv_list, prompt):
+def chat_send_prompt(conv_list, prompt_var):
     # TODO Implementieren, dass die Konversationsdatei am Ende mit der Eingabe ergänzt wird
     #  Bevor der LLM-Call implementiert ist, ist die Antwort konstant "Dies ist ein Test"
 
     # TODO Implementieren, dass ein mitgegebener Anhang in den Konversationsordner kopiert wird
 
     # TODO Implementieren, dass ein mitgegebener Anhang in den Vector Store embedded wird
+
+    prompt = prompt_var.get()
 
     current_conversation = chat_get_selected_conversation(conv_list)
     conv_file_path = conversations_directory + "/" + current_conversation + "/chat.txt"
@@ -142,7 +144,7 @@ def chat_send_prompt(conv_list, prompt):
         # Agentenantwort
         conv_file.write(agent_prefix + llm_answer + "\n")
 
-    prompt = ""
+    prompt_var.set("")
     logger.info("Prompt gesendet")
 
 
