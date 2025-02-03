@@ -53,6 +53,25 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
     logger.info(f"{amount_of_embedded_sentences} Vektoren aus Datei {file_source} im Vector Store embedded.")
 
 
+
+async def embed_query_to_vector_store(query, conv_id):
+    """
+    In dieser Methode wird eine Benutzeranfrage in den Vector Store embedded.
+    Hierbei ist zu beachten, dass eine Benutzeranfrage nicht aus Dateien stammt,
+    und somit keine file_source hat; aber eine Benutzeranfrage ist aus einer Konversation,
+    deswegen wird eine conv_id mitgegeben.
+    :param query: Text der Anfrage des Benutzers
+    :param conv_id: Konversations-ID, woher die Anfrage stammt
+    """
+    vector_store.add_texts(texts=query, metadatas=[{
+        "conversation_id": conv_id,
+        "file_source": "",
+        "page_number": "",
+        "sentence": "",
+        "from_patient_history": False,
+    }])
+    pass
+
 def query_vector_store(query_text, k=3):
     results = vector_store.similarity_search_with_score(query_text, k=k)
     return results
