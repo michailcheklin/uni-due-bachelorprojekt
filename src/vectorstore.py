@@ -6,7 +6,15 @@ from src.logger import logger
 
 
 
+
 async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_from_patient_history):
+    """
+    In dieser Methode wird eine PDF, deren Text zuvor mit dem PDF-Loader extrahiert wurde, tokenisiert und in den Vector Store embedded.
+    :param extracted_pdf: Der Text aus der mit dem PDF-Loader extrahierten PDF-Datei
+    :param file_source: Angabe der Dateiquelle zum Filtern der Vektoren nach Datei und um zu prüfen, dass keine Datei doppelt embedded wird
+    :param conv_id: Die Konversations-ID wird mitgegeben, um bei der Generierung der Antwort nur in der Konversation verwendete Dokumente zu durchsuchen
+    :param is_from_patient_history: Flag, ob das PDF-Dokument aus der Anamnese stammt. True, falls das Dokument aus der Anamnese ist, False falls es aus dem Chat stammt.
+    """
     # TODO/Überlegung: Spätestens beim Verbinden des GUI implementieren,
     #  dass das Embedding nicht ausgeführt wird, wenn bereits Vektoren aus
     #  einer gleichnamigen Datei (anhand der Metadaten file_source) existieren,
@@ -76,10 +84,15 @@ def query_vector_store(query_text, k=3):
     results = vector_store.similarity_search_with_score(query_text, k=k)
     return results
 
-# Ausgabe aller (bis zu 999) Vektoren, die aus einer angegebenen Datei stammen.
-# Die Begrenzung auf 999 erfolgt zur Zeitersparnis unter Annahme, dass ein einzelner Arztbrief
-# nicht länger als 20-30 DIN-A4-Seiten ist
+
 def query_vector_store_by_file_source(file_source):
+    """
+    Ausgabe aller (bis zu 999) Vektoren, die aus einer angegebenen Datei stammen.
+    Die Begrenzung auf 999 erfolgt zur Zeitersparnis unter Annahme, dass ein einzelner Arztbrief
+    nicht länger als 20-30 DIN-A4-Seiten ist
+    :param file_source: Dateiname, dessen Vektoren gesucht werden sollen
+    :return: Liste aller Vektoren aus der Datei mit dem Dateinamen
+    """
     results = vector_store.similarity_search_with_score(file_source, k=999, filter={
         "file_source": file_source
     })
@@ -92,11 +105,11 @@ def delete_from_vector_store(file_source):
 
 
 def print_all_vectors():
-    # Dies ist eine Debug-Methode zum Überprüfen,
-    # ob Datenbankoperationen korrekt ausgeführt wurden.
-    # WICHTIG: Dieser Code greift auf eine geschützte Variable
-    # (gekennzeichnet mit einem Unterstrich davor) zu, deswegen wird dieser
-    # Code nur zum Debugging benutzt.
+    """
+    Dies ist eine Debug-Methode zum Überprüfen, ob Datenbankoperationen korrekt ausgeführt wurden.
+    WICHTIG: Dieser Code greift auf eine geschützte Variable (gekennzeichnet mit einem Unterstrich davor)
+    zu, deswegen wird dieser Code nur zum Debugging benutzt.
+    """
     all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
 
     out = "Ausgabe aller Dokumente des Vector Store:\n"

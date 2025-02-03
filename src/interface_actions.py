@@ -349,10 +349,13 @@ async def user_settings_upload_ehr(docs_list, widgets_dict):
     else:
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
 
-# Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
-# und der asynchronen Methode user_settings_upload_ehr.
-# Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+
 def run_user_settings_upload_ehr(docs_list, widgets_dict):
+    """
+    Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
+    und der asynchronen Methode user_settings_upload_ehr.
+    Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+    """
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     loop.run_until_complete(user_settings_upload_ehr(docs_list=docs_list, widgets_dict=widgets_dict))
