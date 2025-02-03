@@ -15,18 +15,6 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
     :param conv_id: Die Konversations-ID wird mitgegeben, um bei der Generierung der Antwort nur in der Konversation verwendete Dokumente zu durchsuchen
     :param is_from_patient_history: Flag, ob das PDF-Dokument aus der Anamnese stammt. True, falls das Dokument aus der Anamnese ist, False falls es aus dem Chat stammt.
     """
-    # TODO/Überlegung: Spätestens beim Verbinden des GUI implementieren,
-    #  dass das Embedding nicht ausgeführt wird, wenn bereits Vektoren aus
-    #  einer gleichnamigen Datei (anhand der Metadaten file_source) existieren,
-    #  damit keine Datei doppelt embedded wird.
-    #  Annahme 1: Innerhalb der Application werden die Dateien nie umbenannt
-    #  Annahme 2: Wird eine Datei aus der Benutzerseite gelöscht,
-    #  werden auch die zugehörigen Vektoren gelöscht, was Konflikte
-    #  beim Löschen und Wiederhochladen ausschließt
-    #  Annahme 3: Die Dokumente werden beim Hochladen in die Application kopiert,
-    #  damit alle Dateien über relative Ordnerpfade wie . oder .\application_data
-    #  adressiert werden können (Annahme 3 kann noch variieren)
-
 
     # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
     # existieren, wird nicht embedded.
