@@ -6,7 +6,7 @@ from src.logger import logger
 
 
 
-def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
+async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_from_patient_history):
     # TODO/Überlegung: Spätestens beim Verbinden des GUI implementieren,
     #  dass das Embedding nicht ausgeführt wird, wenn bereits Vektoren aus
     #  einer gleichnamigen Datei (anhand der Metadaten file_source) existieren,
@@ -27,23 +27,30 @@ def embed_pages_to_vector_store(extracted_pdf, pages_to_embed, file_source):
         return
 
 
-    # Hier werden die Seiten in den Vector Store embedded
-    for page in pages_to_embed:
-        page_content = extracted_pdf[page - 1].page_content
-        sentences_of_page = tokenize_page(page_content)
 
+    # Für das Logging
+    amount_of_embedded_sentences = 0
+
+    # Hier werden die Seiten in den Vector Store embedded
+    for page_number, page in enumerate(extracted_pdf):
+        logger.info(f"Verarbeitung der Seite {page_number+1}/{len(extracted_pdf)}")
+        sentences_of_page = tokenize_page(page.page_content)
         metadata = [
             {
+                "conversation_id": conv_id,
                 "file_source": file_source,
-                "page_number": page,
-                "sentence": i + 1
+                "page_number": page_number+1,
+                "sentence": i + 1,
+                "from_patient_history": is_from_patient_history,
             } for i in range(len(sentences_of_page))
         ]
-
+        amount_of_embedded_sentences += len(sentences_of_page)
+        logger.info(f"Seite {page_number+1} embedded")
         vector_store.add_texts(texts=sentences_of_page, metadatas=metadata)
 
-    # Die Vektoren werden auf die Festplatte geschrieben.
-    vector_store.persist()
+    # Die Vektoren werden automatisch auf die Festplatte geschrieben.
+    # In neueren Chroma-Versionen wird die API hierfür nicht mehr explizit aufgerufen.
+    logger.info(f"{amount_of_embedded_sentences} Vektoren aus Datei {file_source} im Vector Store embedded.")
 
 
 def query_vector_store(query_text, k=3):

@@ -1,7 +1,9 @@
+import asyncio
 import datetime
 import json
 import os
 import shutil
+from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from datetime import datetime
 
@@ -10,7 +12,8 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 
 from src.config import *
-
+from src.vectorstore import embed_pages_to_vector_store, delete_from_vector_store
+from src.pdf_loader import load_pdf
 
 # Methoden pro Button/Dateiupload, um die einzelnen Funktionen modularer implementieren zu können
 # Die GUI-Elemente werden übergeben, auch wenn sie nur einmal existieren,
@@ -227,7 +230,7 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 
     label = ttk.Label(docs_list, text=document_to_add, relief="solid")
     label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
-    button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr, docs_list=docs_list,
+    button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr,
                                                              document_to_delete=document_to_add,
                                                              widgets_dict=widgets_dict))
     button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
@@ -308,7 +311,7 @@ def save_user_settings(string_var_data):
     logger.info(f"Folgende Benutzerdaten wurden gespeichert {data_for_json}")
 
 
-def user_settings_upload_ehr(docs_list, widgets_dict):
+async def user_settings_upload_ehr(docs_list, widgets_dict):
     """
 
     :param docs_list: Liste der Arztbriefe
@@ -339,8 +342,20 @@ def user_settings_upload_ehr(docs_list, widgets_dict):
         #  1. Ein Flag unter "patient_history" setzen
         #  2. Als File Source ":patient_history:" setzen
         #       (Annahme: Keine Datei hat einen Doppelpunkt im Namen)
+
+        extracted_pdf = await load_pdf(file_path=file_path)
+        await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id="", file_source=file_name_after_last_slash, is_from_patient_history=True)
+        logger.info("Embedding wurde abgeschlossen")
     else:
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
+
+# Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
+# und der asynchronen Methode user_settings_upload_ehr.
+# Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+def run_user_settings_upload_ehr(docs_list, widgets_dict):
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.run_until_complete(user_settings_upload_ehr(docs_list=docs_list, widgets_dict=widgets_dict))
 
 
 def user_settings_delete_ehr(document_to_delete, widgets_dict):

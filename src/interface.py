@@ -239,7 +239,7 @@ doc_canvas.grid(row=1, column=0, sticky="nsew")
 
 ehr_widgets_dict = {}
 
-upload_button.config(command=lambda: user_settings_upload_ehr(docs_list=doc_content, widgets_dict=ehr_widgets_dict))
+upload_button.config(command=lambda: run_user_settings_upload_ehr(docs_list=doc_content, widgets_dict=ehr_widgets_dict))
 
 for filename in os.listdir(uploaded_patient_history_directory):
     # Nur Dateien und nicht Ordner werden berücksichtigt beim Laden der
