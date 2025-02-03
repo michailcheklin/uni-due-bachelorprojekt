@@ -11,9 +11,7 @@ async def load_pdf(file_path):
     # Dann werden die Metadaten und der Inhalt jeder Seite
     # extrahiert und auf der Konsole ausgegeben zur Demonstration,
     # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
-    pages = []
-    async for page in loader.alazy_load():
-        pages.append(page)
+    pages = loader.load()
 
     logger.info(f"PDF-Datei {file_path}: {len(pages)} Seiten geladen")
 
