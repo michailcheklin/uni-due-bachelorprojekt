@@ -3,8 +3,7 @@ import datetime
 import json
 import os
 import shutil
-from concurrent.futures import ThreadPoolExecutor
-from functools import partial
+import threading
 from datetime import datetime
 
 from logger import logger
@@ -356,10 +355,15 @@ def run_user_settings_upload_ehr(docs_list, widgets_dict):
     und der asynchronen Methode user_settings_upload_ehr.
     Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
     """
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
-    loop.run_until_complete(user_settings_upload_ehr(docs_list=docs_list, widgets_dict=widgets_dict))
 
+    # Event-Loop definieren
+    def run_async_loop():
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        loop.run_until_complete(user_settings_upload_ehr(docs_list=docs_list, widgets_dict=widgets_dict))
+
+    # Hintergrund-Thread starten, um den Event-Loop auszuführen
+    threading.Thread(target=run_async_loop, daemon=True).start()
 
 
 async def user_settings_delete_ehr(document_to_delete, widgets_dict):
