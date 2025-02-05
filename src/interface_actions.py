@@ -361,7 +361,8 @@ def run_user_settings_upload_ehr(docs_list, widgets_dict):
     loop.run_until_complete(user_settings_upload_ehr(docs_list=docs_list, widgets_dict=widgets_dict))
 
 
-def user_settings_delete_ehr(document_to_delete, widgets_dict):
+
+async def user_settings_delete_ehr(document_to_delete, widgets_dict):
     """
 
     :param widgets_dict: Speicher der Labels und Buttons
@@ -382,5 +383,18 @@ def user_settings_delete_ehr(document_to_delete, widgets_dict):
         except FileNotFoundError:
             logger.error(f"Zu löschender Arztbrief in existiert nicht")
 
+        await delete_from_vector_store(document_to_delete)
+
     else:
         logger.error(f"Arztbrief '{document_to_delete}' wurde nicht gefunden.")
+
+
+def run_user_settings_delete_ehr(document_to_delete, widgets_dict):
+    """
+        Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
+        und der asynchronen Methode user_settings_delete_ehr.
+        Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+        """
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    loop.run_until_complete(user_settings_delete_ehr(document_to_delete=document_to_delete, widgets_dict=widgets_dict))

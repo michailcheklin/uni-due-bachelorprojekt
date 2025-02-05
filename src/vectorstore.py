@@ -86,7 +86,7 @@ def query_vector_store_by_file_source(file_source):
     })
     return results
 
-def delete_from_vector_store(file_source):
+async def delete_from_vector_store(file_source):
     vector_store.delete(where={"file_source": file_source})
     logger.info(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
 
