@@ -230,7 +230,7 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
 
     label = ttk.Label(docs_list, text=document_to_add, relief="solid")
     label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
-    button = ttk.Button(docs_list, text="🗑", command=partial(user_settings_delete_ehr,
+    button = ttk.Button(docs_list, text="🗑", command=lambda: run_user_settings_delete_ehr(
                                                              document_to_delete=document_to_add,
                                                              widgets_dict=widgets_dict))
     button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
