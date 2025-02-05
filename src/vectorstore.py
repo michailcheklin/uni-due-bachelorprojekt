@@ -66,7 +66,7 @@ async def embed_query_to_vector_store(query, conv_id):
         "sentence": "",
         "from_patient_history": False,
     }])
-    pass
+
 
 def query_vector_store(query_text, k=3):
     results = vector_store.similarity_search_with_score(query_text, k=k)
