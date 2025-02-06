@@ -13,7 +13,7 @@ roaming_attachments_directory = application_data_directory + "/roaming_attachmen
 chat_message_minimal_width = 25
 chat_upper_vpadding = 15
 chat_lower_vpadding = 15
-chat_wraplength = 300
+chat_wraplength = 225
 
 # Präfixe in den Konversationsdateien:
 user_prefix= "User: "
