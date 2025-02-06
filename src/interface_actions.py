@@ -62,6 +62,10 @@ def chat_delete_conversation(conv_list):
             except FileNotFoundError:
                 logger.error(f"Konversationsdatei '{file_path}' im Anwendungsspeicher nicht gefunden.")
 
+            #TODO: Implementieren, dass beim Löschen einer Konversation auch
+            # alle Vektoren mit der entsprechenden Konversations-ID
+            # aus dem Vector Store gelöscht werden
+
             return
     else:
         logger.error("Keine Konversation ausgewählt")
