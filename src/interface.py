@@ -147,8 +147,6 @@ ttk.Button(lower_frame, text="Senden", command=lambda: run_chat_send_prompt(
     conv_list, prompt_var=question_var,
     msg_content=msg_content, attachments_inner_frame=attachments_inner_frame)).grid(row=0, column=5, padx=5)
 
-# TODO: Implementieren eines bedingt gerenderten Bereichs für den Indikator,
-#  dass eine PDF angehangen wurde, mit Möglichkeit, den Anhang wieder zu löschen
 
 # --- Layout Seite 2 ---
 # Kopfbereich
