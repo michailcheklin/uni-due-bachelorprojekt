@@ -148,6 +148,10 @@ def chat_send_prompt(conv_list, prompt_var, msg_content):
         conv_file.write(user_prefix + prompt + "\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
 
+
+
+
+
     # Warten auf LLM-Antwort:
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
     llm_answer = "Antwort"
@@ -335,12 +339,6 @@ async def user_settings_upload_ehr(docs_list, widgets_dict):
         shutil.copy(file_path, destination_path)
 
         logger.info(f"Arztbrief {file_path} wurde in den Anwendungsspeicher kopiert")
-
-        # TODO Implementieren des Embedding des Arztbriefs in den Vector Store
-        #  Als File Source in den Metadaten diese Überlegungen:
-        #  1. Ein Flag unter "patient_history" setzen
-        #  2. Als File Source ":patient_history:" setzen
-        #       (Annahme: Keine Datei hat einen Doppelpunkt im Namen)
 
         extracted_pdf = await load_pdf(file_path=file_path)
         await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id="", file_source=file_name_after_last_slash, is_from_patient_history=True)
