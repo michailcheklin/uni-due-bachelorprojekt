@@ -36,7 +36,7 @@ notebook.add(page2, text="Benutzerinfo")
 upper_frame = ttk.Frame(page1)
 upper_frame.pack(fill="both", expand=True)
 
-# Linker Bereich: Konversationen:
+# Liste der erstellten Konversationen
 # Umfassendes Frame der Elemente der Konversationsauswahl
 conversation_frame = ttk.Frame(upper_frame)
 conversation_frame.pack(side="left", fill="y", padx=10, pady=10)
@@ -98,7 +98,7 @@ attachments_inner_frame.bind("<Configure>",
 attachments_canvas.create_window((0, 0), window=attachments_inner_frame, anchor="nw")
 attachments_canvas.pack(side="left", fill="both", expand=True)
 
-# Rechter Bereich: Nachrichten
+# Nachrichtenbereich
 # Container für den Bereich, wo die Nachrichten angezeigt werden
 msg_frame = ttk.Frame(upper_frame)
 msg_frame.pack(side="right", fill="both", expand=True, padx=10, pady=10)
