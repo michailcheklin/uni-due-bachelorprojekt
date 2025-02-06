@@ -106,7 +106,7 @@ def print_all_vectors():
         # Wenn der Vector Store nicht leer ist,
         # werden alle Vektoren mit ihren Metadaten ausgegeben.
         for i, doc in enumerate(all_docs["documents"]):
-            out += f"Ausgabe aller Vektoren des Vector Stores:\nDokument {i + 1}: {doc}\nMetadata: {all_docs['metadatas'][i]}\n{'-' * 40}"
+            out += f"Dokument {i + 1}: {doc}\nMetadata: {all_docs['metadatas'][i]}\n"
     else:
         # Ist der Vector Store leer, so wird eine entsprechende
         # Meldung ausgegeben
