@@ -127,9 +127,10 @@ def chat_load_conv_history(msg_content, conv_list):
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
 
 
-async def chat_send_prompt(conv_list, prompt_var, msg_content):
+async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
     """
 
+    :param attachments_inner_frame: Der Frame, der im Interface beim Absenden der Anhänge geleert wird
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
     :param prompt_var: Referenz zum Inhalt der eingegebenen Frage
     :param msg_content: Bereich, in dem die Chatnachrichten erscheinen
@@ -161,6 +162,9 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content):
                                           file_source=file, is_from_patient_history=False)
         logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' in den Vector Store embedded")
 
+    for widget in attachments_inner_frame.winfo_children():
+        widget.destroy()
+
 
     # Warten auf LLM-Antwort:
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
@@ -175,7 +179,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content):
     prompt_var.set("")
     logger.info("Prompt gesendet")
 
-def run_chat_send_prompt(conv_list, prompt_var, msg_content):
+def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
     """
         Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
         und der asynchronen Methode chat_send_prompt.
@@ -186,7 +190,7 @@ def run_chat_send_prompt(conv_list, prompt_var, msg_content):
     def run_async_loop():
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
-        loop.run_until_complete(chat_send_prompt(conv_list=conv_list, prompt_var=prompt_var, msg_content=msg_content))
+        loop.run_until_complete(chat_send_prompt(conv_list=conv_list, prompt_var=prompt_var, msg_content=msg_content, attachments_inner_frame=attachments_inner_frame))
 
     # Hintergrund-Thread starten, um den Event-Loop auszuführen
     threading.Thread(target=run_async_loop, daemon=True).start()
