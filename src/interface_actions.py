@@ -106,24 +106,24 @@ def chat_load_conv_history(msg_content, conv_list):
                 if line.startswith(agent_prefix):
                     # Agentennachricht (linksbündig, großer Leerraum rechts)
                     tk.Label(msg_content, text=line.removeprefix(agent_prefix), anchor="w", relief="solid",
-                             wraplength=chat_wraplength).grid(
+                             wraplength=chat_wraplength, width=chat_message_minimal_width).grid(
                         row=line_number, column=0, columnspan=3, sticky="w",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
 
                     # Leerraum für die User-Seite
-                    tk.Label(msg_content, text=" ", anchor="e").grid(
+                    tk.Label(msg_content, text=" ", anchor="e", width=chat_message_minimal_width).grid(
                         row=line_number, column=4, columnspan=3,
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
                     line_number += 1
                 # Usernachricht erkannt
                 elif line.startswith(user_prefix):
                     tk.Label(msg_content, text=line.removeprefix(user_prefix), anchor="e", relief="solid",
-                             wraplength=chat_wraplength).grid(
+                             wraplength=chat_wraplength, width=chat_message_minimal_width).grid(
                         row=line_number, column=4, columnspan=3, sticky="e",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
 
                     # Leerraum für die Agentenseite
-                    tk.Label(msg_content, text=" ", anchor="w").grid(
+                    tk.Label(msg_content, text=" ", anchor="w", width=chat_message_minimal_width).grid(
                         row=line_number, column=0, columnspan=3,
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
                     line_number += 1

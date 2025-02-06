@@ -10,6 +10,7 @@ user_info_file = application_data_directory + "/user_info.json"
 roaming_attachments_directory = application_data_directory + "/roaming_attachments"
 
 # Style-Konstanten für die Chatnachrichten
+chat_message_minimal_width = 25
 chat_upper_vpadding = 15
 chat_lower_vpadding = 15
 chat_wraplength = 300
