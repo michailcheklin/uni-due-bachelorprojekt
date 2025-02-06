@@ -178,7 +178,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content):
 def run_chat_send_prompt(conv_list, prompt_var, msg_content):
     """
         Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
-        und der asynchronen Methode user_settings_upload_ehr.
+        und der asynchronen Methode chat_send_prompt.
         Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
         """
 
