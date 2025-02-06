@@ -18,8 +18,8 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
 
     # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
     # existieren, wird nicht embedded.
-    if len(query_vector_store_by_file_source(file_source=file_source)) > 0:
-        logger.warning(f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} im Vector Store existieren.")
+    if len(query_vector_store_with_filters(file_source=file_source, conv_id=conv_id, is_from_patient_history=is_from_patient_history)) > 0:
+        logger.warning(f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} und {'der Anamnese' if is_from_patient_history else f'Konversation {conv_id}'} im Vector Store existieren.")
         return
 
 
@@ -73,16 +73,20 @@ def query_vector_store(query_text, k=3):
     return results
 
 
-def query_vector_store_by_file_source(file_source):
+def query_vector_store_with_filters(file_source, conv_id, is_from_patient_history):
     """
-    Ausgabe aller (bis zu 999) Vektoren, die aus einer angegebenen Datei stammen.
+    Ausgabe aller (bis zu 999) Vektoren, die aus einer angegebenen Datei und Konversations-ID
+    oder aus der Anamnese stammen.
     Die Begrenzung auf 999 erfolgt zur Zeitersparnis unter Annahme, dass ein einzelner Arztbrief
     nicht länger als 20-30 DIN-A4-Seiten ist
     :param file_source: Dateiname, dessen Vektoren gesucht werden sollen
     :return: Liste aller Vektoren aus der Datei mit dem Dateinamen
     """
-    results = vector_store.similarity_search_with_score(file_source, k=999, filter={
-        "file_source": file_source
+    results = vector_store.similarity_search_with_score(query="", k=999, filter={"$and": [
+            {"file_source": {"$eq": file_source}},
+            {"conv_id": {"$eq": conv_id}},
+            {"from_patient_history": {"$eq": str(is_from_patient_history)}}
+        ]
     })
     return results
 
