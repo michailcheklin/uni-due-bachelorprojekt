@@ -146,6 +146,9 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
         conv_file.write(user_prefix + prompt + "\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
 
+    for widget in attachments_inner_frame.winfo_children():
+        widget.destroy()
+
     for file in os.listdir(roaming_attachments_directory):
         new_folder_path = conv_file_folder + "/attachments"
         new_file_path =  new_folder_path + "/" + file
@@ -158,8 +161,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
                                           file_source=file, is_from_patient_history=False)
         logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' in den Vector Store embedded")
 
-    for widget in attachments_inner_frame.winfo_children():
-        widget.destroy()
+
 
 
     # Warten auf LLM-Antwort:
