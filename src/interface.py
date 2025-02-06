@@ -143,7 +143,7 @@ question_entry_placeholder = "Frage senden"
 bind_placeholder_to_textfield(question_entry, question_entry_placeholder)
 
 # Senden-Button
-ttk.Button(lower_frame, text="Senden", command=lambda: chat_send_prompt(
+ttk.Button(lower_frame, text="Senden", command=lambda: run_chat_send_prompt(
     conv_list, prompt_var=question_var,
     msg_content=msg_content)).grid(row=0, column=5, padx=5)
 

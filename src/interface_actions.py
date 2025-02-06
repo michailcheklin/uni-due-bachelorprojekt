@@ -127,7 +127,7 @@ def chat_load_conv_history(msg_content, conv_list):
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
 
 
-def chat_send_prompt(conv_list, prompt_var, msg_content):
+async def chat_send_prompt(conv_list, prompt_var, msg_content):
     """
 
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
@@ -141,15 +141,25 @@ def chat_send_prompt(conv_list, prompt_var, msg_content):
     prompt = prompt_var.get()
 
     current_conversation = chat_get_selected_conversation(conv_list)
-    conv_file_path = conversations_directory + "/" + current_conversation + "/chat.txt"
+    conv_file_folder = conversations_directory + "/" + current_conversation
+    conv_file_path = conv_file_folder + "/chat.txt"
 
     # Lade die Benutzereingabe in den Chatverlauf
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(user_prefix + prompt + "\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
 
+    for file in os.listdir(roaming_attachments_directory):
+        new_folder_path = conv_file_folder + "/attachments"
+        new_file_path =  new_folder_path + "/" + file
+        os.makedirs(new_folder_path, exist_ok=True)
+        shutil.move(roaming_attachments_directory + "/" + file, new_file_path)
+        logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' übernommen")
 
-
+        extracted_pdf = await load_pdf(file_path=new_file_path)
+        await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id=current_conversation,
+                                          file_source=file, is_from_patient_history=False)
+        logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' in den Vector Store embedded")
 
 
     # Warten auf LLM-Antwort:
@@ -164,6 +174,22 @@ def chat_send_prompt(conv_list, prompt_var, msg_content):
     # Leere das Eingabefeld
     prompt_var.set("")
     logger.info("Prompt gesendet")
+
+def run_chat_send_prompt(conv_list, prompt_var, msg_content):
+    """
+        Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
+        und der asynchronen Methode user_settings_upload_ehr.
+        Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+        """
+
+    # Event-Loop definieren
+    def run_async_loop():
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        loop.run_until_complete(chat_send_prompt(conv_list=conv_list, prompt_var=prompt_var, msg_content=msg_content))
+
+    # Hintergrund-Thread starten, um den Event-Loop auszuführen
+    threading.Thread(target=run_async_loop, daemon=True).start()
 
 
 def chat_add_attachment(attachments_inner_frame):
