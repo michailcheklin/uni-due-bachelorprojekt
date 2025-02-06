@@ -135,10 +135,6 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     :param prompt_var: Referenz zum Inhalt der eingegebenen Frage
     :param msg_content: Bereich, in dem die Chatnachrichten erscheinen
     """
-    # TODO Implementieren, dass ein mitgegebener Anhang in den Konversationsordner kopiert wird
-
-    # TODO Implementieren, dass ein mitgegebener Anhang in den Vector Store embedded wird
-
     prompt = prompt_var.get()
 
     current_conversation = chat_get_selected_conversation(conv_list)
