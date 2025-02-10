@@ -39,7 +39,7 @@ def chat_add_conversation(conv_list):
         logger.info(f"Konversationsdatei '{conv_name}' in den Anwendungsdaten wurde angelegt")
 
 
-def chat_delete_conversation(conv_list):
+async def chat_delete_conversation(conv_list):
     """
 
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
@@ -53,23 +53,48 @@ def chat_delete_conversation(conv_list):
             conv_list.delete(index)
             logger.info(f"Konversation '{selected_conversation}' aus dem Menü entfernt.")
 
-            # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
-
-            file_path = conversations_directory + "/" + selected_conversation
-            try:
-                shutil.rmtree(file_path)
-                logger.info(f"Konversationsdatei '{file_path}' aus dem Anwendungsspeicher entfernt.")
-            except FileNotFoundError:
-                logger.error(f"Konversationsdatei '{file_path}' im Anwendungsspeicher nicht gefunden.")
 
             #TODO: Implementieren, dass beim Löschen einer Konversation auch
             # alle Vektoren mit der entsprechenden Konversations-ID
             # aus dem Vector Store gelöscht werden
 
+            current_conversation_directory = conversations_directory + "/" + selected_conversation
+            attachment_directory_path =  current_conversation_directory + "/attachments"
+
+
+            for attachment in os.listdir(attachment_directory_path):
+                if attachment.endswith(".pdf"):
+                    await delete_from_vector_store(file_source=attachment, conv_id=selected_conversation, is_from_patient_history=False)
+
+
+            # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
+
+            try:
+                shutil.rmtree(current_conversation_directory)
+                logger.info(f"Konversationsdatei '{current_conversation_directory}' aus dem Anwendungsspeicher entfernt.")
+            except FileNotFoundError:
+                logger.error(f"Konversationsdatei '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
+
             return
     else:
         logger.error("Keine Konversation ausgewählt")
 
+
+def run_chat_delete_conversation(conv_list):
+    """
+    Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
+    und der asynchronen Methode chat_delete_conversation.
+    Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+    """
+
+    # Event-Loop definieren
+    def run_async_loop():
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        loop.run_until_complete(chat_delete_conversation(conv_list))
+
+    # Hintergrund-Thread starten, um den Event-Loop auszuführen
+    threading.Thread(target=run_async_loop, daemon=True).start()
 
 def chat_load_conv_history(msg_content, conv_list):
     """

@@ -74,7 +74,7 @@ for filename in os.listdir(conversations_directory):
 # oder eine neue Konversation hinzufügen wollte.
 ttk.Label(conversation_frame, text=" ").grid(row=2, column=0, columnspan=2, sticky="w")
 ttk.Button(conversation_frame, text="Aktuell ausgewählte Konversation löschen",
-           command=lambda: chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
+           command=lambda: run_chat_delete_conversation(conv_list)).grid(row=3, column=0, columnspan=2, sticky="w")
 
 # Attachment-Bereich
 attachments_frame = ttk.Frame(upper_frame, borderwidth=1, relief="solid")
