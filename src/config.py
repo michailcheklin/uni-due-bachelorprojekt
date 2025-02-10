@@ -16,7 +16,7 @@ chat_lower_vpadding = 15
 chat_wraplength = 225
 
 # Präfixe in den Konversationsdateien:
-user_prefix= "User: "
+user_prefix = "User: "
 agent_prefix = "Agent: "
 
 # Modellkonfigurationen

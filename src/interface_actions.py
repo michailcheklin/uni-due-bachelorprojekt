@@ -14,7 +14,8 @@ from src.config import *
 from src.vectorstore import embed_pages_to_vector_store, delete_from_vector_store
 from src.pdf_loader import load_pdf
 
-# Methoden pro Button/Dateiupload, um die einzelnen Funktionen modularer implementieren zu können
+
+# Methoden pro Button/Dateiupload, um die einzelnen Funktionen modularer implementieren zu können.
 # Die GUI-Elemente werden übergeben, auch wenn sie nur einmal existieren,
 # da sonst der Fehler "zirkulärer Import" auftritt.
 
@@ -53,28 +54,30 @@ async def chat_delete_conversation(conv_list):
             conv_list.delete(index)
             logger.info(f"Konversation '{selected_conversation}' aus dem Menü entfernt.")
 
-
             #TODO: Implementieren, dass beim Löschen einer Konversation auch
             # alle Vektoren mit der entsprechenden Konversations-ID
             # aus dem Vector Store gelöscht werden
 
             current_conversation_directory = conversations_directory + "/" + selected_conversation
-            attachment_directory_path =  current_conversation_directory + "/attachments"
-
+            attachment_directory_path = current_conversation_directory + "/attachments"
 
             for attachment in os.listdir(attachment_directory_path):
                 if attachment.endswith(".pdf"):
-                    await delete_from_vector_store(file_source=attachment, conv_id=selected_conversation, is_from_patient_history=False)
+                    await delete_from_vector_store(file_source=attachment, conv_id=selected_conversation,
+                                                   is_from_patient_history=False)
 
-            logger.info(f"Alle Vektoren des Konversation '{selected_conversation}' wurden aus dem Vector Store gelöscht")
+            logger.info(
+                f"Alle Vektoren des Konversation '{selected_conversation}' wurden aus dem Vector Store gelöscht")
 
             # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
 
             try:
                 shutil.rmtree(current_conversation_directory)
-                logger.info(f"Konversationsordner '{current_conversation_directory}' aus dem Anwendungsspeicher entfernt.")
+                logger.info(
+                    f"Konversationsordner '{current_conversation_directory}' aus dem Anwendungsspeicher entfernt.")
             except FileNotFoundError:
-                logger.error(f"Konversationsordner '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
+                logger.error(
+                    f"Konversationsordner '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
 
             return
     else:
@@ -96,6 +99,7 @@ def run_chat_delete_conversation(conv_list):
 
     # Hintergrund-Thread starten, um den Event-Loop auszuführen
     threading.Thread(target=run_async_loop, daemon=True).start()
+
 
 def chat_load_conv_history(msg_content, conv_list):
     """
@@ -157,6 +161,7 @@ def chat_load_conv_history(msg_content, conv_list):
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
             logger.info(f"{amount_of_valid_message_lines} gültige Chatnachrichten geladen")
 
+
 async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
     """
 
@@ -185,7 +190,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
 
     for file in os.listdir(roaming_attachments_directory):
         new_folder_path = conv_file_folder + "/attachments"
-        new_file_path =  new_folder_path + "/" + file
+        new_file_path = new_folder_path + "/" + file
         os.makedirs(new_folder_path, exist_ok=True)
         shutil.move(roaming_attachments_directory + "/" + file, new_file_path)
         logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' übernommen")
@@ -194,9 +199,6 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
         await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id=current_conversation,
                                           file_source=file, is_from_patient_history=False)
         logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' in den Vector Store embedded")
-
-
-
 
     # Warten auf LLM-Antwort:
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
@@ -214,6 +216,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     prompt_var.set("")
     logger.info("Prompt gesendet")
 
+
 def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
     """
         Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
@@ -225,7 +228,8 @@ def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_f
     def run_async_loop():
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
-        loop.run_until_complete(chat_send_prompt(conv_list=conv_list, prompt_var=prompt_var, msg_content=msg_content, attachments_inner_frame=attachments_inner_frame))
+        loop.run_until_complete(chat_send_prompt(conv_list=conv_list, prompt_var=prompt_var, msg_content=msg_content,
+                                                 attachments_inner_frame=attachments_inner_frame))
 
     # Hintergrund-Thread starten, um den Event-Loop auszuführen
     threading.Thread(target=run_async_loop, daemon=True).start()
@@ -245,7 +249,7 @@ def chat_add_attachment(attachments_inner_frame):
         # Extrahiere den Dateinamen
         file_name = os.path.basename(file)
 
-        # Erstelle einen neuen Anhang-Frame mit Name und Lösch-Button
+        # Erstelle einen neuen Anhang-Frame mit Name und Löschen-Button
         frame = ttk.Frame(attachments_inner_frame)
         frame.pack(fill="x", pady=2, padx=5)
 
@@ -300,12 +304,13 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
     label = ttk.Label(docs_list, text=document_to_add, relief="solid")
     label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
     button = ttk.Button(docs_list, text="🗑", command=lambda: run_user_settings_delete_ehr(
-                                                             document_to_delete=document_to_add,
-                                                             widgets_dict=widgets_dict))
+        document_to_delete=document_to_add,
+        widgets_dict=widgets_dict))
     button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
 
     widgets_dict[document_to_add] = {'label': label, 'button': button}
     logger.info(f"Arztbrief {document_to_add} wurde ins UI der Benutzerseite übernommen")
+
 
 old_tab_index = None
 
@@ -407,7 +412,8 @@ async def user_settings_upload_ehr(docs_list, widgets_dict):
         logger.info(f"Arztbrief {file_path} wurde in den Anwendungsspeicher kopiert")
 
         extracted_pdf = await load_pdf(file_path=file_path)
-        await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id="", file_source=file_name_after_last_slash, is_from_patient_history=True)
+        await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id="",
+                                          file_source=file_name_after_last_slash, is_from_patient_history=True)
         logger.info("Embedding wurde abgeschlossen")
     else:
         logger.info(f"Hochladen des Arztbriefes abgebrochen")
@@ -433,8 +439,8 @@ def run_user_settings_upload_ehr(docs_list, widgets_dict):
 async def user_settings_delete_ehr(document_to_delete, widgets_dict):
     """
 
-    :param widgets_dict: Speicher der Labels und Buttons
-    :param document_to_delete: Der Name des zu löschenden Dokuments
+    :param widgets_dict: Speicher der Labels und Buttons.
+    :param document_to_delete: Der Name des zu löschenden Dokuments.
     """
     if document_to_delete in widgets_dict:
 

@@ -6,7 +6,6 @@ from src.logger import logger
 from src.config import *
 
 
-
 # In dieser Methode wird der Retriever mit der Rückgabe der
 # relevantesten Dokumente aus dem Vector Store
 # bzgl. der Suchanfrage aufgerufen.

@@ -4,6 +4,7 @@ from langchain_community.document_loaders import PyPDFLoader
 
 from src.logger import logger
 
+
 async def load_pdf(file_path):
     # Zuerst wird das PDF-Dokument geladen.
     loader = PyPDFLoader(file_path)
@@ -18,14 +19,13 @@ async def load_pdf(file_path):
     return pages
 
 
-
 def tokenize_page(page):
     r"""
     Zerlegt einen gegebenen Text in einzelne Sätze und gibt diese als Liste zurück.
 
     Der Text wird zunächst anhand von doppelten Zeilenumbrüchen (`\\n\\n`) in Absätze
     unterteilt. Anschließend werden die Absätze anhand von Punktzeichen (.) in Sätze
-    zerlegt. Leere Strings und führende/trailende Whitespaces werden entfernt.
+    zerlegt. Leere Strings und Whitespaces an den Rändern werden entfernt.
 
     Beispiel:
     Eingabe:

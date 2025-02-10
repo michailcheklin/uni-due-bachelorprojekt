@@ -37,6 +37,7 @@ upper_frame = ttk.Frame(page1)
 upper_frame.pack(fill="both", expand=True)
 
 # Liste der erstellten Konversationen
+
 # Umfassendes Frame der Elemente der Konversationsauswahl
 conversation_frame = ttk.Frame(upper_frame)
 conversation_frame.pack(side="left", fill="y", padx=10, pady=10)
@@ -117,9 +118,9 @@ msg_canvas.configure(yscrollcommand=msg_scrollbar.set)
 msg_scrollbar.pack(side="right", fill="y")
 msg_canvas.pack(side="left", fill="both", expand=True)
 
-# Wird eine andere Konversation ausgewählt, so laden sich die Nachrichten aus der Konversationsdatei
+# Wird eine andere Konversation ausgewählt, so laden sich die Nachrichten aus der Konversationsdatei.
 # Das Event wird ignoriert, weil immer die gleiche Listbox zur Berechnung der ausgewählten Konversation
-# und immer das gleiche Chatfenster zum Anzeigen der Nachrichten verwendet wird
+# und immer das gleiche Chatfenster zum Anzeigen der Nachrichten verwendet wird.
 conv_list.bind("<<ListboxSelect>>", lambda event: chat_load_conv_history(msg_content=msg_content, conv_list=conv_list))
 
 # Unten: Steuerung des Chats

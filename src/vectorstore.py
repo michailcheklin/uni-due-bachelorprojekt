@@ -7,11 +7,11 @@ from src.logger import logger
 
 async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_from_patient_history):
     """
-    In dieser Methode wird eine PDF, deren Text zuvor mit dem PDF-Loader extrahiert wurde, tokenisiert und in den Vector Store embedded.
+    In dieser Methode wird ein PDF, deren Text zuvor mit dem PDF-Loader extrahiert wurde, tokenisiert und in den Vector Store embedded.
     :param extracted_pdf: Der Text aus der mit dem PDF-Loader extrahierten PDF-Datei
-    :param file_source: Angabe der Dateiquelle zum Filtern der Vektoren nach Datei und um zu prüfen, dass keine Datei doppelt embedded wird
+    :param file_source: Angabe der Dateiquelle zum Filtern der Vektoren nach Datei und um zu prüfen, dass keine Datei doppelt embedded wird.
     :param conv_id: Die Konversations-ID wird mitgegeben, um bei der Generierung der Antwort nur in der Konversation verwendete Dokumente zu durchsuchen
-    :param is_from_patient_history: Flag, ob das PDF-Dokument aus der Anamnese stammt. True, falls das Dokument aus der Anamnese ist, False falls es aus dem Chat stammt.
+    :param is_from_patient_history: Flag, ob das PDF-Dokument aus der Anamnese stammt. True, falls das Dokument aus der Anamnese ist; False, falls es aus dem Chat stammt.
     """
 
     # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
