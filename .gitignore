@@ -107,4 +107,4 @@ __pycache__/
 application_data/
 
 # Debug-Code
-**/*debug*
+debug
