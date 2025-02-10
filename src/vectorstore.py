@@ -5,8 +5,6 @@ from src.pdf_loader import tokenize_page
 from src.logger import logger
 
 
-
-
 async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_from_patient_history):
     """
     In dieser Methode wird eine PDF, deren Text zuvor mit dem PDF-Loader extrahiert wurde, tokenisiert und in den Vector Store embedded.
@@ -18,36 +16,35 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
 
     # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
     # existieren, wird nicht embedded.
-    if len(query_vector_store_with_filters(file_source=file_source, conv_id=conv_id, is_from_patient_history=is_from_patient_history)) > 0:
-        logger.warning(f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} und {'der Anamnese' if is_from_patient_history else f'Konversation {conv_id}'} im Vector Store existieren.")
+    if len(query_vector_store_with_filters(file_source=file_source, conv_id=conv_id,
+                                           is_from_patient_history=is_from_patient_history)) > 0:
+        logger.warning(
+            f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} und {'der Anamnese' if is_from_patient_history else f'Konversation {conv_id}'} im Vector Store existieren.")
         return
-
-
 
     # Für das Logging
     amount_of_embedded_sentences = 0
 
     # Hier werden die Seiten in den Vector Store embedded
     for page_number, page in enumerate(extracted_pdf):
-        logger.info(f"Verarbeitung der Seite {page_number+1}/{len(extracted_pdf)}")
+        logger.info(f"Verarbeitung der Seite {page_number + 1}/{len(extracted_pdf)}")
         sentences_of_page = tokenize_page(page.page_content)
         metadata = [
             {
                 "conversation_id": conv_id,
                 "file_source": file_source,
-                "page_number": page_number+1,
+                "page_number": page_number + 1,
                 "sentence": i + 1,
                 "from_patient_history": is_from_patient_history,
             } for i in range(len(sentences_of_page))
         ]
         amount_of_embedded_sentences += len(sentences_of_page)
-        logger.info(f"Seite {page_number+1} embedded")
+        logger.info(f"Seite {page_number + 1} embedded")
         vector_store.add_texts(texts=sentences_of_page, metadatas=metadata)
 
     # Die Vektoren werden automatisch auf die Festplatte geschrieben.
     # In neueren Chroma-Versionen wird die API hierfür nicht mehr explizit aufgerufen.
     logger.info(f"{amount_of_embedded_sentences} Vektoren aus Datei {file_source} im Vector Store embedded.")
-
 
 
 async def embed_query_to_vector_store(query, conv_id):
@@ -79,14 +76,16 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
     oder aus der Anamnese stammen.
     Die Begrenzung auf 999 erfolgt zur Zeitersparnis unter Annahme, dass ein einzelner Arztbrief
     nicht länger als 20-30 DIN-A4-Seiten ist
-    :param file_source: Dateiname, dessen Vektoren gesucht werden sollen
-    :return: Liste aller Vektoren aus der Datei mit dem Dateinamen
+    :param is_from_patient_history: Falls True, werden Vektoren aus der Anamnese gesucht.
+    :param conv_id: Konversation aus der die Vektoren gesucht werden sollen.
+    :param file_source: Dateiname, dessen Vektoren gesucht werden sollen.
+    :return: Liste aller Vektoren aus der Datei mit dem Dateinamen.
     """
     results = vector_store.similarity_search_with_score(query="", k=999, filter={"$and": [
-            {"file_source": {"$eq": file_source}},
-            {"conversation_id": {"$eq": conv_id}},
-            {"from_patient_history": {"$eq": is_from_patient_history}}
-        ]
+        {"file_source": {"$eq": file_source}},
+        {"conversation_id": {"$eq": conv_id}},
+        {"from_patient_history": {"$eq": is_from_patient_history}}
+    ]
     })
     return results
 
@@ -104,4 +103,5 @@ async def delete_from_vector_store(file_source, conv_id, is_from_patient_history
     print(filter)
     vector_store.delete(where=filter)
 
-    logger.info(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
+    logger.info(
+        f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
