@@ -105,3 +105,6 @@ __pycache__/
 
 # Anwendungsspezifische Dateien
 application_data/
+
+# Debug-Code
+**/*debug*
