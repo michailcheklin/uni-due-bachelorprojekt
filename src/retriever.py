@@ -10,6 +10,12 @@ from src.config import *
 # relevantesten Dokumente aus dem Vector Store
 # bzgl. der Suchanfrage aufgerufen.
 @tool
-def invoke_retriever(query_text):
-    logger.info(f"Der Retriever wurde mit der Anfrage {query_text} aufgerufen")
+def invoke_retriever(query_text, conv_id):
+    logger.info(f"Der Retriever wurde mit der Anfrage {query_text} aus der Konversation {conv_id} aufgerufen")
+
+    # TODO: Implementieren, dass der Retriever die relevantesten 10 Dokumente aus der Konversation
+    #  und die relevantesten 20 Dokumente aus der Anamnese findet, damit nicht ausschließlich in
+    #  den Anhängen oder ausschließlich in der Anamnese gesucht wird und somit eine Quelle
+    #  unabsichtlich ignoriert wird
+
     return vector_store.similarity_search(query=query_text, k=6)

@@ -54,10 +54,10 @@ agent_executor = create_react_agent(model, tools, checkpointer=memory)
 #
 # Die finale Antwort wird von dieser Methode zurückgegeben.
 
-def call_llm(query):
+def call_llm(query, conv_id):
     logger.info(f"Das LLM wurde aufgerufen mit der Anfrage {query}")
 
-    config = {"configurable": {"thread_id": str(1)}}
+    config = {"configurable": {"thread_id": conv_id}}
 
     # Rolle des Systems: Vereinfachung medizinischer Dokumente
     system_prompt = """Du bist ein Assistent zur Unterstützung des Verständnisses 
@@ -68,7 +68,7 @@ def call_llm(query):
     Die Dokumente sind: {context}"""
 
     # Dokumente, die extrahiert wurden
-    documents = invoke_retriever(query)
+    documents = invoke_retriever(query=query, conv_id=conv_id)
 
     # Einsetzen des Kontextes in den System-Prompt
     system_prompt_formatted = system_prompt.format(context=documents)
