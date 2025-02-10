@@ -63,6 +63,7 @@ async def embed_query_to_vector_store(query, conv_id):
         "sentence": "",
         "from_patient_history": False,
     }])
+    logger.info(f"Die Anfrage {query} aus Konversation {conv_id} wurde in den Vector Store embedded.")
 
 
 def query_vector_store(query_text, k=3):
@@ -81,27 +82,30 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
     :param file_source: Dateiname, dessen Vektoren gesucht werden sollen.
     :return: Liste aller Vektoren aus der Datei mit dem Dateinamen.
     """
-    results = vector_store.similarity_search_with_score(query="", k=999, filter={"$and": [
+
+    # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können
+    used_filter = {"$and": [
         {"file_source": {"$eq": file_source}},
         {"conversation_id": {"$eq": conv_id}},
         {"from_patient_history": {"$eq": is_from_patient_history}}
-    ]
-    })
+    ]}
+
+    results = vector_store.similarity_search_with_score(query="", k=999, filter=used_filter)
+    logger.info(f"Benutzter Filter beim Suchen nach Vektoren: {used_filter}")
+    logger.info(f"Es wurden {len(results)} Vektoren gefunden, die dem Filter entsprachen")
     return results
 
 
 async def delete_from_vector_store(file_source, conv_id, is_from_patient_history):
-    logger.debug(f"Argumente:{[file_source, conv_id, is_from_patient_history]}")
 
-    filter = {
+    # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können
+    used_filter = {
         "$and": [
             {"file_source": {"$eq": file_source}},
             {"conversation_id": {"$eq": conv_id}},
             {"from_patient_history": {"$eq": is_from_patient_history}}
         ]
     }
-    print(filter)
-    vector_store.delete(where=filter)
-
-    logger.info(
-        f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
+    logger.info(f"Benutzter Filter beim Löschen der Vektoren: {used_filter}")
+    vector_store.delete(where=used_filter)
+    logger.info(f"Alle Vektoren, die dem Filter entsprachen, wurden aus dem Vector Store gelöscht.")

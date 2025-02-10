@@ -12,5 +12,5 @@ from src.config import *
 # bzgl. der Suchanfrage aufgerufen.
 @tool
 def invoke_retriever(query_text):
-    logger.info("Der Retriever wurde aufgerufen")
+    logger.info(f"Der Retriever wurde mit der Anfrage {query_text} aufgerufen")
     return vector_store.similarity_search(query=query_text, k=6)

@@ -66,14 +66,15 @@ async def chat_delete_conversation(conv_list):
                 if attachment.endswith(".pdf"):
                     await delete_from_vector_store(file_source=attachment, conv_id=selected_conversation, is_from_patient_history=False)
 
+            logger.info(f"Alle Vektoren des Konversation '{selected_conversation}' wurden aus dem Vector Store gelöscht")
 
             # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
 
             try:
                 shutil.rmtree(current_conversation_directory)
-                logger.info(f"Konversationsdatei '{current_conversation_directory}' aus dem Anwendungsspeicher entfernt.")
+                logger.info(f"Konversationsordner '{current_conversation_directory}' aus dem Anwendungsspeicher entfernt.")
             except FileNotFoundError:
-                logger.error(f"Konversationsdatei '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
+                logger.error(f"Konversationsordner '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
 
             return
     else:
@@ -125,36 +126,36 @@ def chat_load_conv_history(msg_content, conv_list):
                     row=0, column=0, columnspan=3, sticky="w",
                     pady=(chat_upper_vpadding, chat_lower_vpadding))
 
-            line_number = 0
+            amount_of_valid_message_lines = 0
             for line in lines:
                 # Agentennachricht erkannt
                 if line.startswith(agent_prefix):
                     # Agentennachricht (linksbündig, großer Leerraum rechts)
                     tk.Label(msg_content, text=line.removeprefix(agent_prefix), anchor="w", relief="solid",
                              wraplength=chat_wraplength, width=chat_message_minimal_width).grid(
-                        row=line_number, column=0, columnspan=3, sticky="w",
+                        row=amount_of_valid_message_lines, column=0, columnspan=3, sticky="w",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
 
                     # Leerraum für die User-Seite
                     tk.Label(msg_content, text=" ", anchor="e", width=chat_message_minimal_width).grid(
-                        row=line_number, column=4, columnspan=3,
+                        row=amount_of_valid_message_lines, column=4, columnspan=3,
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
-                    line_number += 1
+                    amount_of_valid_message_lines += 1
                 # Usernachricht erkannt
                 elif line.startswith(user_prefix):
                     tk.Label(msg_content, text=line.removeprefix(user_prefix), anchor="e", relief="solid",
                              wraplength=chat_wraplength, width=chat_message_minimal_width).grid(
-                        row=line_number, column=4, columnspan=3, sticky="e",
+                        row=amount_of_valid_message_lines, column=4, columnspan=3, sticky="e",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
 
                     # Leerraum für die Agentenseite
                     tk.Label(msg_content, text=" ", anchor="w", width=chat_message_minimal_width).grid(
-                        row=line_number, column=0, columnspan=3,
+                        row=amount_of_valid_message_lines, column=0, columnspan=3,
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
-                    line_number += 1
+                    amount_of_valid_message_lines += 1
                 else:
                     logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
-
+            logger.info(f"{amount_of_valid_message_lines} gültige Chatnachrichten geladen")
 
 async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
     """
@@ -164,7 +165,9 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     :param prompt_var: Referenz zum Inhalt der eingegebenen Frage
     :param msg_content: Bereich, in dem die Chatnachrichten erscheinen
     """
+
     prompt = prompt_var.get()
+    logger.info(f"Eingabe des Prompts durch den Benutzer: {prompt}")
 
     current_conversation = chat_get_selected_conversation(conv_list)
     conv_file_folder = conversations_directory + "/" + current_conversation
@@ -174,9 +177,11 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(user_prefix + prompt + "\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
+    logger.info(f"Prompt in Chat-Interface geladen")
 
     for widget in attachments_inner_frame.winfo_children():
         widget.destroy()
+    logger.info(f"Anhangsfenster geleert")
 
     for file in os.listdir(roaming_attachments_directory):
         new_folder_path = conv_file_folder + "/attachments"
@@ -197,10 +202,13 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
     llm_answer = "Antwort"
 
+    logger.info(f"Das LLM hat geantwortet: {llm_answer}")
+
     # Hat die LLM des Agenten geantwortet, lade diese ins Fenster
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(agent_prefix + llm_answer + "\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
+    logger.info(f"LLM-Antwort wurde in den Chat geladen")
 
     # Leere das Eingabefeld
     prompt_var.set("")
@@ -261,6 +269,7 @@ def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_de
     os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
     item_frame.destroy()
     attachments_inner_frame.update_idletasks()
+    logger.info(f"Der Anhang {attachment_to_delete} wurde aus dem UI entfernt.")
 
 
 def chat_get_selected_conversation(conv_list):
@@ -272,11 +281,11 @@ def chat_get_selected_conversation(conv_list):
     selected_index = conv_list.curselection()
     if selected_index:
         selected_item = conv_list.get(selected_index)
-        logger.debug(
+        logger.info(
             f"Abfrage der aktuell ausgewählten Konversation: Aktuell ausgewählte Konversation: {selected_item}")
         return selected_item
     else:
-        logger.debug("Kein Element ausgewählt")
+        logger.info("Kein Element ausgewählt")
 
 
 def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
@@ -296,7 +305,7 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
     button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
 
     widgets_dict[document_to_add] = {'label': label, 'button': button}
-
+    logger.info(f"Arztbrief {document_to_add} wurde ins UI der Benutzerseite übernommen")
 
 old_tab_index = None
 
@@ -443,7 +452,7 @@ async def user_settings_delete_ehr(document_to_delete, widgets_dict):
             logger.error(f"Zu löschender Arztbrief in existiert nicht")
 
         await delete_from_vector_store(file_source=document_to_delete, conv_id="", is_from_patient_history=True)
-
+        logger.info(f"Alle Vektoren des Arztbriefs '{document_to_delete}' wurden aus dem Vector Store entfernt.")
     else:
         logger.error(f"Arztbrief '{document_to_delete}' wurde nicht gefunden.")
 
