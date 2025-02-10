@@ -54,10 +54,9 @@ async def chat_delete_conversation(conv_list):
             conv_list.delete(index)
             logger.info(f"Konversation '{selected_conversation}' aus dem Menü entfernt.")
 
-            #TODO: Implementieren, dass beim Löschen einer Konversation auch
-            # alle Vektoren mit der entsprechenden Konversations-ID
-            # aus dem Vector Store gelöscht werden
-
+            # Löscht alle Vektoren aus dem Vector Store, die aus der zu löschenden Konversation stammen.
+            # Dies geschieht vor der Entfernung der Konversationsdateien, da die Dateinamen der
+            # gespeicherten Anhänge benötigt werden, um die zu löschenden Vektoren identifizieren zu können.
             current_conversation_directory = conversations_directory + "/" + selected_conversation
             attachment_directory_path = current_conversation_directory + "/attachments"
 
@@ -69,8 +68,7 @@ async def chat_delete_conversation(conv_list):
             logger.info(
                 f"Alle Vektoren des Konversation '{selected_conversation}' wurden aus dem Vector Store gelöscht")
 
-            # Löscht die dazugehörige Konversationsdatei aus dem Anwendungsspeicher
-
+            # Löscht den Konversationsordner aus dem Anwendungsspeicher
             try:
                 shutil.rmtree(current_conversation_directory)
                 logger.info(
@@ -78,8 +76,6 @@ async def chat_delete_conversation(conv_list):
             except FileNotFoundError:
                 logger.error(
                     f"Konversationsordner '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
-
-            return
     else:
         logger.error("Keine Konversation ausgewählt")
 
