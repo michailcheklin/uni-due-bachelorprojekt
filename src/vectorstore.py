@@ -105,27 +105,3 @@ async def delete_from_vector_store(file_source, conv_id, is_from_patient_history
     vector_store.delete(where=filter)
 
     logger.info(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
-
-
-def print_all_vectors():
-    """
-    Dies ist eine Debug-Methode zum Überprüfen, ob Datenbankoperationen korrekt ausgeführt wurden.
-    WICHTIG: Dieser Code greift auf eine geschützte Variable (gekennzeichnet mit einem Unterstrich davor)
-    zu, deswegen wird dieser Code nur zum Debugging benutzt.
-    """
-    all_docs = vector_store._collection.get(include=["metadatas", "documents", "embeddings"])
-
-    out = "Ausgabe aller Dokumente des Vector Store:\n"
-
-    # Prüfe, ob der Vector Store leer ist
-    if all_docs["documents"]:
-        # Wenn der Vector Store nicht leer ist,
-        # werden alle Vektoren mit ihren Metadaten ausgegeben.
-        for i, doc in enumerate(all_docs["documents"]):
-            out += f"Dokument {i + 1}: {doc}\nMetadata: {all_docs['metadatas'][i]}\n"
-    else:
-        # Ist der Vector Store leer, so wird eine entsprechende
-        # Meldung ausgegeben
-        out += "Der Vector Store ist leer."
-
-    logger.debug(out)
