@@ -417,7 +417,7 @@ async def user_settings_delete_ehr(document_to_delete, widgets_dict):
         except FileNotFoundError:
             logger.error(f"Zu löschender Arztbrief in existiert nicht")
 
-        await delete_from_vector_store(document_to_delete)
+        await delete_from_vector_store(file_source=document_to_delete, conv_id="", is_from_patient_history=True)
 
     else:
         logger.error(f"Arztbrief '{document_to_delete}' wurde nicht gefunden.")

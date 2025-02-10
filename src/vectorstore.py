@@ -84,14 +84,26 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
     """
     results = vector_store.similarity_search_with_score(query="", k=999, filter={"$and": [
             {"file_source": {"$eq": file_source}},
-            {"conv_id": {"$eq": conv_id}},
-            {"from_patient_history": {"$eq": str(is_from_patient_history)}}
+            {"conversation_id": {"$eq": conv_id}},
+            {"from_patient_history": {"$eq": is_from_patient_history}}
         ]
     })
     return results
 
-async def delete_from_vector_store(file_source):
-    vector_store.delete(where={"file_source": file_source})
+
+async def delete_from_vector_store(file_source, conv_id, is_from_patient_history):
+    logger.debug(f"Argumente:{[file_source, conv_id, is_from_patient_history]}")
+
+    filter = {
+        "$and": [
+            {"file_source": {"$eq": file_source}},
+            {"conversation_id": {"$eq": conv_id}},
+            {"from_patient_history": {"$eq": is_from_patient_history}}
+        ]
+    }
+    print(filter)
+    vector_store.delete(where=filter)
+
     logger.info(f"Alle Vektoren, die aus der Datei aus {file_source} embedded wurden, wurden aus dem Vector Store gelöscht.")
 
 
