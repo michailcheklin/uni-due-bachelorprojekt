@@ -76,8 +76,8 @@ async def chat_delete_conversation(conv_list):
             except FileNotFoundError:
                 logger.error(
                     f"Konversationsordner '{current_conversation_directory}' im Anwendungsspeicher nicht gefunden.")
-    else:
-        logger.error("Keine Konversation ausgewählt")
+        else:
+            logger.error("Keine Konversation ausgewählt")
 
 
 def run_chat_delete_conversation(conv_list):
