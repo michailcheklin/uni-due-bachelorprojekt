@@ -1,13 +1,18 @@
+import os
+
 from langchain_chroma import Chroma
 from langchain_ollama import OllamaEmbeddings
 
+# Projekt-Root bestimmen, hier: 1 Ebene über dem src-Ordner,
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+
 # Anwendungsdatenspeicherorte
-application_data_directory = "./application_data"
-vector_store_directory = application_data_directory + "/vector_store"
-conversations_directory = application_data_directory + "/conversations"
-uploaded_patient_history_directory = application_data_directory + "/uploaded_patient_history"
-user_info_file = application_data_directory + "/user_info.json"
-roaming_attachments_directory = application_data_directory + "/roaming_attachments"
+application_data_directory = os.path.join(PROJECT_ROOT, "application_data")
+vector_store_directory = os.path.join(application_data_directory, "vector_store")
+conversations_directory = os.path.join(application_data_directory, "conversations")
+uploaded_patient_history_directory = os.path.join(application_data_directory, "uploaded_patient_history")
+user_info_file = os.path.join(application_data_directory, "user_info.json")
+roaming_attachments_directory = os.path.join(application_data_directory, "roaming_attachments")
 
 # Style-Konstanten für die Chatnachrichten
 chat_message_minimal_width = 25
