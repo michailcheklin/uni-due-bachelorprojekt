@@ -17,4 +17,6 @@ def invoke_retriever(query, conv_id):
     #  den Anhängen oder ausschließlich in der Anamnese gesucht wird und somit eine Quelle
     #  unabsichtlich ignoriert wird
 
-    return vector_store.similarity_search(query=query, k=15)
+    retrieved_documents = vector_store.similarity_search(query=query, k=15)
+    logger.info(f"Der Retriever lieferte {len(retrieved_documents)} Dokumente.")
+    return retrieved_documents
