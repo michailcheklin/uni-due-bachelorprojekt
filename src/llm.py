@@ -54,7 +54,7 @@ agent_executor = create_react_agent(model, tools, checkpointer=memory)
 #
 # Die finale Antwort wird von dieser Methode zurückgegeben.
 
-def call_llm(query, conv_id):
+async def call_llm(query, conv_id):
     logger.info(f"Das LLM wurde aufgerufen mit der Anfrage {query}")
 
     config = {"configurable": {"thread_id": conv_id}}
@@ -68,7 +68,7 @@ def call_llm(query, conv_id):
     Die Dokumente sind: {context}"""
 
     # Dokumente, die extrahiert wurden
-    documents = invoke_retriever(query=query, conv_id=conv_id)
+    documents = invoke_retriever.invoke({"query": query, "conv_id": conv_id})
 
     # Einsetzen des Kontextes in den System-Prompt
     system_prompt_formatted = system_prompt.format(context=documents)

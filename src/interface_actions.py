@@ -11,6 +11,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 
 from src.config import *
+from src.llm import call_llm
 from src.vectorstore import embed_pages_to_vector_store, delete_from_vector_store
 from src.pdf_loader import load_pdf
 
@@ -198,7 +199,9 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
 
     # Warten auf LLM-Antwort:
     # LLM-Antwort vorerst auf "Antwort" gesetzt bevor der LLM-Call implementiert ist
-    llm_answer = "Antwort"
+    # llm_answer = "Antwort"
+
+    llm_answer = await call_llm(query=prompt, conv_id=current_conversation)
 
     logger.info(f"Das LLM hat geantwortet: {llm_answer}")
 
