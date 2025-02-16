@@ -181,6 +181,10 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"Prompt in Chat-Interface geladen")
 
+    # Leere das Eingabefeld
+    prompt_var.set("")
+    logger.info("Prompt gesendet")
+
     for widget in attachments_inner_frame.winfo_children():
         widget.destroy()
     logger.info(f"Anhangsfenster geleert")
@@ -207,9 +211,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"LLM-Antwort wurde in den Chat geladen")
 
-    # Leere das Eingabefeld
-    prompt_var.set("")
-    logger.info("Prompt gesendet")
+
 
 
 def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
