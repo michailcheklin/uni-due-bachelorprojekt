@@ -1,14 +1,8 @@
-# Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
-
 from langchain_core.tools import tool
 
 from src.logger import logger
 from src.config import *
 
-
-# In dieser Methode wird der Retriever mit der Rückgabe der
-# relevantesten Dokumente aus dem Vector Store
-# bzgl. der Suchanfrage aufgerufen.
 @tool
 def invoke_retriever(query, conv_id):
     """

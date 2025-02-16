@@ -12,7 +12,6 @@ from src.custom_exceptions import APIKeyError
 from src.retriever import invoke_retriever
 from src.logger import logger
 
-
 # Lade die Umgebungsvariablen aus der .env-Datei.
 # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
 # Die .env-Datei muss sich im obersten Ordner des Projekts befinden.
@@ -44,17 +43,19 @@ memory = MemorySaver()
 agent_executor = create_react_agent(model, tools, checkpointer=memory)
 
 
-# In dieser Methode werden Anfragen an den Agenten getätigt.
-# Zuerst werden basierend auf die Anfrage mit dem Retriever
-# die relevantesten Dokumente für die Anfrage extrahiert.
-#
-# Danach wird zusammen mit der Rolle des Systems und den extrahierten
-# Dokumenten eine Anfrage an das LLM formuliert. Bei Bedarf werden
-# Informationen aus dem Internet über Tavily bezogen.
-#
-# Die finale Antwort wird von dieser Methode zurückgegeben.
-
 async def call_llm(query, conv_id):
+    """
+    In dieser Methode werden Anfragen an den Agenten getätigt.
+    Zuerst werden basierend auf die Anfrage mit dem Retriever
+    die relevantesten Dokumente für die Anfrage extrahiert.
+    Danach wird zusammen mit der Rolle des Systems und den extrahierten
+    Dokumenten eine Anfrage an das LLM formuliert. Bei Bedarf werden
+    Informationen aus dem Internet über Tavily bezogen.
+    :param query: Die Anfrage, die an das LLM gesendet wird.
+    :param conv_id: Die Konversations-ID, aus der das LLM aufgerufen wird.
+    :return: Die Antwort des LLM.
+    """
+
     logger.info(f"Das LLM wurde aufgerufen mit der Anfrage {query}")
 
     config = {"configurable": {"thread_id": conv_id}}
@@ -80,7 +81,7 @@ async def call_llm(query, conv_id):
         chunks.append(chunk)
         logger.info(chunk)
 
-    # Extraktion und Rückgabe der Antwort
+    # Extraktion und Rückgabe der Antwort. Die Antwort ist die letzte Agentennachricht des Message-Streams.
     last_chunk = chunks[-1]
     messages = last_chunk.get('agent', {}).get('messages', [])
     ai_message = messages[-1]
