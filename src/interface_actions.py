@@ -1,19 +1,16 @@
 import asyncio
-import datetime
 import json
-import os
 import shutil
 import threading
-from datetime import datetime
-
-from logger import logger
 import tkinter as tk
+from datetime import datetime
 from tkinter import ttk, filedialog
 
 from src.config import *
 from src.llm import call_llm
-from src.vectorstore import embed_pages_to_vector_store, delete_from_vector_store
+from src.logger import logger
 from src.pdf_loader import load_pdf
+from src.vectorstore import embed_pages_to_vector_store, delete_from_vector_store
 
 
 # Methoden pro Button/Dateiupload, um die einzelnen Funktionen modularer implementieren zu können.
