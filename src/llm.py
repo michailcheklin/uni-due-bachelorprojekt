@@ -29,7 +29,7 @@ else:
     logger.info("TAVILY_API_KEY: Laden erfolgreich")
 
 # Initialisiere das LLM von Ollama
-model = ChatOllama(model="llama3.2")
+model = ChatOllama(model="mistral:instruct")
 
 # Initialisiere Suchtool Tavily
 search = TavilySearchResults(max_results=2, tavily_api_key=tavily_api_key)

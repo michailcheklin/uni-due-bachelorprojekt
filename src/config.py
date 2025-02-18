@@ -25,6 +25,6 @@ user_prefix = "User: "
 agent_prefix = "Agent: "
 
 # Modellkonfigurationen
-embeddings_model = OllamaEmbeddings(model="llama3.2")
+embeddings_model = OllamaEmbeddings(model="mistral:instruct")
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 retriever = vector_store.as_retriever()
