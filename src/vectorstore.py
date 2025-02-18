@@ -71,26 +71,36 @@ def query_vector_store(query_text, k=3):
     return results
 
 
-def query_vector_store_with_filters(file_source, conv_id, is_from_patient_history):
+def query_vector_store_with_filters(file_source, conv_id, is_from_patient_history,
+                                    query="", k=999):
     """
-    Ausgabe aller (bis zu 999) Vektoren, die aus einer angegebenen Datei und Konversations-ID
-    oder aus der Anamnese stammen.
-    Die Begrenzung auf 999 erfolgt zur Zeitersparnis unter Annahme, dass ein einzelner Arztbrief
-    nicht länger als 20-30 DIN-A4-Seiten ist
+    Findet mit Similarity Search die k Vektoren, die die höchste Relevanz zur Anfrage haben.
     :param is_from_patient_history: Falls True, werden Vektoren aus der Anamnese gesucht.
     :param conv_id: Konversation aus der die Vektoren gesucht werden sollen.
     :param file_source: Dateiname, dessen Vektoren gesucht werden sollen.
+    :param query: Text der Anfrage des Benutzers. Wenn nicht angegeben, wird nur anhand der Metadaten gesucht.
+    :param k: Maximale Anzahl der zu findenden Vektoren. Wird k nicht angegeben, wird die Suche nicht beschränkt. Die Begrenzung auf 999 erfolgt aus zeitpraktischen Gründen
     :return: Liste aller Vektoren aus der Datei mit dem Dateinamen.
     """
 
     # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können
-    used_filter = {"$and": [
-        {"file_source": {"$eq": file_source}},
-        {"conversation_id": {"$eq": conv_id}},
-        {"from_patient_history": {"$eq": is_from_patient_history}}
-    ]}
+    # Leere Angaben bedeuten, dass nicht nach dem Key gefiltert werden muss
+    filtering_conditions = []
+    if file_source not in ["", None]:
+        filtering_conditions.append({"file_source": {"$eq": file_source}})
+    if conv_id not in ["", None]:
+        filtering_conditions.append({"conversation_id": {"$eq": conv_id}})
+    if is_from_patient_history is not None:
+        filtering_conditions.append({"from_patient_history": {"$eq": is_from_patient_history}})
+    used_filter = {"$and": filtering_conditions}
 
-    results = vector_store.similarity_search_with_score(query="", k=999, filter=used_filter)
+    results = vector_store.similarity_search_with_score(query=query, k=k, filter=used_filter)
+
+    if query == "" and k == 999:
+        logger.info(f"Es erfolgte eine Filterung nach Metadaten (ohne Beachtung der Relevanz)")
+    else:
+        logger.info(f"Es erfolgte eine Relevanzsuche nach den {k} Vektoren mit höchster Relevanz zur Anfrage {query}")
+
     logger.info(f"Benutzter Filter beim Suchen nach Vektoren: {used_filter}")
     logger.info(f"Es wurden {len(results)} Vektoren gefunden, die dem Filter entsprachen")
     return results
