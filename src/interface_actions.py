@@ -172,6 +172,11 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     conv_file_folder = conversations_directory + "/" + current_conversation
     conv_file_path = conv_file_folder + "/chat.txt"
 
+    # TODO: Chatverlaufsdatei-Trennzeichen durch "="*40 ersetzen
+    #  (Die String-Multiplikation in Python entspricht der Wiederholung des Strings),
+    #  damit auch Agentenantworten, die mehr als einen Absatz-Zeilenumbruch haben,
+    #  korrekt in den Chat geladen werden
+    #
     # Lade die Benutzereingabe in den Chatverlauf
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(user_prefix + prompt + "\n")
