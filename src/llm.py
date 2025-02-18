@@ -32,7 +32,7 @@ else:
 model = ChatOllama(model="mistral:instruct")
 
 # Initialisiere Suchtool Tavily
-search = TavilySearchResults(max_results=2, tavily_api_key=tavily_api_key)
+search = TavilySearchResults(max_results=20, tavily_api_key=tavily_api_key)
 retrieve = invoke_retriever
 
 # Stelle die Tools zusammen
@@ -62,9 +62,7 @@ async def call_llm(query, conv_id):
 
     # Rolle des Systems: Vereinfachung medizinischer Dokumente
     system_prompt = """Du bist ein Assistent zur Unterstützung des Verständnisses 
-    medizinischer Dokumente. Versuche zuerst aus den gegebenen Dokumenten die Antwort
-    zu formulieren. Sind nicht genug Informationen im Dokument vorhanden, benutze Tavily,
-    um weitere Informationen zu suchen. Formuliere die Antwort kurz und prägnant.
+    medizinischer Dokumente. Formuliere die Antwort kurz und prägnant.
 
     Die Dokumente sind: {context}"""
 
