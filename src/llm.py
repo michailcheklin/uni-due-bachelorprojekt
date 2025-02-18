@@ -1,6 +1,4 @@
 # Vorgegangen nach Beispiel aus https://python.langchain.com/docs/tutorials/agents/
-import os
-
 from dotenv import load_dotenv
 from langchain_community.tools.tavily_search import TavilySearchResults
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -8,6 +6,7 @@ from langchain_ollama.chat_models import ChatOllama
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.prebuilt import create_react_agent
 
+from src.config import *
 from src.custom_exceptions import APIKeyError
 from src.retriever import invoke_retriever
 from src.logger import logger
@@ -29,7 +28,7 @@ else:
     logger.info("TAVILY_API_KEY: Laden erfolgreich")
 
 # Initialisiere das LLM von Ollama
-model = ChatOllama(model="mistral:instruct")
+model = ChatOllama(model=ollama_model_version)
 
 # Initialisiere Suchtool Tavily
 search = TavilySearchResults(max_results=20, tavily_api_key=tavily_api_key)

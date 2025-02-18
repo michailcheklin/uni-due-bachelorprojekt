@@ -25,6 +25,11 @@ user_prefix = "User: "
 agent_prefix = "Agent: "
 
 # Modellkonfigurationen
-embeddings_model = OllamaEmbeddings(model="mistral:instruct")
+ollama_model_version = "mistral:instruct"
+embeddings_model = OllamaEmbeddings(model=ollama_model_version)
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 retriever = vector_store.as_retriever()
+
+# Retriever-Konfigurationen
+patient_history_retrieval_batch_size = 20
+conversation_retrieval_batch_size = 10
