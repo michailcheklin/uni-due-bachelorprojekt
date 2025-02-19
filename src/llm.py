@@ -8,8 +8,8 @@ from langgraph.prebuilt import create_react_agent
 
 from src.config import *
 from src.custom_exceptions import APIKeyError
-from src.retriever import invoke_retriever
 from src.logger import logger
+from src.retriever import invoke_retriever
 
 # Lade die Umgebungsvariablen aus der .env-Datei.
 # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
@@ -56,7 +56,7 @@ async def call_llm(query, conv_id):
     :return: Die Antwort des LLM.
     """
 
-    logger.info(f"Das LLM wurde aufgerufen mit der Anfrage {query}")
+    logger.info(f"Das LLM wurde aufgerufen mit der Anfrage '{query}'")
 
     config = {"configurable": {"thread_id": conv_id}}
 
@@ -85,6 +85,6 @@ async def call_llm(query, conv_id):
     ai_message = messages[-1]
     content = ai_message.content
 
-    logger.info(f"Die Antwort des LLM lautet: {content}")
-    
+    logger.info(f"Die Antwort des LLM lautet: '{content}'")
+
     return content

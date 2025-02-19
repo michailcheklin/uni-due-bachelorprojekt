@@ -14,7 +14,7 @@ async def load_pdf(file_path):
     # dass wir die Strings aus dem PDF erfolgreich extrahiert haben.
     pages = loader.load()
 
-    logger.info(f"PDF-Datei {file_path}: {len(pages)} Seiten geladen")
+    logger.info(f"PDF-Datei '{file_path}': {len(pages)} Seiten geladen")
 
     return pages
 

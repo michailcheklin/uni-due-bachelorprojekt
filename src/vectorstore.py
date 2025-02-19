@@ -1,8 +1,8 @@
 # Beispiel aus https://python.langchain.com/v0.1/docs/integrations/vectorstores/chroma/
 
 from src.config import *
-from src.pdf_loader import tokenize_page
 from src.logger import logger
+from src.pdf_loader import tokenize_page
 
 
 async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_from_patient_history):
@@ -18,8 +18,9 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
     # existieren, wird nicht embedded.
     if len(query_vector_store_with_filters(file_source=file_source, conv_id=conv_id,
                                            is_from_patient_history=is_from_patient_history)) > 0:
+        vector_context_to_print_into_log = 'der Anamnese' if is_from_patient_history else f'Konversation "{conv_id}"'
         logger.warning(
-            f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei {file_source} und {'der Anamnese' if is_from_patient_history else f'Konversation {conv_id}'} im Vector Store existieren.")
+            f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei '{file_source}' und {vector_context_to_print_into_log} im Vector Store existieren.")
         return
 
     # Für das Logging
@@ -44,7 +45,7 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
 
     # Die Vektoren werden automatisch auf die Festplatte geschrieben.
     # In neueren Chroma-Versionen wird die API hierfür nicht mehr explizit aufgerufen.
-    logger.info(f"{amount_of_embedded_sentences} Vektoren aus Datei {file_source} im Vector Store embedded.")
+    logger.info(f"{amount_of_embedded_sentences} Vektoren aus Datei '{file_source}' im Vector Store embedded.")
 
 
 async def embed_query_to_vector_store(query, conv_id):
@@ -63,7 +64,7 @@ async def embed_query_to_vector_store(query, conv_id):
         "sentence": "",
         "from_patient_history": False,
     }])
-    logger.info(f"Die Anfrage {query} aus Konversation {conv_id} wurde in den Vector Store embedded.")
+    logger.info(f"Die Anfrage '{query}' aus Konversation {conv_id} wurde in den Vector Store embedded.")
 
 
 def query_vector_store(query_text, k=3):
@@ -99,7 +100,7 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
     if query == "" and k == 999:
         logger.info(f"Es erfolgte eine Filterung nach Metadaten (ohne Beachtung der Relevanz)")
     else:
-        logger.info(f"Es erfolgte eine Relevanzsuche nach den {k} Vektoren mit höchster Relevanz zur Anfrage {query}")
+        logger.info(f"Es erfolgte eine Relevanzsuche nach den {k} Vektoren mit höchster Relevanz zur Anfrage '{query}'")
 
     logger.info(f"Benutzter Filter beim Suchen nach Vektoren: {used_filter}")
     logger.info(f"Es wurden {len(results)} Vektoren gefunden, die dem Filter entsprachen")
@@ -107,7 +108,6 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
 
 
 async def delete_from_vector_store(file_source, conv_id, is_from_patient_history):
-
     # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können
     used_filter = {
         "$and": [

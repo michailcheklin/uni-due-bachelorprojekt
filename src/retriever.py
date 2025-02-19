@@ -12,7 +12,7 @@ def invoke_retriever(query, conv_id):
     :param conv_id: Die Konversation, aus der die Anfrage stammt
     :return: Die Liste der relevantesten Dokumente
     """
-    logger.info(f"Der Retriever wurde mit der Anfrage {query} aus der Konversation {conv_id} aufgerufen")
+    logger.info(f"Der Retriever wurde mit der Anfrage '{query}' aus der Konversation '{conv_id}' aufgerufen")
 
     conversation_specific_documents = query_vector_store_with_filters(file_source="", conv_id=conv_id,
                                                                       is_from_patient_history=False,

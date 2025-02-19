@@ -110,7 +110,7 @@ def chat_load_conv_history(msg_content, conv_list):
 
     if selected_indices:
         selected_text = conv_list.get(selected_indices[0])
-        logger.debug(f"Konversation {selected_text} ausgewählt")
+        logger.debug(f"Konversation '{selected_text}' ausgewählt")
 
         # Lade den Konversationsverlauf aus der Konversationsdatei
         file_path = conversations_directory + "/" + selected_text + "/chat.txt"
@@ -152,7 +152,7 @@ def chat_load_conv_history(msg_content, conv_list):
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
                     amount_of_valid_message_lines += 1
                 else:
-                    logger.warn(f"Ungültige Zeile in Konversationsdatei {file_path} erkannt")
+                    logger.warn(f"Ungültige Zeile in Konversationsdatei '{file_path}' erkannt")
             logger.info(f"{amount_of_valid_message_lines} gültige Chatnachrichten geladen")
 
 
@@ -166,7 +166,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     """
 
     prompt = prompt_var.get()
-    logger.info(f"Eingabe des Prompts durch den Benutzer: {prompt}")
+    logger.info(f"Eingabe des Prompts durch den Benutzer: '{prompt}'")
 
     current_conversation = chat_get_selected_conversation(conv_list)
     conv_file_folder = conversations_directory + "/" + current_conversation
@@ -196,24 +196,22 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
         new_file_path = new_folder_path + "/" + file
         os.makedirs(new_folder_path, exist_ok=True)
         shutil.move(roaming_attachments_directory + "/" + file, new_file_path)
-        logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' übernommen")
+        logger.info(f"Anhang '{file}' wurde in Konversation '{current_conversation}' übernommen")
 
         extracted_pdf = await load_pdf(file_path=new_file_path)
         await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id=current_conversation,
                                           file_source=file, is_from_patient_history=False)
-        logger.info(f"Anhang {file} wurde in Konversation '{current_conversation}' in den Vector Store embedded")
+        logger.info(f"Anhang '{file}' wurde in Konversation '{current_conversation}' in den Vector Store embedded")
 
     # Warten auf LLM-Antwort:
     llm_answer = await call_llm(query=prompt, conv_id=current_conversation)
-    logger.info(f"Das LLM hat geantwortet: {llm_answer}")
+    logger.info(f"Das LLM hat geantwortet: '{llm_answer}'")
 
     # Hat die LLM des Agenten geantwortet, lade diese ins Fenster
     with open(conv_file_path, "a") as conv_file:
         conv_file.write(agent_prefix + llm_answer + "\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"LLM-Antwort wurde in den Chat geladen")
-
-
 
 
 def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
@@ -243,10 +241,10 @@ def chat_add_attachment(attachments_inner_frame):
     if file:
         os.makedirs(roaming_attachments_directory, exist_ok=True)
         shutil.copy(file, roaming_attachments_directory)
-        logger.info("Arztbrief an Chatnachricht angehängt")
 
         # Extrahiere den Dateinamen
         file_name = os.path.basename(file)
+        logger.info(f"Arztbrief '{file_name}' an Chatnachricht angehängt")
 
         # Erstelle einen neuen Anhang-Frame mit Name und Löschen-Button
         frame = ttk.Frame(attachments_inner_frame)
@@ -272,7 +270,7 @@ def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_de
     os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
     item_frame.destroy()
     attachments_inner_frame.update_idletasks()
-    logger.info(f"Der Anhang {attachment_to_delete} wurde aus dem UI entfernt.")
+    logger.info(f"Der Anhang '{attachment_to_delete}' wurde aus dem UI entfernt.")
 
 
 def chat_get_selected_conversation(conv_list):
@@ -285,7 +283,7 @@ def chat_get_selected_conversation(conv_list):
     if selected_index:
         selected_item = conv_list.get(selected_index)
         logger.info(
-            f"Abfrage der aktuell ausgewählten Konversation: Aktuell ausgewählte Konversation: {selected_item}")
+            f"Abfrage der aktuell ausgewählten Konversation: Aktuell ausgewählte Konversation: '{selected_item}'")
         return selected_item
     else:
         logger.info("Kein Element ausgewählt")
@@ -308,7 +306,7 @@ def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
     button.grid(row=amount_of_already_present_widgets, column=1, sticky="e")
 
     widgets_dict[document_to_add] = {'label': label, 'button': button}
-    logger.info(f"Arztbrief {document_to_add} wurde ins UI der Benutzerseite übernommen")
+    logger.info(f"Arztbrief '{document_to_add}' wurde ins UI der Benutzerseite übernommen")
 
 
 old_tab_index = None
@@ -398,7 +396,7 @@ async def user_settings_upload_ehr(docs_list, widgets_dict):
         file_name_after_last_slash = file_path.split("/")[-1]
         interface_append_to_ehr_list(docs_list=docs_list, widgets_dict=widgets_dict,
                                      document_to_add=file_name_after_last_slash)
-        logger.info(f"Arztbrief {file_path} hochgeladen über Benutzereinstellungen")
+        logger.info(f"Arztbrief '{file_path}' hochgeladen über Benutzereinstellungen")
 
         # Hier wird die hochgeladene PDF-Datei in den Speicher der Anwendung kopiert,
         # um nach dem Programmneustart alle jemals hochgeladenen Arztbriefe anzeigen
@@ -408,7 +406,7 @@ async def user_settings_upload_ehr(docs_list, widgets_dict):
         destination_path = os.path.join(uploaded_patient_history_directory, file_name)
         shutil.copy(file_path, destination_path)
 
-        logger.info(f"Arztbrief {file_path} wurde in den Anwendungsspeicher kopiert")
+        logger.info(f"Arztbrief '{file_path}' wurde in den Anwendungsspeicher kopiert")
 
         extracted_pdf = await load_pdf(file_path=file_path)
         await embed_pages_to_vector_store(extracted_pdf=extracted_pdf, conv_id="",
