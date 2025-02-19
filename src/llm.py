@@ -36,6 +36,7 @@ retrieve = invoke_retriever
 
 # Stelle die Tools zusammen
 tools = [search, retrieve]
+model.bind_tools(tools, tool_choice="any")
 
 # Erstelle Agenten mit Anfragenspeicher
 memory = MemorySaver()
@@ -85,4 +86,5 @@ async def call_llm(query, conv_id):
     content = ai_message.content
 
     logger.info(f"Die Antwort des LLM lautet: {content}")
+    
     return content
