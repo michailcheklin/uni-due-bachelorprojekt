@@ -4,14 +4,6 @@
 
 WIP
 
-Es werden folgende Komponenten geplant:
-
-* PDF-Loader
-* Embedding
-* Vector Stores
-* Retrieval
-* Einbindung des LLM an die Pipeline
-
 ## Installation
 
 Zuerst ist erforderlich, folgende Software zu installieren:
