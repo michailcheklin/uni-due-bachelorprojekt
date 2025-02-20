@@ -22,20 +22,23 @@ def setup_llm():
     load_dotenv()
 
     # Lade die API-Keys
-    tavily_api_key = os.getenv('TAVILY_API_KEY')
+    keys_to_load = ['TAVILY_API_KEY']
 
-    # Prüfe, ob die API-Keys korrekt geladen wurden.
-    # Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
-    if tavily_api_key is None:
-        raise APIKeyError('TAVILY_API_KEY: Fehler beim Laden')
-    else:
-        logger.info("TAVILY_API_KEY: Laden erfolgreich")
+    for key in keys_to_load:
+        key = os.getenv(key)
+
+        # Prüfe, ob die API-Keys korrekt geladen wurden.
+        # Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
+        if key is None:
+            raise APIKeyError(f"{key}: Fehler beim Laden")
+        else:
+            logger.info(f"{key}: Laden erfolgreich")
 
     # Initialisiere das LLM von Ollama
     model = ChatOllama(model=ollama_model_version)
 
     # Initialisiere Suchtool Tavily
-    search = TavilySearchResults(max_results=20, tavily_api_key=tavily_api_key)
+    search = TavilySearchResults(max_results=20, tavily_api_key=os.getenv('TAVILY_API_KEY'))
     retrieve = invoke_retriever
 
     # Stelle die Tools zusammen
