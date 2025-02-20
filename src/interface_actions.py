@@ -34,7 +34,7 @@ def chat_add_conversation(conv_list):
     # über Neustarts hinweg speichern zu können.
     file_path = conversations_directory + "/" + conv_name + "/chat.txt"
     os.makedirs(os.path.dirname(file_path), exist_ok=True)
-    with open(file_path, "w") as conv_file:
+    with open(file_path, "w", encoding="utf-8") as conv_file:
         conv_file.write("")
         logger.info(f"Konversationsdatei '{conv_name}' in den Anwendungsdaten wurde angelegt")
 
@@ -115,7 +115,7 @@ def chat_load_conv_history(msg_content, conv_list):
 
         # Lade den Konversationsverlauf aus der Konversationsdatei
         file_path = conversations_directory + "/" + selected_text + "/chat.txt"
-        with open(file_path, "r") as conv_file:
+        with open(file_path, "r", encoding="utf-8") as conv_file:
             # Eine Chatnachricht, die in der Konversationsdatei gespeichert ist, kann mit dem
             # langen Benutzer- und Agentpräfix (mit Padding, damit es weniger wahrscheinlich ist, dass
             # die LLM-Antwort zufällig das Trennwort enthält).
@@ -186,7 +186,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     conv_file_path = conv_file_folder + "/chat.txt"
 
     # Lade die Benutzereingabe in den Chatverlauf
-    with open(conv_file_path, "a") as conv_file:
+    with open(conv_file_path, "a", encoding="utf-8") as conv_file:
         conv_file.write(f"{long_user_prefix}\n{prompt}\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"Prompt in Chat-Interface geladen")
@@ -216,7 +216,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     logger.info(f"Das LLM hat geantwortet: '{llm_answer}'")
 
     # Hat die LLM des Agenten geantwortet, lade diese ins Fenster
-    with open(conv_file_path, "a") as conv_file:
+    with open(conv_file_path, "a", encoding="utf-8") as conv_file:
         conv_file.write(f"{long_agent_prefix}\n{llm_answer}\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"LLM-Antwort wurde in den Chat geladen")
@@ -384,7 +384,7 @@ def save_user_settings(string_var_data):
         "geburtsdatum": geburtsdatum
     }
 
-    with open(user_info_file, "w") as json_file:
+    with open(user_info_file, "w", encoding="utf-8") as json_file:
         json.dump(data_for_json, json_file, indent=4)
 
     logger.info(f"Folgende Benutzerdaten wurden gespeichert {data_for_json}")
