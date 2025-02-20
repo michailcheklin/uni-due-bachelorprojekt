@@ -1,5 +1,6 @@
 import asyncio
 import json
+import re
 import shutil
 import threading
 import tkinter as tk
@@ -115,8 +116,18 @@ def chat_load_conv_history(msg_content, conv_list):
         # Lade den Konversationsverlauf aus der Konversationsdatei
         file_path = conversations_directory + "/" + selected_text + "/chat.txt"
         with open(file_path, "r") as conv_file:
-            lines = conv_file.readlines()
-            if len(lines) == 0:
+            # Eine Chatnachricht, die in der Konversationsdatei gespeichert ist, kann mit dem
+            # langen Benutzer- und Agentpräfix (mit Padding, damit es weniger wahrscheinlich ist, dass
+            # die LLM-Antwort zufällig das Trennwort enthält).
+            regex_separation_pattern = fr"({conversation_file_prefix_padding}(?:{user_prefix}|{agent_prefix}){conversation_file_prefix_padding}\n(?:.*?))(?=\n{conversation_file_prefix_padding}|$)"
+
+            # Die Inhalte werden zusammengeführt und an den langen Präfixen aufgeteilt.
+            # So bleiben Zeilenumbrüche erhalten und die LLM-Antworten werden beim Rendern
+            # im Chat nach dem 1. Zeilenumbruch nicht abrupt stoppen
+            file_contents = "".join(conv_file.readlines())
+            found_messages = re.findall(regex_separation_pattern, file_contents, re.DOTALL)
+
+            if len(found_messages) == 0:
                 tk.Label(msg_content,
                          text="Es wurde noch keine Frage gestellt. Tippen Sie eine Nachricht ein und drücken Sie auf Senden, um eine Frage zu senden",
                          anchor="w", relief="solid",
@@ -125,11 +136,12 @@ def chat_load_conv_history(msg_content, conv_list):
                     pady=(chat_upper_vpadding, chat_lower_vpadding))
 
             amount_of_valid_message_lines = 0
-            for line in lines:
+            for message in found_messages:
                 # Agentennachricht erkannt
-                if line.startswith(agent_prefix):
+                if message.startswith(long_agent_prefix):
                     # Agentennachricht (linksbündig, großer Leerraum rechts)
-                    tk.Label(msg_content, text=line.removeprefix(agent_prefix), anchor="w", relief="solid",
+                    tk.Label(msg_content, text=message.removeprefix(f"{long_agent_prefix}\n"), anchor="w",
+                             relief="solid",
                              wraplength=chat_wraplength, width=chat_message_minimal_width).grid(
                         row=amount_of_valid_message_lines, column=0, columnspan=3, sticky="w",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding oben
@@ -140,8 +152,9 @@ def chat_load_conv_history(msg_content, conv_list):
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Gleicher Platzbedarf
                     amount_of_valid_message_lines += 1
                 # Usernachricht erkannt
-                elif line.startswith(user_prefix):
-                    tk.Label(msg_content, text=line.removeprefix(user_prefix), anchor="e", relief="solid",
+                elif message.startswith(long_user_prefix):
+                    tk.Label(msg_content, text=message.removeprefix(f"{long_user_prefix}\n"), anchor="e",
+                             relief="solid",
                              wraplength=chat_wraplength, width=chat_message_minimal_width).grid(
                         row=amount_of_valid_message_lines, column=4, columnspan=3, sticky="e",
                         pady=(chat_upper_vpadding, chat_lower_vpadding))  # Großes Padding unten
@@ -172,14 +185,9 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     conv_file_folder = conversations_directory + "/" + current_conversation
     conv_file_path = conv_file_folder + "/chat.txt"
 
-    # TODO: Chatverlaufsdatei-Trennzeichen durch "="*40 ersetzen
-    #  (Die String-Multiplikation in Python entspricht der Wiederholung des Strings),
-    #  damit auch Agentenantworten, die mehr als einen Absatz-Zeilenumbruch haben,
-    #  korrekt in den Chat geladen werden
-    #
     # Lade die Benutzereingabe in den Chatverlauf
     with open(conv_file_path, "a") as conv_file:
-        conv_file.write(user_prefix + prompt + "\n")
+        conv_file.write(f"{long_user_prefix}\n{prompt}\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"Prompt in Chat-Interface geladen")
 
@@ -209,7 +217,7 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
 
     # Hat die LLM des Agenten geantwortet, lade diese ins Fenster
     with open(conv_file_path, "a") as conv_file:
-        conv_file.write(agent_prefix + llm_answer + "\n")
+        conv_file.write(f"{long_agent_prefix}\n{llm_answer}\n")
     chat_load_conv_history(msg_content=msg_content, conv_list=conv_list)
     logger.info(f"LLM-Antwort wurde in den Chat geladen")
 

@@ -21,8 +21,14 @@ chat_lower_vpadding = 15
 chat_wraplength = 225
 
 # Präfixe in den Konversationsdateien:
-user_prefix = "User: "
-agent_prefix = "Agent: "
+# Das lange Präfix wird aus dem kurzen Präfix umgeben von Padding gebildet.
+# Mit dem Padding wird es weniger wahrscheinlich,
+# dass eine LLM-Antwort das Präfix enthält und das Rendering vorzeitig aufhören würde
+conversation_file_prefix_padding = "=" * 10
+user_prefix = f"User:"
+long_user_prefix = f"{conversation_file_prefix_padding}{user_prefix}{conversation_file_prefix_padding}"
+agent_prefix = f"Agent:"
+long_agent_prefix = f"{conversation_file_prefix_padding}{agent_prefix}{conversation_file_prefix_padding}"
 
 # Modellkonfigurationen
 ollama_model_version = "mistral:instruct"
