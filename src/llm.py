@@ -11,36 +11,45 @@ from src.custom_exceptions import APIKeyError
 from src.logger import logger
 from src.retriever import invoke_retriever
 
-# Lade die Umgebungsvariablen aus der .env-Datei.
-# Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
-# Die .env-Datei muss sich im obersten Ordner des Projekts befinden.
-# In der .env-Datei müssen die Keys für die zum Einsatz kommenden LLMs und Tools enthalten sein.
-load_dotenv()
+agent_executor = None
 
-# Lade die API-Keys
-tavily_api_key = os.getenv('TAVILY_API_KEY')
 
-# Prüfe, ob die API-Keys korrekt geladen wurden.
-# Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
-if tavily_api_key is None:
-    raise APIKeyError('TAVILY_API_KEY: Fehler beim Laden')
-else:
-    logger.info("TAVILY_API_KEY: Laden erfolgreich")
+def setup_llm():
+    # Lade die Umgebungsvariablen aus der .env-Datei.
+    # Der Name der .env-Datei muss exakt .env mit durchgehender Kleinschreibung und dem Punkt am Anfang sein.
+    # Die .env-Datei muss sich im obersten Ordner des Projekts befinden.
+    # In der .env-Datei müssen die Keys für die zum Einsatz kommenden LLMs und Tools enthalten sein.
+    load_dotenv()
 
-# Initialisiere das LLM von Ollama
-model = ChatOllama(model=ollama_model_version)
+    # Lade die API-Keys
+    tavily_api_key = os.getenv('TAVILY_API_KEY')
 
-# Initialisiere Suchtool Tavily
-search = TavilySearchResults(max_results=20, tavily_api_key=tavily_api_key)
-retrieve = invoke_retriever
+    # Prüfe, ob die API-Keys korrekt geladen wurden.
+    # Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
+    if tavily_api_key is None:
+        raise APIKeyError('TAVILY_API_KEY: Fehler beim Laden')
+    else:
+        logger.info("TAVILY_API_KEY: Laden erfolgreich")
 
-# Stelle die Tools zusammen
-tools = [search, retrieve]
-model.bind_tools(tools, tool_choice="any")
+    # Initialisiere das LLM von Ollama
+    model = ChatOllama(model=ollama_model_version)
 
-# Erstelle Agenten mit Anfragenspeicher
-memory = MemorySaver()
-agent_executor = create_react_agent(model, tools, checkpointer=memory)
+    # Initialisiere Suchtool Tavily
+    search = TavilySearchResults(max_results=20, tavily_api_key=tavily_api_key)
+    retrieve = invoke_retriever
+
+    # Stelle die Tools zusammen
+    tools = [search, retrieve]
+    model.bind_tools(tools, tool_choice="any")
+
+    # Erstelle Agenten mit Anfragenspeicher
+    memory = MemorySaver()
+
+    # "Veröffentliche" den Agent Executor für die call_llm-Funktion.
+    # Da diese Methode schon beim Initialisieren in init.py aufgerufen wird,
+    # ist der Agent Executor immer definiert
+    global agent_executor
+    agent_executor = create_react_agent(model, tools, checkpointer=memory)
 
 
 async def call_llm(query, conv_id):
