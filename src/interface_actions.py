@@ -32,11 +32,16 @@ def chat_add_conversation(conv_list):
 
     # Hier wird die Konversationsdatei vorbereitet, um die Chatnachrichten
     # über Neustarts hinweg speichern zu können.
-    file_path = conversations_directory + "/" + conv_name + "/chat.txt"
-    os.makedirs(os.path.dirname(file_path), exist_ok=True)
-    with open(file_path, "w") as conv_file:
+    current_conv_folder = conversations_directory + "/" + conv_name
+    conv_file_path = current_conv_folder + "/chat.txt"
+    os.makedirs(os.path.dirname(conv_file_path), exist_ok=True)
+    with open(conv_file_path, "w") as conv_file:
         conv_file.write("")
         logger.info(f"Konversationsdatei '{conv_name}' in den Anwendungsdaten wurde angelegt")
+
+    # Hier wird der Anhangsordner erstellt
+    attachment_folder_path = current_conv_folder + "/attachments"
+    os.makedirs(attachment_folder_path, exist_ok=True)
 
 
 async def chat_delete_conversation(conv_list):
