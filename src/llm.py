@@ -25,11 +25,11 @@ def setup_llm():
     keys_to_load = ['TAVILY_API_KEY']
 
     for key in keys_to_load:
-        key = os.getenv(key)
+        loaded_key = os.getenv(key)
 
         # Prüfe, ob die API-Keys korrekt geladen wurden.
         # Falls nicht, wird eine Fehlermeldung ausgegeben und das Programm terminiert
-        if key is None:
+        if loaded_key is None:
             raise APIKeyError(f"{key}: Fehler beim Laden")
         else:
             logger.info(f"{key}: Laden erfolgreich")
