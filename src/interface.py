@@ -14,7 +14,7 @@ def setup_gui():
     # und der Fenstergröße
     root = tk.Tk()
     root.title("Multi-Agent System Interface")
-    root.geometry("1200x600")
+    root.geometry("1250x600")
     root.option_add("*Font", "Arial 12")
 
     # Notebook für Seiten:
@@ -58,7 +58,8 @@ def setup_gui():
 
     # Die Liste der Konversationen und die Scrollbar werden
     # zu einem Element zusammengesetzt.
-    conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set, width=conversation_selection_minimal_width)
+    conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set,
+                           width=conversation_selection_minimal_width)
     conv_list.pack(side="left", fill="both", expand=True)
     conv_scroll.config(command=conv_list.yview)
 
@@ -89,7 +90,8 @@ def setup_gui():
     attachments_scroll = tk.Scrollbar(attachments_list_frame, orient="vertical")
     attachments_scroll.pack(side="right", fill="y")
 
-    attachments_canvas = tk.Canvas(attachments_list_frame, yscrollcommand=attachments_scroll.set)
+    attachments_canvas = tk.Canvas(attachments_list_frame, yscrollcommand=attachments_scroll.set,
+                                   width=attachment_window_minimal_width)
     attachments_scroll.config(command=attachments_canvas.yview)
 
     attachments_inner_frame = ttk.Frame(attachments_canvas)
@@ -111,7 +113,7 @@ def setup_gui():
 
     # Verbindung des Canvas, der Scrollbar und den Nachrichteninhalten
     msg_content.bind("<Configure>", lambda e: msg_canvas.configure(scrollregion=msg_canvas.bbox("all")))
-    msg_canvas.create_window((0, 0), window=msg_content, anchor="nw")
+    msg_canvas.create_window((0, 0), window=msg_content, anchor="nw", width=chat_minimal_width)
     msg_canvas.configure(yscrollcommand=msg_scrollbar.set)
 
     # Zusammenfügung und Anordnung des Canvas, der Scrollbar und den Nachrichteninhalten in den Container
@@ -126,30 +128,38 @@ def setup_gui():
 
     # Unten: Steuerung des Chats
     lower_frame = ttk.Frame(page1)
+    column_weights = [1, 1, 6, 1, 9]
+    for i, x in enumerate(column_weights):
+        lower_frame.columnconfigure(i, weight=x)
     lower_frame.pack(fill="x", pady=10)
 
     # Button "Benutzerinfo bearbeiten" - Führt zu Seite 2: Benutzerinformationen
     ttk.Button(lower_frame, text="Benutzerinfo bearbeiten", command=lambda: notebook.select(page2)).grid(row=0,
                                                                                                          column=0,
-                                                                                                         padx=5)
+                                                                                                         padx=5,
+                                                                                                         sticky="ew")
 
     # Button "Arztbrief hochladen": Erlaubt ein Dokument an die Anfrage zu hängen
     ttk.Button(lower_frame, text="Arztbrief hochladen",
                command=lambda: chat_add_attachment(attachments_inner_frame)).grid(
-        row=0, column=1, padx=5)
+        row=0, column=1, padx=5, sticky="ew")
 
     # Eingabefeld für die textuelle Frage,
     # wobei der Platzhaltertext auf die Funktion des Eingabebereichs hinweist
     question_var = tk.StringVar()
     question_entry = ttk.Entry(lower_frame, textvariable=question_var)
-    question_entry.grid(row=0, column=2, columnspan=3, padx=5)
+    question_entry.grid(row=0, column=2, columnspan=1, padx=5, sticky="ew")
     question_entry_placeholder = "Frage senden"
     bind_placeholder_to_textfield(question_entry, question_entry_placeholder)
 
     # Senden-Button
     ttk.Button(lower_frame, text="Senden", command=lambda: run_chat_send_prompt(
         conv_list, prompt_var=question_var,
-        msg_content=msg_content, attachments_inner_frame=attachments_inner_frame)).grid(row=0, column=5, padx=5)
+        msg_content=msg_content, attachments_inner_frame=attachments_inner_frame)).grid(row=0, column=3, padx=5,
+                                                                                        sticky="ew")
+
+    # Leerraum rechts unten
+    ttk.Label(lower_frame, text=" ").grid(row=0, column=4, columnspan=2, sticky="ew")
 
     # --- Layout Seite 2 ---
     # Kopfbereich

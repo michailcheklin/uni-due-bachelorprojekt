@@ -15,7 +15,8 @@ user_info_file = os.path.join(application_data_directory, "user_info.json")
 roaming_attachments_directory = os.path.join(application_data_directory, "roaming_attachments")
 
 # Style-Konstanten für die Bereiche im Chatfenster
-conversation_selection_minimal_width = 40
+conversation_selection_minimal_width = 35
+attachment_window_minimal_width = 300
 chat_minimal_width = 500
 
 # Style-Konstanten für die Chatnachrichten
