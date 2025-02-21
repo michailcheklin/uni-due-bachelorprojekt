@@ -58,7 +58,7 @@ def setup_gui():
 
     # Die Liste der Konversationen und die Scrollbar werden
     # zu einem Element zusammengesetzt.
-    conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set)
+    conv_list = tk.Listbox(conv_list_frame, yscrollcommand=conv_scroll.set, width=conversation_selection_minimal_width)
     conv_list.pack(side="left", fill="both", expand=True)
     conv_scroll.config(command=conv_list.yview)
 

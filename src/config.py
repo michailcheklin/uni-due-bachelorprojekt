@@ -14,6 +14,10 @@ uploaded_patient_history_directory = os.path.join(application_data_directory, "u
 user_info_file = os.path.join(application_data_directory, "user_info.json")
 roaming_attachments_directory = os.path.join(application_data_directory, "roaming_attachments")
 
+# Style-Konstanten für die Bereiche im Chatfenster
+conversation_selection_minimal_width = 40
+chat_minimal_width = 500
+
 # Style-Konstanten für die Chatnachrichten
 chat_message_minimal_width = 25
 chat_upper_vpadding = 15
