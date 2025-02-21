@@ -38,7 +38,8 @@ def setup_llm():
     model = ChatOllama(model=ollama_model_version)
 
     # Initialisiere Suchtool Tavily
-    search = TavilySearchResults(max_results=20, tavily_api_key=os.getenv('TAVILY_API_KEY'))
+    search = TavilySearchResults(max_results=maximum_amount_of_tavily_search_results,
+                                 tavily_api_key=os.getenv('TAVILY_API_KEY'))
     retrieve = invoke_retriever
 
     # Stelle die Tools zusammen

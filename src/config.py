@@ -39,3 +39,4 @@ retriever = vector_store.as_retriever()
 # Retriever-Konfigurationen
 patient_history_retrieval_batch_size = 200
 conversation_retrieval_batch_size = 100
+maximum_amount_of_tavily_search_results = 20
