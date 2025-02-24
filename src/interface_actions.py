@@ -482,3 +482,19 @@ def run_user_settings_delete_ehr(document_to_delete, widgets_dict):
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     loop.run_until_complete(user_settings_delete_ehr(document_to_delete=document_to_delete, widgets_dict=widgets_dict))
+
+
+def cleanup_on_close(root):
+    """
+    Führt Clean-Up-Code aus, bevor das Fenster geschlossen wird
+    :param root Referenz des Anwendungsfensters, um dieses am Ende der Clean-Up-Operationen zu schließen
+    """
+
+    # Löscht vergessene, nicht abgesendete Anhänge aus dem roaming_attachments_folder
+    # in denen die Anhänge vor dem Absenden zwischengespeichert werden
+    for filename in os.listdir(roaming_attachments_directory):
+        file_path = os.path.join(roaming_attachments_directory, filename)
+        os.remove(file_path)
+    logger.info(f"Vergessene, nicht abgesendete Anhänge beim Beenden des Programms entfernt")
+
+    root.destroy()

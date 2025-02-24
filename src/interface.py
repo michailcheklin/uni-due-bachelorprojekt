@@ -16,6 +16,7 @@ def setup_gui():
     root.title("Multi-Agent System Interface")
     root.geometry("1250x600")
     root.option_add("*Font", "Arial 12")
+    root.protocol("WM_DELETE_WINDOW", lambda: cleanup_on_close(root))
 
     # Notebook für Seiten:
     # Ein Notebook ist in der ttk-Bibliothek
