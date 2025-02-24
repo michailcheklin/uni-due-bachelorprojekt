@@ -46,6 +46,8 @@ PYTHONUTF8=1
 
 Erklärung:
 
+* `LANGCHAIN_TRACING_V2=true` Ermöglicht erweiterte Konsolenausgaben der Zwischenschritte bei der Ausführung der
+  RAG-Pipeline
 * `ANONYMIZED_TELEMETRY=False` Steigert die Leistung der Anwendung durch Reduktion der Hintergrundoperationen, indem die
   Übermittlung von Telemetriedaten des Vector Stores an Chroma abgeschaltet wird (
   s. https://docs.trychroma.com/docs/overview/telemetry).
