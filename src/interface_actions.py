@@ -21,7 +21,7 @@ from src.vectorstore import embed_pages_to_vector_store, delete_from_vector_stor
 
 def chat_add_conversation(conv_list):
     """
-
+    Fügt eine neue Konversation zu der Konversationsliste hinzu
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
     """
     # Hier wird beim Hinzufügen der Konversation
@@ -46,7 +46,7 @@ def chat_add_conversation(conv_list):
 
 async def chat_delete_conversation(conv_list):
     """
-
+    Entfernt eine Konversation aus dem Chat zusätzlich zu den mit der Konversation assoziierten Vektoren
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
     """
     selected_conversation = chat_get_selected_conversation(conv_list)
@@ -103,7 +103,8 @@ def run_chat_delete_conversation(conv_list):
 
 def chat_load_conv_history(msg_content, conv_list):
     """
-
+    Lädt den Chatverlauf einer Konversation aus der internen
+     Repräsentation der Konversationsdatei in den Chat
     :param msg_content: Bereich, in dem die Chatnachrichten erscheinen
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
     """
@@ -200,10 +201,12 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
     prompt_var.set("")
     logger.info("Prompt gesendet")
 
+    # Leere das Anhangsfenster
     for widget in attachments_inner_frame.winfo_children():
         widget.destroy()
     logger.info(f"Anhangsfenster geleert")
 
+    # Verschiebe die Anhänge aus dem Anhangsordner in den Ordner der Konversation
     for file in os.listdir(roaming_attachments_directory):
         new_folder_path = conv_file_folder + "/attachments"
         new_file_path = new_folder_path + "/" + file
@@ -229,10 +232,10 @@ async def chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner
 
 def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_frame):
     """
-        Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
-        und der asynchronen Methode chat_send_prompt.
-        Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
-        """
+    Diese Methode ist eine Brücke zwischen der command-Konfiguration von TKInter-Elementen
+    und der asynchronen Methode chat_send_prompt.
+    Der Ansatz ist nötig, weil TKInter kein await in der command-Konfigurationen unterstützt.
+    """
 
     # Event-Loop definieren
     def run_async_loop():
@@ -247,7 +250,7 @@ def run_chat_send_prompt(conv_list, prompt_var, msg_content, attachments_inner_f
 
 def chat_add_attachment(attachments_inner_frame):
     """
-
+    Wird ausgeführt, wenn ein Anhang hochgeladen wird
     :param attachments_inner_frame: Bereich, in dem die Anhänge angezeigt werden und gelöscht werden können
     """
     file = filedialog.askopenfilename(filetypes=[("PDF files", "*.pdf")])
@@ -275,12 +278,17 @@ def chat_add_attachment(attachments_inner_frame):
 
 def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_delete):
     """
-
+    Wird ausgeführt, wenn ein Anhang gelöscht wird
     :param attachments_inner_frame: Bereich, in dem die Anhänge angezeigt werden und gelöscht werden können
     :param item_frame: Bereich, in dem der zu entfernende Anhang im GUI angezeigt wurde
     :param attachment_to_delete: Name des zu löschenden Anhangs
     """
+
+    # Löscht den Anhang aus dem Anwendungsspeicher
     os.remove(roaming_attachments_directory + "/" + attachment_to_delete)
+
+    # Löscht den Anhang aus dem GUI und lädt das GUI neu,
+    # damit keine Lücken in der Darstellung der Liste entstehen
     item_frame.destroy()
     attachments_inner_frame.update_idletasks()
     logger.info(f"Der Anhang '{attachment_to_delete}' wurde aus dem UI entfernt.")
@@ -288,7 +296,7 @@ def chat_remove_attachment(attachments_inner_frame, item_frame, attachment_to_de
 
 def chat_get_selected_conversation(conv_list):
     """
-
+    Diese Methode fragt ab, welche Konversation aktuell ausgewählt ist
     :param conv_list: Listbox, aus der man die aktuelle Konversation auswählt
     :return: der Name der gewählten Konversation
     """
@@ -304,13 +312,15 @@ def chat_get_selected_conversation(conv_list):
 
 def interface_append_to_ehr_list(docs_list, widgets_dict, document_to_add):
     """
-
+    Wird aufgerufen, wenn ein Arztbrief über das Anamnesefenster hochgeladen wird. Dies ist die Methode
+    für das Frontend. Die Trennung ist notwendig, um dem Löschbutton eine separate Funktion zuweisen zu können.
     :param docs_list: Liste der Arztbriefe
     :param widgets_dict: Speicher der Labels und Buttons
     :param document_to_add: Name des hochzuladenden Dokuments
     """
     amount_of_already_present_widgets = len(widgets_dict)
 
+    # Erstellt einen Eintrag in der Liste der Arztbriefe im GUI
     label = ttk.Label(docs_list, text=document_to_add, relief="solid")
     label.grid(row=amount_of_already_present_widgets, column=0, sticky="w", pady=2)
     button = ttk.Button(docs_list, text="🗑", command=lambda: run_user_settings_delete_ehr(
@@ -327,7 +337,8 @@ old_tab_index = None
 
 def interface_notebook_changed(notebook, string_var_data):
     """
-
+    Jeder Wechsel des Notebook-Tabs wird geloggt und wenn die Benutzerseite verlassen wurde,
+    dann werden die Benutzerdaten gespeichert
     :param notebook: Informationen zu den Tabs des GUI
     :param string_var_data: Referenzvariablen zu den Benutzerdaten
     """
@@ -354,7 +365,7 @@ def interface_notebook_changed(notebook, string_var_data):
 
 def save_user_settings(string_var_data):
     """
-
+    Speichert die Benutzerdaten in die JSON-Datei ab
     :param string_var_data: Referenzvariablen zu den Benutzerdaten
     """
     # Extrahiere die in der Benutzerseite eingegebenen Benutzerdaten in dieser Reihenfolge:
@@ -397,7 +408,7 @@ def save_user_settings(string_var_data):
 
 async def user_settings_upload_ehr(docs_list, widgets_dict):
     """
-
+    Hier wird
     :param docs_list: Liste der Arztbriefe
     :param widgets_dict: Speicher der Labels und Buttons
     """
@@ -448,7 +459,8 @@ def run_user_settings_upload_ehr(docs_list, widgets_dict):
 
 async def user_settings_delete_ehr(document_to_delete, widgets_dict):
     """
-
+    Dies ist die Methode, die ausgeführt wird, wenn in der Liste der hochgeladenen Arztbriefe der zum Dokument
+    gehörende Lösch-Button angeklickt wird.
     :param widgets_dict: Speicher der Labels und Buttons.
     :param document_to_delete: Der Name des zu löschenden Dokuments.
     """
