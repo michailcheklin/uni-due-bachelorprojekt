@@ -17,7 +17,7 @@ def invoke_retriever(query, conv_id):
     conversation_specific_documents = query_vector_store_with_filters(file_source="", conv_id=conv_id,
                                                                       is_from_patient_history=False,
                                                                       query=query, k=conversation_retrieval_batch_size)
-    patient_history_documents = query_vector_store_with_filters(file_source="", conv_id=conv_id,
+    patient_history_documents = query_vector_store_with_filters(file_source="", conv_id="",
                                                                 is_from_patient_history=True,
                                                                 query=query, k=patient_history_retrieval_batch_size)
 
