@@ -25,3 +25,15 @@ def invoke_retriever(query, conv_id):
 
     logger.info(f"Der Retriever lieferte {len(retrieved_documents)} Dokumente.")
     return retrieved_documents
+
+
+def structure_documents(documents):
+    """
+    In dieser Methode werden die Inhalte der Dokumente, die aus dem Vector Store stammen,
+    extrahiert und in die Form "1. (Inhalt 1)\n2. (Inhalt 2)\n3. (Inhalt 3)\n..." gebracht.
+    Dies optimiert das Interface, da nur die nötigsten Daten mitgesendet werden.
+    :param documents: Die Liste der Dokumente, die für die Anfrage an das LLM strukturiert werden müssen
+    :return: Eine strukturierte String-Repräsentation der Dokumente
+    """
+    document_contents_only = [document[0].page_content for document in documents]
+    return "".join([f"{i + 1}. {document_contents_only[i]}\n" for i in range(len(documents))])

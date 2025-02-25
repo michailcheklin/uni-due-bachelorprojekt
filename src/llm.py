@@ -9,7 +9,7 @@ from langgraph.prebuilt import create_react_agent
 from src.config import *
 from src.custom_exceptions import APIKeyError
 from src.logger import logger
-from src.retriever import invoke_retriever
+from src.retriever import invoke_retriever, structure_documents
 
 agent_executor = None
 
@@ -81,18 +81,20 @@ async def call_llm(query, conv_id):
     
     Die relevanten Anamnesedaten sind {patient_history}"""
 
-    # Dokumente, die extrahiert wurden
+    # Dokumente, die extrahiert wurden, werden für das Einsetzen in den System-Prompt strukturiert.
     documents = invoke_retriever.invoke({"query": query, "conv_id": conv_id})
 
     relevant_patient_history_documents = [document for document in documents if
                                           document[0].metadata.get("from_patient_history")]
+    structured_relevant_patient_history_documents = structure_documents(relevant_patient_history_documents)
 
     relevant_conversation_documents = [document for document in documents if
                                        document not in relevant_patient_history_documents]
+    structured_relevant_conversation_documents = structure_documents(relevant_conversation_documents)
 
     # Einsetzen des Kontextes in den System-Prompt
-    system_prompt_formatted = system_prompt.format(context=relevant_conversation_documents,
-                                                   patient_history=relevant_patient_history_documents)
+    system_prompt_formatted = system_prompt.format(context=structured_relevant_conversation_documents,
+                                                   patient_history=structured_relevant_patient_history_documents)
 
     # Der Message-Stream wird gesammelt, um die finale Antwort extrahieren zu können
     chunks = []
