@@ -93,7 +93,11 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
         filtering_conditions.append({"conversation_id": {"$eq": conv_id}})
     if is_from_patient_history is not None:
         filtering_conditions.append({"from_patient_history": {"$eq": is_from_patient_history}})
-    used_filter = {"$and": filtering_conditions}
+
+    if len(filtering_conditions) > 1:
+        used_filter = {"$and": filtering_conditions}
+    else:
+        used_filter = filtering_conditions[0]
 
     results = vector_store.similarity_search_with_score(query=query, k=k, filter=used_filter)
 
