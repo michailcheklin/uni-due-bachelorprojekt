@@ -77,13 +77,22 @@ async def call_llm(query, conv_id):
     system_prompt = """Du bist ein Assistent zur Unterstützung des Verständnisses 
     medizinischer Dokumente. Formuliere die Antwort kurz und prägnant.
 
-    Die Dokumente sind: {context}"""
+    Die Dokumente aus der Konversation sind: {context}
+    
+    Die relevanten Anamnesedaten sind {patient_history}"""
 
     # Dokumente, die extrahiert wurden
     documents = invoke_retriever.invoke({"query": query, "conv_id": conv_id})
 
+    relevant_patient_history_documents = [document for document in documents if
+                                          document[0].metadata.get("from_patient_history")]
+
+    relevant_conversation_documents = [document for document in documents if
+                                       document not in relevant_patient_history_documents]
+
     # Einsetzen des Kontextes in den System-Prompt
-    system_prompt_formatted = system_prompt.format(context=documents)
+    system_prompt_formatted = system_prompt.format(context=relevant_conversation_documents,
+                                                   patient_history=relevant_patient_history_documents)
 
     # Der Message-Stream wird gesammelt, um die finale Antwort extrahieren zu können
     chunks = []
