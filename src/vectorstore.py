@@ -16,9 +16,12 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
 
     # Wenn im Vector Store bereits Dokumente aus der Datei angegeben in file_source
     # existieren, wird nicht embedded.
+    vector_context_to_print_into_log = 'der Anamnese' if is_from_patient_history else f'Konversation "{conv_id}"'
+
+    logger.info(
+        f"Prüfung, ob Vektoren aus der Datei '{file_source}' und {vector_context_to_print_into_log} bereits im Vector Store existieren")
     if len(query_vector_store_with_filters(file_source=file_source, conv_id=conv_id,
                                            is_from_patient_history=is_from_patient_history)) > 0:
-        vector_context_to_print_into_log = 'der Anamnese' if is_from_patient_history else f'Konversation "{conv_id}"'
         logger.warning(
             f"Embedding nicht durchgeführt, da bereits Vektoren aus der Datei '{file_source}' und {vector_context_to_print_into_log} im Vector Store existieren.")
         return
