@@ -74,25 +74,37 @@ Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen.
 
 ### Benutzerseite
 
-WIP
+![Benutzerdaten](./screenshots_readme/Benutzerinfo.png)
+Die Benutzerseite ist durch die Auswahl des Tabs "Benutzerseite" am oberen Rand des Fensters erreichbar und bietet die
+Möglichkeiten, allgemeine Konfigurationen an den Benutzerdaten vorzunehmen.
 
 #### Benutzerdaten
 
-WIP
+Zur Personalisierung des Interfaces wird die Möglichkeit gegeben, den Vor- und Nachnamen und das Geburtsdatum des
+Benutzers anzugeben. In einigen Fällen ist das Geburtsdatum relevant für die Bestimmung des Risikos von Diagnosen.
 
 #### Anamnesedaten
 
-WIP
+Mittels Dateiuploads von PDF-Dateien können Arztbriefe im Interface gespeichert werden. Der Agent berücksichtigt die
+Dokumente aus der Anamnese in jedem Chat.
 
 ### Chatseite
 
+![Chat](./screenshots_readme/Chat.png)
+In der Chatseite, die durch den Tab Chat erreichbar ist, besteht für den Benutzer die Möglichkeit, Fragen an das LLM zu
+stellen.
+
 #### Konversationen
 
-WIP
+Am linken Rand der Chatseite besteht die Möglichkeit, separate Konversationen zu erstellen und zu löschen. Durch die
+Unterteilung in Konversationen wird die strukturierte Arbeitsweise des Agenten unterstützt.
 
 #### Anhänge
 
-WIP
+Durch das Hinzufügen von Anhängen über den Button "Arztbrief hochladen" kann weiterer relevanter Kontext, der nicht
+alleine durch den
+Fragetext übermittelt
+werden kann, dem LLM mitgegeben werden. Diese Applikation unterstützt Anhänge im Format PDF.
 
 ## Mitwirkende
 
