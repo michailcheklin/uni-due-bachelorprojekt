@@ -9,7 +9,7 @@ from langgraph.prebuilt import create_react_agent
 from src.config import *
 from src.custom_exceptions import APIKeyError
 from src.logger import logger
-from src.retriever import invoke_retriever, structure_documents
+from src.retriever import invoke_retriever
 
 agent_executor = None
 
@@ -44,7 +44,7 @@ def setup_llm():
 
     # Stelle die Tools zusammen
     tools = [search, retrieve]
-    model.bind_tools(tools, tool_choice="any")
+    model.bind_tools(tools)
 
     # Erstelle Agenten mit Anfragenspeicher
     memory = MemorySaver()
@@ -76,25 +76,15 @@ async def call_llm(query, conv_id):
     # Rolle des Systems: Vereinfachung medizinischer Dokumente
     system_prompt = """Du bist ein Assistent zur Unterstützung des Verständnisses 
     medizinischer Dokumente. Formuliere die Antwort kurz und prägnant.
-
-    Die Dokumente aus der Konversation sind: {context}
     
-    Die relevanten Anamnesedaten sind {patient_history}"""
+    Es seien folgende relevante Dokumente gegeben.
+    {context}"""
 
     # Dokumente, die extrahiert wurden, werden für das Einsetzen in den System-Prompt strukturiert.
     documents = invoke_retriever.invoke({"query": query, "conv_id": conv_id})
 
-    relevant_patient_history_documents = [document for document in documents if
-                                          document[0].metadata.get("from_patient_history")]
-    structured_relevant_patient_history_documents = structure_documents(relevant_patient_history_documents)
-
-    relevant_conversation_documents = [document for document in documents if
-                                       document not in relevant_patient_history_documents]
-    structured_relevant_conversation_documents = structure_documents(relevant_conversation_documents)
-
     # Einsetzen des Kontextes in den System-Prompt
-    system_prompt_formatted = system_prompt.format(context=structured_relevant_conversation_documents,
-                                                   patient_history=structured_relevant_patient_history_documents)
+    system_prompt_formatted = system_prompt.format(context=documents)
 
     # Der Message-Stream wird gesammelt, um die finale Antwort extrahieren zu können
     chunks = []

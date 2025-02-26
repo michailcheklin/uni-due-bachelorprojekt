@@ -17,14 +17,18 @@ def invoke_retriever(query, conv_id):
     conversation_specific_documents = query_vector_store_with_filters(file_source="", conv_id=conv_id,
                                                                       is_from_patient_history=False,
                                                                       query=query, k=conversation_retrieval_batch_size)
+    structured_conversation_specific_documents = structure_documents(conversation_specific_documents)
     patient_history_documents = query_vector_store_with_filters(file_source="", conv_id="",
                                                                 is_from_patient_history=True,
                                                                 query=query, k=patient_history_retrieval_batch_size)
+    structured_patient_history_documents = structure_documents(patient_history_documents)
 
-    retrieved_documents = conversation_specific_documents + patient_history_documents
-
-    logger.info(f"Der Retriever lieferte {len(retrieved_documents)} Dokumente.")
-    return retrieved_documents
+    structured_result = f"Relevante Dokumente aus der Konversation:\n{structured_conversation_specific_documents}\nRelevante Dokumente aus der Anamnese:\n{structured_patient_history_documents}"
+    logger.info(
+        f"Der Retriever lieferte {len(conversation_specific_documents)} Dokumente aus der Konversation '{conv_id}'"
+        f"und {len(patient_history_documents)} Dokumente aus der Anamnese.")
+    logger.debug(structured_result)
+    return structured_result
 
 
 def structure_documents(documents):
