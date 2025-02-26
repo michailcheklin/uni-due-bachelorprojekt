@@ -1,4 +1,5 @@
 # Beispiel stammt aus https://python.langchain.com/docs/how_to/document_loader_pdf/
+import re
 
 from langchain_community.document_loaders import PyPDFLoader
 
@@ -58,6 +59,20 @@ def tokenize_page(page):
     # so leer gewordene Strings (wenn versehentlich 2 Punkte nacheinander stehen)
     # verworfen
     sentences = [sentence.strip() for paragraph in paragraphs for sentence in paragraph.split('.') if sentence]
+
+    # Entferne einfache Zeilenumbrüche, die innerhalb eines Absatzes nur für das Zeilenende in der PDF stehen,
+    # aber nicht für das Absatzende.
+    sentences = [sentence.replace("\n", "") for sentence in sentences]
+
+    # Behalte nur Tokens mit min. 2 Zeichen Länge,
+    # um Aufzählungszeichen wie "1. 2. 3. 4." herauszufiltern
+    # und nur Tokens, die nicht nur aus Satzzeichen bestehen
+    # (gemeint sind diese Zeichen: !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~)
+    # um MIMIC-IV-Deidentifikationsauslassungen, die aus Unterstrichen bestehen, zu ignorieren.
+    regex_of_text_entirely_of_punctuation = re.compile(r'^[\x20\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E]*$')
+    sentences = [sentence for sentence in sentences if
+                 len(sentence) > 1 and not regex_of_text_entirely_of_punctuation.match(sentence)]
+
     logger.info(f"Seite wurde erfolgreich tokenisiert.")
 
     return sentences
