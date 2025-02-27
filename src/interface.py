@@ -2,7 +2,8 @@ from src.interface_actions import *
 
 
 def setup_gui():
-    # Hilfsmethoden:
+    # Hilfsmethode, die es ermöglicht, in einem leeren Textfeld einen Platzhaltertext anzuzeigen,
+    # solange das Textfeld nicht angewählt ist.
     def bind_placeholder_to_textfield(textfield, placeholder):
         textfield.insert(0, placeholder)
         textfield.bind("<FocusIn>", lambda e: textfield.delete(0, tk.END) if textfield.get() == placeholder else None)
