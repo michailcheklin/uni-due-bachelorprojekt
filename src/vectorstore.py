@@ -117,6 +117,12 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
 
 async def delete_from_vector_store(file_source, conv_id, is_from_patient_history):
     # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können
+    # Der Fall, dass der Löschfilter nur eine Bedingung erhält tritt nicht ein,
+    # da nur diese Fälle möglich sind:
+    # 1. Löschen einer Konversation - filtert iterativ nach die Vektoren jeden Anhangs,
+    # der in der Konversation mit der entsprechenden Konversations-ID gesendet wurde.
+    # Filterbedingungen sind der Anhang und die Konversations-ID
+    # 2. Löschen eines Anamnesedokuments - filtert nach Dateinamen und nach {"from_patient_history": {"$eq": True}}
     used_filter = {
         "$and": [
             {"file_source": {"$eq": file_source}},
