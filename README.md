@@ -9,8 +9,11 @@ kontextbezogen antworten zu können.
 
 ## Installation
 
+### Vorbereitungen
+
 Zuerst ist erforderlich, folgende Software zu installieren:
 
+* Python (https://www.python.org/downloads/)
 * Git (https://git-scm.com/), für den Klonvorgang
 * Ollama (https://ollama.com/)
 
@@ -18,6 +21,24 @@ Für die API-Keys sind folgende Accounts anzulegen:
 
 * Langchain (https://smith.langchain.com/), Data Region `EU` auswählen
 * Tavily (https://tavily.com/)
+
+In Langchain ist es notwendig, ein Projekt und einen API-Key zu erstellen, um die Langchain-Funktionen nutzen zu
+können (
+s. https://docs.smith.langchain.com/administration/how_to_guides/organization_management/create_account_api_key)
+
+In Tavily ist es notwendig, einen API-Key zu erstellen, damit das Search-Tool des RAG-Agenten verwendet werden kann (
+s. https://blog.tavily.com/getting-started-with-the-tavily-search-api/)
+
+Um Ollama lokal zu starten, führen Sie diesen Befehl aus.
+
+```bash
+ollama run mistral:instruct
+```
+
+Ist die Ollama-Version `mistral:instruct` nicht auf dem Computer vorhanden, wird diese Version automatisch
+heruntergeladen, bevor diese ausgeführt wird.
+
+### Installation des Quellcodes
 
 Um die Projektdateien aus diesem Repository zu klonen, führen Sie folgenden Befehl aus:
 
@@ -34,8 +55,10 @@ cd ./bachelorprojekt_ws24
 Dann, um zu diesem Branch wechseln, führen Sie folgenden Befehl aus:
 
 ```bash
-git checkout test-agent
+git checkout finaler-agent
 ```
+
+### Installation der Dependencies
 
 Um die Dependencies zu installieren, führen Sie im Root-Ordner diese Befehle aus:
 
@@ -59,17 +82,13 @@ Mac OS / Linux:
 source venv/bin/activate
 ```
 
-Installieren der Abhängigkeiten anhand der `requirements.txt`-Datei:
+Installieren der Dependencies anhand der `requirements.txt`-Datei:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Um das Interface zu starten, geben Sie den folgenden Befehl ein:
-
-```bash
-python ./src/init.py
-```
+### Umgebungsvariablen
 
 Erstellen Sie anschließend im obersten Ordner des Projekts eine Datei mit dem Namen `.env` mit den folgenden
 Umgebungsvariablen:
@@ -88,27 +107,29 @@ Erklärung:
 
 * `LANGCHAIN_TRACING_V2=true` Ermöglicht erweiterte Konsolenausgaben der Zwischenschritte bei der Ausführung der
   RAG-Pipeline
+* `LANGCHAIN_ENDPOINT=https://eu.api.smith.langchain.com` Kennzeichnet, dass der EU-Server von Langchain benutzt wird
+* `LANGCHAIN_API_KEY=<Langchain-API-Key>` Hier wird der Langchain-API-Key eingetragen.
+* `LANGCHAIN_PROJECT=<Projektname>` Hier wird der Name des Langchain-Projekts eingetragen, in dem der Langchain-API-Key
+  verwendet wird
+* `TAVILY_API_KEY=<Tavily-API-Key>` Hier wird der Tavily-API-Key eingetragen
 * `ANONYMIZED_TELEMETRY=False` Steigert die Leistung der Anwendung durch Reduktion der Hintergrundoperationen, indem die
   Übermittlung von Telemetriedaten des Vector Stores an Chroma abgeschaltet wird (
   s. https://docs.trychroma.com/docs/overview/telemetry).
 * `PYTHONUTF8=1` Sorgt dafür, dass alle Dateioperationen im UTF-8-Encoding geschehen
-
-Anschließend führen Sie den folgenden Befehl aus, um Ollama lokal zu starten.
-
-```bash
-ollama run mistral:instruct
-```
-
-Ist die Ollama-Version `mistral:instruct` nicht auf dem Computer vorhanden, wird diese Version automatisch
-heruntergeladen, bevor diese ausgeführt wird.
-
-## Sicherheitshinweis
 
 **Wichtig:** Veröffentlichen Sie **niemals** die benutzten API-Keys in Repositories oder Webseiten, auch nicht in "
 privaten" Repositories.
 Private Repositories können von Hackerangriffen oder Leaks betroffen sein, was dazu führen kann, dass Ihre API-Keys in
 falsche Hände geraten.
 Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen.
+
+### Start des Interfaces
+
+Um das Interface zu starten, geben Sie den folgenden Befehl ein:
+
+```bash
+python -m src.init
+```
 
 ## Komponenten
 
