@@ -25,10 +25,50 @@ Um die Projektdateien aus diesem Repository zu klonen, führen Sie folgenden Bef
 git clone https://git.uni-due.de/spmichek/bachelorprojekt_ws24_test_agent
 ```
 
+Danach wechseln Sie in den Root-Ordner des Repository, wenn noch nicht geschehen.
+
+```bash
+cd ./bachelorprojekt_ws24
+```
+
 Dann, um zu diesem Branch wechseln, führen Sie folgenden Befehl aus:
 
 ```bash
 git checkout test-agent
+```
+
+Um die Dependencies zu installieren, führen Sie im Root-Ordner diese Befehle aus:
+
+Erstellen einer virtuellen Umgebung
+
+```bash
+python -m venv venv
+```
+
+Aktivierung der virtuellen Umgebung
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Mac OS / Linux:
+
+```bash
+source venv/bin/activate
+```
+
+Installieren der Abhängigkeiten anhand der `requirements.txt`-Datei:
+
+```bash
+pip install -r requirements.txt
+```
+
+Um das Interface zu starten, geben Sie den folgenden Befehl ein:
+
+```bash
+python ./src/init.py
 ```
 
 Erstellen Sie anschließend im obersten Ordner des Projekts eine Datei mit dem Namen `.env` mit den folgenden
