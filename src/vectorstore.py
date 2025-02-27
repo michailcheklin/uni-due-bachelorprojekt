@@ -70,11 +70,6 @@ async def embed_query_to_vector_store(query, conv_id):
     logger.info(f"Die Anfrage '{query}' aus Konversation {conv_id} wurde in den Vector Store embedded.")
 
 
-def query_vector_store(query_text, k=3):
-    results = vector_store.similarity_search_with_score(query_text, k=k)
-    return results
-
-
 def query_vector_store_with_filters(file_source, conv_id, is_from_patient_history,
                                     query="", k=999):
     """
