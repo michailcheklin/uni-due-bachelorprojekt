@@ -87,8 +87,8 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
     :return: Liste aller Vektoren aus der Datei mit dem Dateinamen.
     """
 
-    # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können
-    # Leere Angaben bedeuten, dass nicht nach dem Key gefiltert werden muss
+    # Hier wird der Filter erstellt, um ihn auch in der Konsole ausgeben zu können.
+    # Leere Angaben bedeuten, dass nicht nach dem entsprechenden Key gefiltert werden muss
     filtering_conditions = []
     if file_source not in ["", None]:
         filtering_conditions.append({"file_source": {"$eq": file_source}})
@@ -97,6 +97,12 @@ def query_vector_store_with_filters(file_source, conv_id, is_from_patient_histor
     if is_from_patient_history is not None:
         filtering_conditions.append({"from_patient_history": {"$eq": is_from_patient_history}})
 
+    # Dieser Code vermeidet, dass das Retrieval-Tool bei der LLM einen Fehler ausgibt,
+    # und die LLM dann in der finalen Antwort mit dem Fehler "It seems like there is
+    # a problem with your MongoDB query ..." antwortet. Dies hängt damit zusammen, dass
+    # die API für die Abfrage des Vector Store nur AND-Verknüpfungen mit 2 oder mehr
+    # Operanden unterstützt. Wird nur eine Filterbedingung gegeben, z. B.
+    # from_patient_history: {"$eq": True}, so wird diese nicht mit einem AND-Operator umschlossen.
     if len(filtering_conditions) > 1:
         used_filter = {"$and": filtering_conditions}
     else:
