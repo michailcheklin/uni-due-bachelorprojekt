@@ -77,31 +77,31 @@ cd ./bachelorprojekt_ws24
 
 Um die Dependencies zu installieren, führen Sie im Root-Ordner diese Befehle aus:
 
-Erstellen einer virtuellen Umgebung
+1. Erstellen einer virtuellen Umgebung
 
-```bash
-python -m venv venv
-```
+    ```bash
+    python -m venv venv
+    ```
 
-Aktivierung der virtuellen Umgebung
+2. Aktivierung der virtuellen Umgebung
 
-Windows:
+    * Windows:
 
-```bash
-venv\Scripts\activate
-```
+      ```bash
+      venv\Scripts\activate
+      ```
 
-Mac OS / Linux:
+    * Mac OS / Linux:
 
-```bash
-source venv/bin/activate
-```
+       ```bash
+       source venv/bin/activate
+       ```
 
-Installieren der Dependencies anhand der `requirements.txt`-Datei:
+3. Installieren der Dependencies anhand der `requirements.txt`-Datei:
 
-```bash
-pip install -r requirements.txt
-```
+    ```bash
+    pip install -r requirements.txt
+    ```
 
 ### Umgebungsvariablen
 
