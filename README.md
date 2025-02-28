@@ -50,13 +50,19 @@ API Keys" auf den "+"-Button. Nach Eingabe des Namens erscheint der API-Key im D
 #### Ollama
 
 Da die Ollama-LLMs lokal ausgeführt werden, benötigt Ollama keinen API-Key.
-Um Ollama lokal zu starten, führen Sie diesen Befehl aus.
+Um Ollama lokal zu starten, führen Sie diese Befehle aus:
 
-```bash
-ollama run mistral:instruct
-```
+1. Für das LLM, welches die Antworten generiert:
+    ```bash
+    ollama run mistral:instruct
+    ```
 
-Ist die Ollama-Version `mistral:instruct` nicht auf dem Computer vorhanden, wird diese Version automatisch
+2. Für das Embedding-Model, welches den Vector Store verwaltet:
+   ```bash
+   ollama run llama3.2:1b
+   ```
+
+Ist das jeweilige Modell aus der Ollama-Bibliothek nicht auf dem Computer vorhanden, wird dieses automatisch
 heruntergeladen, bevor diese ausgeführt wird.
 
 ### Installation des Quellcodes
