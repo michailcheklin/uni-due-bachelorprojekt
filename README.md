@@ -134,9 +134,12 @@ Erklärung:
 
 **Wichtig:** Veröffentlichen Sie **niemals** die benutzten API-Keys in Repositories oder Webseiten, auch nicht in "
 privaten" Repositories.
-Private Repositories können von Hackerangriffen oder Leaks betroffen sein, was dazu führen kann, dass Ihre API-Keys in
+Auch private Repositories können von Hackerangriffen oder Leaks betroffen sein, was dazu führen kann, dass Ihre API-Keys
+in
 falsche Hände geraten.
-Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen.
+Speichern Sie API-Keys nur in vertrauenswürdigen, geschützten Umgebungen. Sollten Sie den Verdacht haben, dass ein
+API-Key kompromittiert wurde, muss der alte Key gelöscht werden und ein neuer angelegt werden, um Missbrauch zu
+verhindern.
 
 ### Start des Interfaces
 
