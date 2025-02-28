@@ -73,12 +73,6 @@ Danach wechseln Sie in den Root-Ordner des Repository, wenn noch nicht geschehen
 cd ./bachelorprojekt_ws24
 ```
 
-Dann, um zu diesem Branch wechseln, führen Sie folgenden Befehl aus:
-
-```bash
-git checkout finaler-agent
-```
-
 ### Installation der Dependencies
 
 Um die Dependencies zu installieren, führen Sie im Root-Ordner diese Befehle aus:
