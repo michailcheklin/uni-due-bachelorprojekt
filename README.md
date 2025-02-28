@@ -22,13 +22,34 @@ Für die API-Keys sind folgende Accounts anzulegen:
 * Langchain (https://smith.langchain.com/), Data Region `EU` auswählen
 * Tavily (https://tavily.com/)
 
-In Langchain ist es notwendig, ein Projekt und einen API-Key zu erstellen, um die Langchain-Funktionen nutzen zu
-können (
-s. https://docs.smith.langchain.com/administration/how_to_guides/organization_management/create_account_api_key)
+### API-Keys erstellen
 
-In Tavily ist es notwendig, einen API-Key zu erstellen, damit das Search-Tool des RAG-Agenten verwendet werden kann (
-s. https://blog.tavily.com/getting-started-with-the-tavily-search-api/)
+#### Langchain
 
+In Langchain ist es nach der Erstellung des Accounts notwendig, ein Projekt und einen API-Key zu erstellen, um die
+Langchain-Funktionen nutzen zu
+können. Öffnen Sie hierzu die Einstellungen. Dann klicken Sie in der Sidebar auf "API Keys". Anschließend klicken Sie
+auf "Create API Key" oben rechts.
+
+**Wichtig**: Der API-Key wird nur im Bestätigungsfenster zum Kopieren angezeigt,
+danach kann dieser nicht mehr im Dashboard abgerufen werden. Deswegen sollte der Key sofort nach dem Erstellen sicher
+gespeichert werden. Wenn Sie den API-Key verlieren, ist es notwendig, den alten Key zu löschen und einen neuen zu
+erstellen.
+
+(Langchain-Docs-Eintrag zur Erstellung des
+API-Keys: https://docs.smith.langchain.com/administration/how_to_guides/organization_management/create_account_api_key)
+
+#### Tavily
+
+In Tavily ist es nach der Erstellung des Accounts notwendig, einen API-Key zu erstellen, damit das Search-Tool des
+RAG-Agenten verwendet werden kann. Hierzu rufen Sie die Option "Overview" auf und klicken dann neben der Überschrift "
+API Keys" auf den "+"-Button. Nach Eingabe des Namens erscheint der API-Key im Dashboard.
+
+(Tavily-Docs-Eintrag zur Erstellung des API-Keys: https://blog.tavily.com/getting-started-with-the-tavily-search-api/)
+
+#### Ollama
+
+Da die Ollama-LLMs lokal ausgeführt werden, benötigt Ollama keinen API-Key.
 Um Ollama lokal zu starten, führen Sie diesen Befehl aus.
 
 ```bash
