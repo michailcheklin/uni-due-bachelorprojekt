@@ -64,7 +64,7 @@ heruntergeladen, bevor diese ausgeführt wird.
 Um die Projektdateien aus diesem Repository zu klonen, führen Sie folgenden Befehl aus:
 
 ```bash
-git clone https://git.uni-due.de/spmichek/bachelorprojekt_ws24_test_agent
+git clone https://git.uni-due.de/spmichek/bachelorprojekt_ws24
 ```
 
 Danach wechseln Sie in den Root-Ordner des Repository, wenn noch nicht geschehen.
