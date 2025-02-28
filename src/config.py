@@ -36,8 +36,9 @@ agent_prefix = f"Agent:"
 long_agent_prefix = f"{conversation_file_prefix_padding}{agent_prefix}{conversation_file_prefix_padding}"
 
 # Modellkonfigurationen
-ollama_model_version = "mistral:instruct"
-embeddings_model = OllamaEmbeddings(model=ollama_model_version)
+ollama_llm_version = "mistral:instruct"
+ollama_embedding_version = "llama3.2:1b"
+embeddings_model = OllamaEmbeddings(model=ollama_embedding_version)
 vector_store = Chroma(persist_directory=vector_store_directory, embedding_function=embeddings_model)
 retriever = vector_store.as_retriever()
 

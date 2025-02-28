@@ -35,7 +35,7 @@ def setup_llm():
             logger.info(f"{key}: Laden erfolgreich")
 
     # Initialisiere das LLM von Ollama
-    model = ChatOllama(model=ollama_model_version)
+    model = ChatOllama(model=ollama_llm_version)
 
     # Initialisiere Suchtool Tavily
     search = TavilySearchResults(max_results=maximum_amount_of_tavily_search_results,
