@@ -143,7 +143,7 @@ verhindern.
 
 ### Start des Interfaces
 
-Um das Interface zu starten, geben Sie den folgenden Befehl ein:
+Um das Interface zu starten, geben Sie im Root-Ordner des Projekts den folgenden Befehl ein:
 
 ```bash
 python -m src.init
