@@ -108,3 +108,6 @@ application_data/
 
 # Debug-Code
 debug
+
+# Anwendungsspezifische Dateien aus der Modulerprobung
+langchain_modules_test_data/
