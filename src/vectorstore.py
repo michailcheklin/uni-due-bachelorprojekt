@@ -51,25 +51,6 @@ async def embed_pages_to_vector_store(extracted_pdf, file_source, conv_id, is_fr
     logger.info(f"{amount_of_embedded_sentences} Vektoren aus Datei '{file_source}' im Vector Store embedded.")
 
 
-async def embed_query_to_vector_store(query, conv_id):
-    """
-    In dieser Methode wird eine Benutzeranfrage in den Vector Store embedded.
-    Hierbei ist zu beachten, dass eine Benutzeranfrage nicht aus Dateien stammt,
-    und somit keine file_source hat; aber eine Benutzeranfrage ist aus einer Konversation,
-    deswegen wird eine conv_id mitgegeben.
-    :param query: Text der Anfrage des Benutzers
-    :param conv_id: Konversations-ID, woher die Anfrage stammt
-    """
-    vector_store.add_texts(texts=query, metadatas=[{
-        "conversation_id": conv_id,
-        "file_source": "",
-        "page_number": "",
-        "sentence": "",
-        "from_patient_history": False,
-    }])
-    logger.info(f"Die Anfrage '{query}' aus Konversation {conv_id} wurde in den Vector Store embedded.")
-
-
 def query_vector_store_with_filters(file_source, conv_id, is_from_patient_history,
                                     query="", k=999):
     """
