@@ -43,6 +43,6 @@ vector_store = Chroma(persist_directory=vector_store_directory, embedding_functi
 retriever = vector_store.as_retriever()
 
 # Retriever-Konfigurationen
-patient_history_retrieval_batch_size = 200
-conversation_retrieval_batch_size = 100
+patient_history_retrieval_batch_size = 100
+conversation_retrieval_batch_size = 50
 maximum_amount_of_tavily_search_results = 15
